@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "description": "Regras publicas para organizacao de canais ao vivo e limpeza de nomes no Lumen TV (sem dados de lista).",
+  "stripQualityTokens": [
+    "FULL HD",
+    "FHD",
+    "UHD",
+    "4K",
+    "8K",
+    "HD",
+    "SD",
+    "HEVC",
+    "H.265",
+    "H.264",
+    "1080P",
+    "720P",
+    "480P",
+    "60FPS",
+    "50FPS",
+    "HDR",
+    "ALT",
+    "ALTER",
+    "ALTERNATIVO",
+    "BACKUP",
+    "RAW"
+  ],
+  "notRegionalSuffixes": [
+    "news",
+    "noticias",
+    "sports",
+    "sport",
+    "esporte",
+    "esportes",
+    "play",
+    "internacional",
+    "kids",
+    "gloob",
+    "gloobinho",
+    "premiere",
+    "premier",
+    "plus",
+    "series",
+    "filmes",
+    "viva",
+    "mais",
+    "music",
+    "musica",
+    "humor",
+    "novelas",
+    "of"
+  ],
+  "groupOverrides": [
+    {
+      "groupKeywords": ["dorama", "doramas"],
+      "tab": "",
+      "sub": "Doramas"
+    },
+    {
+      "groupKeywords": ["animacao", "animação", "anime", "animes"],
+      "unlessChannelKeywords": ["cartoon", "nick", "gloob", "discovery kids", "disney junior", "tooncast", "boomerang"],
+      "tab": "",
+      "sub": "Animes"
+    },
+    {
+      "groupKeywords": ["hbo max ppv", "amazom prime", "amazon prime"],
+      "tab": "Esportes",
+      "sub": "Pay-per-view"
+    },
+    {
+      "groupKeywords": ["paramount+"],
+      "channelRegex": "(?i)^paramount(?:\\s+plus)?\\s+\\d+",
+      "tab": "Esportes",
+      "sub": "Pay-per-view"
+    },
+    {
+      "groupKeywords": ["disney+"],
+      "channelRegex": "(?i)^disney\\s+\\d+",
+      "tab": "Esportes",
+      "sub": "Pay-per-view"
+    }
+  ],
+  "extraChannelKeywords": {
+    "Futebol · Premiere": ["premiere", "premier clubes"],
+    "Futebol · Canais de futebol": [
+      "copinha",
+      "copa do nordeste",
+      "catarinense",
+      "paranaense",
+      "paulistao",
+      "campeonato",
+      "furacao",
+      "canal goat",
+      "caze tv",
+      "cazetv",
+      "fifa",
+      "mls",
+      "onefootball"
+    ],
+    "Esportes · Canais esportivos": [
+      "sportynet",
+      "nsports",
+      "zapping sports",
+      "f sports",
+      "band sports",
+      "ge tv"
+    ],
+    "Filmes e séries": [
+      "mega pix",
+      "megapix",
+      "syfy",
+      "curta",
+      "cine disney",
+      "cine sky",
+      "globoplay novelas",
+      "tnt novelas",
+      "sbt novelas"
+    ],
+    "Animes": ["dragonball", "dragon ball"]
+  }
+}

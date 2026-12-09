@@ -1,0 +1,288 @@
+{
+  "name": "Biblioteca de Informações LumenTV",
+  "updatedAt": 1796777364,
+  "publicMetadataOnly": true,
+  "totals": {
+    "movies": 20629,
+    "series": 8172
+  },
+  "files": {
+    "seriesIndex": "data/series_index.json",
+    "sportsLive": "data/esportes_aovivo.json",
+    "classificationRules": "data/classificacao_regras.json"
+  },
+  "movieShards": [
+    {
+      "bucket": "0_9",
+      "path": "data/filmes/0_9.json",
+      "count": 273
+    },
+    {
+      "bucket": "a",
+      "path": "data/filmes/a.json",
+      "count": 3244
+    },
+    {
+      "bucket": "b",
+      "path": "data/filmes/b.json",
+      "count": 717
+    },
+    {
+      "bucket": "c",
+      "path": "data/filmes/c.json",
+      "count": 1327
+    },
+    {
+      "bucket": "d",
+      "path": "data/filmes/d.json",
+      "count": 1005
+    },
+    {
+      "bucket": "e",
+      "path": "data/filmes/e.json",
+      "count": 841
+    },
+    {
+      "bucket": "f",
+      "path": "data/filmes/f.json",
+      "count": 520
+    },
+    {
+      "bucket": "g",
+      "path": "data/filmes/g.json",
+      "count": 376
+    },
+    {
+      "bucket": "h",
+      "path": "data/filmes/h.json",
+      "count": 385
+    },
+    {
+      "bucket": "i",
+      "path": "data/filmes/i.json",
+      "count": 371
+    },
+    {
+      "bucket": "j",
+      "path": "data/filmes/j.json",
+      "count": 358
+    },
+    {
+      "bucket": "k",
+      "path": "data/filmes/k.json",
+      "count": 153
+    },
+    {
+      "bucket": "l",
+      "path": "data/filmes/l.json",
+      "count": 525
+    },
+    {
+      "bucket": "m",
+      "path": "data/filmes/m.json",
+      "count": 1366
+    },
+    {
+      "bucket": "n",
+      "path": "data/filmes/n.json",
+      "count": 625
+    },
+    {
+      "bucket": "o",
+      "path": "data/filmes/o.json",
+      "count": 2856
+    },
+    {
+      "bucket": "p",
+      "path": "data/filmes/p.json",
+      "count": 1000
+    },
+    {
+      "bucket": "q",
+      "path": "data/filmes/q.json",
+      "count": 247
+    },
+    {
+      "bucket": "r",
+      "path": "data/filmes/r.json",
+      "count": 600
+    },
+    {
+      "bucket": "s",
+      "path": "data/filmes/s.json",
+      "count": 1182
+    },
+    {
+      "bucket": "t",
+      "path": "data/filmes/t.json",
+      "count": 1089
+    },
+    {
+      "bucket": "u",
+      "path": "data/filmes/u.json",
+      "count": 893
+    },
+    {
+      "bucket": "v",
+      "path": "data/filmes/v.json",
+      "count": 452
+    },
+    {
+      "bucket": "w",
+      "path": "data/filmes/w.json",
+      "count": 109
+    },
+    {
+      "bucket": "x",
+      "path": "data/filmes/x.json",
+      "count": 21
+    },
+    {
+      "bucket": "y",
+      "path": "data/filmes/y.json",
+      "count": 29
+    },
+    {
+      "bucket": "z",
+      "path": "data/filmes/z.json",
+      "count": 65
+    }
+  ],
+  "seriesShards": [
+    {
+      "bucket": "0_9",
+      "path": "data/series/0_9.json",
+      "count": 78
+    },
+    {
+      "bucket": "a",
+      "path": "data/series/a.json",
+      "count": 1097
+    },
+    {
+      "bucket": "b",
+      "path": "data/series/b.json",
+      "count": 365
+    },
+    {
+      "bucket": "c",
+      "path": "data/series/c.json",
+      "count": 595
+    },
+    {
+      "bucket": "d",
+      "path": "data/series/d.json",
+      "count": 436
+    },
+    {
+      "bucket": "e",
+      "path": "data/series/e.json",
+      "count": 264
+    },
+    {
+      "bucket": "f",
+      "path": "data/series/f.json",
+      "count": 241
+    },
+    {
+      "bucket": "g",
+      "path": "data/series/g.json",
+      "count": 216
+    },
+    {
+      "bucket": "h",
+      "path": "data/series/h.json",
+      "count": 221
+    },
+    {
+      "bucket": "i",
+      "path": "data/series/i.json",
+      "count": 185
+    },
+    {
+      "bucket": "j",
+      "path": "data/series/j.json",
+      "count": 117
+    },
+    {
+      "bucket": "k",
+      "path": "data/series/k.json",
+      "count": 139
+    },
+    {
+      "bucket": "l",
+      "path": "data/series/l.json",
+      "count": 233
+    },
+    {
+      "bucket": "m",
+      "path": "data/series/m.json",
+      "count": 572
+    },
+    {
+      "bucket": "n",
+      "path": "data/series/n.json",
+      "count": 207
+    },
+    {
+      "bucket": "o",
+      "path": "data/series/o.json",
+      "count": 765
+    },
+    {
+      "bucket": "p",
+      "path": "data/series/p.json",
+      "count": 369
+    },
+    {
+      "bucket": "q",
+      "path": "data/series/q.json",
+      "count": 77
+    },
+    {
+      "bucket": "r",
+      "path": "data/series/r.json",
+      "count": 265
+    },
+    {
+      "bucket": "s",
+      "path": "data/series/s.json",
+      "count": 630
+    },
+    {
+      "bucket": "t",
+      "path": "data/series/t.json",
+      "count": 585
+    },
+    {
+      "bucket": "u",
+      "path": "data/series/u.json",
+      "count": 158
+    },
+    {
+      "bucket": "v",
+      "path": "data/series/v.json",
+      "count": 180
+    },
+    {
+      "bucket": "w",
+      "path": "data/series/w.json",
+      "count": 72
+    },
+    {
+      "bucket": "x",
+      "path": "data/series/x.json",
+      "count": 11
+    },
+    {
+      "bucket": "y",
+      "path": "data/series/y.json",
+      "count": 67
+    },
+    {
+      "bucket": "z",
+      "path": "data/series/z.json",
+      "count": 27
+    }
+  ]
+}
