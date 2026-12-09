@@ -33,7 +33,13 @@ jobs:
           FANART_API_KEY: ${{ secrets.FANART_API_KEY }}
           PUBLIC_METADATA_ONLY: ${{ vars.PUBLIC_METADATA_ONLY || 'true' }}
           USE_IMDB_DATASET: ${{ vars.USE_IMDB_DATASET || 'true' }}
-          MAX_EXTERNAL_LOOKUPS: ${{ vars.MAX_EXTERNAL_LOOKUPS || '350' }}
+          USE_IMDB_AKAS: ${{ vars.USE_IMDB_AKAS || 'true' }}
+          USE_WIKIDATA_BATCH: ${{ vars.USE_WIKIDATA_BATCH || 'true' }}
+          USE_CINEMETA: ${{ vars.USE_CINEMETA || 'true' }}
+          MAX_CINEMETA_CALLS: ${{ vars.MAX_CINEMETA_CALLS || '3000' }}
+          MAX_CINEMETA_SEARCH: ${{ vars.MAX_CINEMETA_SEARCH || '800' }}
+          MAX_WIKI_SEARCH: ${{ vars.MAX_WIKI_SEARCH || '150' }}
+          MAX_EXTERNAL_LOOKUPS: ${{ vars.MAX_EXTERNAL_LOOKUPS || '600' }}
         run: python scripts/sync_vod.py
 
       - name: Commit e push dos shards em data/

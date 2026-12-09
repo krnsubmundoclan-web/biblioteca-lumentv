@@ -15,7 +15,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "BibliotecaLumenTV/2.0 (+https://github.com/)"
+USER_AGENT = "BibliotecaLumenTV/2.0 (https://github.com/krnsubmundoclan-web/biblioteca-lumentv)"
+XTREAM_USER_AGENT = "VLC/3.0.20 LibVLC/3.0.20"
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 WHITESPACE_RE = re.compile(r"\s+")
 NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
@@ -105,7 +106,7 @@ def fetch_json(
             if exc.code in {429, 500, 502, 503, 504} and attempt < retries:
                 time.sleep(backoff_seconds * (attempt + 1))
                 continue
-            if exc.code != 404:
+            if exc.code not in {400, 404}:
                 print(f"[WARN] HTTP {exc.code} ao consultar {sanitize_url(url)}")
             return None
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:

@@ -1,13 +1,15 @@
 """Leitor em streaming dos datasets nao-comerciais do IMDb (datasets.imdbws.com).
 
-Filtra apenas titulos presentes no catalogo para classificar em lote
-(ano, generos, tipo real, nota IMDb e imdbId) com baixo uso de memoria.
+Combina `title.akas.tsv.gz` (titulos em portugues do Brasil/Portugal),
+`title.basics.tsv.gz` e `title.ratings.tsv.gz` para casar filmes e series em lote
+por titulo traduzido ou original, com baixo uso de memoria.
 """
 
 from __future__ import annotations
 
 import gzip
 import io
+import os
 import urllib.error
 import urllib.request
 from typing import Any
@@ -17,6 +19,7 @@ try:
 except ImportError:
     import common
 
+IMDB_AKAS_URL = "https://datasets.imdbws.com/title.akas.tsv.gz"
 IMDB_BASICS_URL = "https://datasets.imdbws.com/title.basics.tsv.gz"
 IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
@@ -63,19 +66,54 @@ def translate_genres(raw_genres: str) -> list[str]:
     return result
 
 
+def stream_akas_brazil_pt(
+    all_needed_keys: set[str],
+    timeout: int = 90,
+) -> dict[str, set[str]]:
+    """Le title.akas.tsv.gz em streaming e mapeia tconst -> chaves de titulos BR/PT."""
+    akas_map: dict[str, set[str]] = {}
+    if not all_needed_keys:
+        return akas_map
+
+    req = urllib.request.Request(
+        IMDB_AKAS_URL, headers={"User-Agent": common.USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with gzip.GzipFile(fileobj=resp) as gz:
+                text_stream = io.TextIOWrapper(gz, encoding="utf-8", errors="replace")
+                if not text_stream.readline():
+                    return akas_map
+                for line in text_stream:
+                    parts = line.rstrip("\n").split("\t")
+                    if len(parts) < 5:
+                        continue
+                    title_id, _, title, region, language = parts[:5]
+                    if region not in {"BR", "PT"} and language != "pt":
+                        continue
+                    tk = common.title_key(title)
+                    if tk and tk in all_needed_keys:
+                        akas_map.setdefault(title_id, set()).add(tk)
+    except (urllib.error.URLError, TimeoutError, OSError, EOFError) as exc:
+        print(f"[WARN] Falha ao baixar dataset title.akas do IMDb: {exc}")
+    return akas_map
+
+
 def build_imdb_lookup(
     needed_movie_keys: set[str],
     needed_series_keys: set[str],
-    timeout: int = 60,
+    timeout: int = 90,
 ) -> dict[str, dict[str, Any]]:
-    """Baixa title.basics e title.ratings em streaming e retorna matches indexados.
-
-    Chaves de retorno:
-    - "movie:{key}:{year}" e "movie:{key}"
-    - "series:{key}:{year}" e "series:{key}"
-    """
+    """Baixa akas (BR/PT), basics e ratings em streaming e retorna matches indexados."""
     if not needed_movie_keys and not needed_series_keys:
         return {}
+
+    use_akas = os.environ.get("USE_IMDB_AKAS", "true").strip().lower() not in {"0", "false", "no"}
+    akas_map: dict[str, set[str]] = {}
+    if use_akas:
+        print("[INFO] Indexando titulos BR/PT em title.akas.tsv.gz...")
+        akas_map = stream_akas_brazil_pt(needed_movie_keys | needed_series_keys, timeout=timeout)
+        print(f"[INFO] title.akas casou {len(akas_map)} tconsts em portugues.")
 
     candidates_by_tconst: dict[str, dict[str, Any]] = {}
     keys_by_tconst: dict[str, list[tuple[str, str, int | None]]] = {}
@@ -108,12 +146,16 @@ def build_imdb_lookup(
                     if not target_keys:
                         continue
 
+                    matched_keys: list[str] = []
+                    for ak in akas_map.get(tconst, ()):
+                        if ak in target_keys and ak not in matched_keys:
+                            matched_keys.append(ak)
+
                     k1 = common.title_key(primary_title)
                     k2 = common.title_key(original_title)
-                    matched_keys: list[str] = []
-                    if k1 and k1 in target_keys:
+                    if k1 and k1 in target_keys and k1 not in matched_keys:
                         matched_keys.append(k1)
-                    if k2 and k2 != k1 and k2 in target_keys:
+                    if k2 and k2 in target_keys and k2 not in matched_keys:
                         matched_keys.append(k2)
                     if not matched_keys:
                         continue
@@ -122,6 +164,8 @@ def build_imdb_lookup(
                     entry = {
                         "imdbId": tconst,
                         "kind": kind,
+                        "primaryTitle": primary_title if primary_title != r"\N" else "",
+                        "originalTitle": original_title if original_title != r"\N" else "",
                         "year": year_val,
                         "genres": translate_genres(genres),
                         "isAdult": is_adult == "1",
@@ -139,7 +183,6 @@ def build_imdb_lookup(
     if not candidates_by_tconst:
         return {}
 
-    # Enriquece os candidatos encontrados com nota e numero de votos do title.ratings
     req_ratings = urllib.request.Request(
         IMDB_RATINGS_URL, headers={"User-Agent": common.USER_AGENT}
     )
@@ -160,7 +203,6 @@ def build_imdb_lookup(
     except (urllib.error.URLError, TimeoutError, OSError, EOFError) as exc:
         print(f"[WARN] Falha ao baixar dataset title.ratings do IMDb: {exc}")
 
-    # Consolida escolhendo o titulo mais votado em caso de colisao de chave
     lookup: dict[str, dict[str, Any]] = {}
     for tconst, cand in candidates_by_tconst.items():
         for kind, mk, year_val in keys_by_tconst[tconst]:

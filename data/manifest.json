@@ -1,10 +1,10 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1796777364,
+  "updatedAt": 1796827948,
   "publicMetadataOnly": true,
   "totals": {
-    "movies": 20629,
-    "series": 8172
+    "movies": 20568,
+    "series": 8196
   },
   "files": {
     "seriesIndex": "data/series_index.json",
@@ -15,52 +15,52 @@
     {
       "bucket": "0_9",
       "path": "data/filmes/0_9.json",
-      "count": 273
+      "count": 270
     },
     {
       "bucket": "a",
       "path": "data/filmes/a.json",
-      "count": 3244
+      "count": 3233
     },
     {
       "bucket": "b",
       "path": "data/filmes/b.json",
-      "count": 717
+      "count": 711
     },
     {
       "bucket": "c",
       "path": "data/filmes/c.json",
-      "count": 1327
+      "count": 1322
     },
     {
       "bucket": "d",
       "path": "data/filmes/d.json",
-      "count": 1005
+      "count": 995
     },
     {
       "bucket": "e",
       "path": "data/filmes/e.json",
-      "count": 841
+      "count": 843
     },
     {
       "bucket": "f",
       "path": "data/filmes/f.json",
-      "count": 520
+      "count": 515
     },
     {
       "bucket": "g",
       "path": "data/filmes/g.json",
-      "count": 376
+      "count": 375
     },
     {
       "bucket": "h",
       "path": "data/filmes/h.json",
-      "count": 385
+      "count": 381
     },
     {
       "bucket": "i",
       "path": "data/filmes/i.json",
-      "count": 371
+      "count": 369
     },
     {
       "bucket": "j",
@@ -75,22 +75,22 @@
     {
       "bucket": "l",
       "path": "data/filmes/l.json",
-      "count": 525
+      "count": 523
     },
     {
       "bucket": "m",
       "path": "data/filmes/m.json",
-      "count": 1366
+      "count": 1360
     },
     {
       "bucket": "n",
       "path": "data/filmes/n.json",
-      "count": 625
+      "count": 630
     },
     {
       "bucket": "o",
       "path": "data/filmes/o.json",
-      "count": 2856
+      "count": 2853
     },
     {
       "bucket": "p",
@@ -100,7 +100,7 @@
     {
       "bucket": "q",
       "path": "data/filmes/q.json",
-      "count": 247
+      "count": 246
     },
     {
       "bucket": "r",
@@ -110,22 +110,22 @@
     {
       "bucket": "s",
       "path": "data/filmes/s.json",
-      "count": 1182
+      "count": 1179
     },
     {
       "bucket": "t",
       "path": "data/filmes/t.json",
-      "count": 1089
+      "count": 1086
     },
     {
       "bucket": "u",
       "path": "data/filmes/u.json",
-      "count": 893
+      "count": 888
     },
     {
       "bucket": "v",
       "path": "data/filmes/v.json",
-      "count": 452
+      "count": 453
     },
     {
       "bucket": "w",
@@ -145,7 +145,7 @@
     {
       "bucket": "z",
       "path": "data/filmes/z.json",
-      "count": 65
+      "count": 66
     }
   ],
   "seriesShards": [
@@ -157,37 +157,37 @@
     {
       "bucket": "a",
       "path": "data/series/a.json",
-      "count": 1097
+      "count": 1101
     },
     {
       "bucket": "b",
       "path": "data/series/b.json",
-      "count": 365
+      "count": 366
     },
     {
       "bucket": "c",
       "path": "data/series/c.json",
-      "count": 595
+      "count": 598
     },
     {
       "bucket": "d",
       "path": "data/series/d.json",
-      "count": 436
+      "count": 437
     },
     {
       "bucket": "e",
       "path": "data/series/e.json",
-      "count": 264
+      "count": 266
     },
     {
       "bucket": "f",
       "path": "data/series/f.json",
-      "count": 241
+      "count": 242
     },
     {
       "bucket": "g",
       "path": "data/series/g.json",
-      "count": 216
+      "count": 217
     },
     {
       "bucket": "h",
@@ -202,7 +202,7 @@
     {
       "bucket": "j",
       "path": "data/series/j.json",
-      "count": 117
+      "count": 118
     },
     {
       "bucket": "k",
@@ -217,22 +217,22 @@
     {
       "bucket": "m",
       "path": "data/series/m.json",
-      "count": 572
+      "count": 573
     },
     {
       "bucket": "n",
       "path": "data/series/n.json",
-      "count": 207
+      "count": 208
     },
     {
       "bucket": "o",
       "path": "data/series/o.json",
-      "count": 765
+      "count": 769
     },
     {
       "bucket": "p",
       "path": "data/series/p.json",
-      "count": 369
+      "count": 370
     },
     {
       "bucket": "q",
@@ -247,7 +247,7 @@
     {
       "bucket": "s",
       "path": "data/series/s.json",
-      "count": 630
+      "count": 633
     },
     {
       "bucket": "t",

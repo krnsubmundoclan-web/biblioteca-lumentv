@@ -1,9 +1,9 @@
 """Gera e atualiza a Biblioteca de Informacoes LumenTV (Filmes, Series e Episodios).
 
 Extrai titulos via Xtream Codes (sem expor URLs/credenciais quando
-PUBLIC_METADATA_ONLY=true), enriquece em lote via IMDb Datasets e de forma
-incremental via TVmaze, Jikan (animes), Trakt e Fanart.tv, salvando em shards
-leves em `data/filmes/` e `data/series/`.
+PUBLIC_METADATA_ONLY=true), enriquece em lote via IMDb Datasets, Wikidata (CC0)
+e Wikipedia PT (CC BY-SA), e de forma incremental via TVmaze (CC BY-SA), Jikan,
+Trakt e Fanart.tv, salvando em shards leves em `data/filmes/` e `data/series/`.
 """
 
 from __future__ import annotations
@@ -18,10 +18,12 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import common, sync_imdb
+    from . import common, sync_cinemeta, sync_imdb, sync_open_meta
 except ImportError:
     import common
+    import sync_cinemeta
     import sync_imdb
+    import sync_open_meta
 
 TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("4K", re.compile(r"(?i)\b(?:4K|UHD|2160P?)\b")),
@@ -38,18 +40,77 @@ CLEAN_TECH_RE = re.compile(
     r"(?i)\b(?:4K|UHD|FHD|HD|SD|DV|HDR|DUB|DUBLADO|LEG|LEGENDADO|DUAL|NACIONAL|LAN[ÇC]AMENTO)\b"
 )
 MULTI_SPACE_RE = re.compile(r"\s+")
+EPISODE_CODE_RE = re.compile(
+    r"(?i)(?:\b[ST]\s?\d{1,2}\s*[.\-:_x|]?\s*(?:EP?|CAP)?\s*\d{1,4}\b|\b\d{1,2}x\d{1,3}\b)"
+)
 
 EXTERNAL_DELAY_SECONDS = 0.25
 ANIME_CATEGORY_HINTS = ("crunchyroll", "funimation", "anime", "animacao", "animação")
-NON_GENRE_VOD_CATEGORIES = {
-    "lancamentos",
-    "legendados",
-    "4k",
-    "oscar",
-    "oscar 2024",
-    "oscar 2025",
-    "cinema",
+
+# Mapeia generos reais padronizados (separa de categorias do fornecedor)
+CANONICAL_GENRES: dict[str, str] = {
+    "acao": "Ação",
+    "action": "Ação",
+    "aventura": "Aventura",
+    "adventure": "Aventura",
+    "animacao": "Animação",
+    "animation": "Animação",
+    "biografia": "Biografia",
+    "biography": "Biografia",
+    "comedia": "Comédia",
+    "comedy": "Comédia",
+    "crime": "Crime",
+    "policial": "Crime",
+    "documentario": "Documentário",
+    "documentary": "Documentário",
+    "drama": "Drama",
+    "esporte": "Esporte",
+    "sport": "Esporte",
+    "sports": "Esporte",
+    "familia": "Família",
+    "family": "Família",
+    "infantil": "Infantil",
+    "infantis": "Infantil",
+    "kids": "Infantil",
+    "fantasia": "Fantasia",
+    "fantasy": "Fantasia",
+    "faroeste": "Faroeste",
+    "western": "Faroeste",
+    "ficcao cientifica": "Ficção Científica",
+    "sci-fi": "Ficção Científica",
+    "science fiction": "Ficção Científica",
+    "guerra": "Guerra",
+    "war": "Guerra",
+    "historia": "História",
+    "history": "História",
+    "misterio": "Mistério",
+    "mystery": "Mistério",
+    "musica": "Música",
+    "music": "Música",
+    "musical": "Musical",
+    "romance": "Romance",
+    "suspense": "Suspense",
+    "thriller": "Suspense",
+    "terror": "Terror",
+    "horror": "Terror",
+    "reality": "Reality",
+    "reality-tv": "Reality",
 }
+
+
+def normalize_clean_genres(raw_genres: list[str]) -> list[str]:
+    """Filtra e padroniza apenas generos reais, removendo categorias de fornecedor."""
+    cleaned: list[str] = []
+    for item in raw_genres:
+        if not item:
+            continue
+        for part in re.split(r"[,/&|]+", str(item)):
+            norm = common.normalize_ascii(part).strip()
+            norm = re.sub(r"\s+", " ", norm)
+            canonical = CANONICAL_GENRES.get(norm)
+            if canonical and canonical not in cleaned:
+                cleaned.append(canonical)
+    return cleaned
 
 
 def clean_media_title(raw_name: str) -> tuple[str, int | None, list[str]]:
@@ -71,6 +132,35 @@ def clean_category_label(raw_cat: str) -> str:
     text = re.sub(r"^[^\wÀ-ÿ]+", "", raw_cat or "").strip()
     text = re.sub(r"(?i)^filmes\s*[-|:]\s*", "", text).strip()
     return re.sub(r"\s+", " ", text)
+
+
+def clean_episode_name(raw_ep_title: str, series_title: str) -> str:
+    """Extrai apenas o titulo real do episodio, descartando codigos S01E01 e '_'."""
+    raw = str(raw_ep_title or "").strip()
+    if not raw or raw.lower() == "null":
+        return ""
+    if "_" in raw:
+        # Remove '_' comum em nomes de arquivo e verifica se sobrou algo util alem do codigo
+        raw = raw.replace("_", " ")
+
+    # Se tiver codigo S01E01 / 1x02, pega apenas o que vier DEPOIS do codigo
+    m = EPISODE_CODE_RE.search(raw)
+    if m:
+        after = raw[m.end() :].strip(" -–—:|·.")
+        if not after or after.isdigit() or EPISODE_CODE_RE.search(after):
+            return ""
+        candidate = after
+    else:
+        candidate = raw
+
+    candidate = MULTI_SPACE_RE.sub(" ", candidate).strip(" -–—:|·.")
+    if not candidate or candidate.isdigit():
+        return ""
+    if common.title_key(candidate) == common.title_key(series_title):
+        return ""
+    if EPISODE_CODE_RE.search(candidate):
+        return ""
+    return candidate
 
 
 def normalize_id(raw_id: Any) -> int | str:
@@ -102,16 +192,6 @@ def make_media_key(title: str, year: int | None) -> str:
     """Gera chave unica estavel compativel com o Lumen TV."""
     tk = common.title_key(title)
     return f"{tk}|{year}" if year else tk
-
-
-def query_tvmaze(title: str) -> dict[str, Any] | None:
-    """Busca serie e episodios no TVmaze."""
-    if not title:
-        return None
-    query = urllib.parse.urlencode({"q": title, "embed": "episodes"})
-    data = common.fetch_json(f"https://api.tvmaze.com/singlesearch/shows?{query}")
-    time.sleep(EXTERNAL_DELAY_SECONDS)
-    return data if isinstance(data, dict) else None
 
 
 def query_jikan_anime(title: str) -> dict[str, Any] | None:
@@ -150,21 +230,22 @@ def query_trakt(title: str, expected_type: str, trakt_client_id: str) -> dict[st
 
 
 def pick_fanart_image(entries: Any) -> str:
-    """Seleciona a melhor URL de imagem nas listas do Fanart.tv."""
+    """Seleciona a melhor URL HTTPS nas listas do Fanart.tv."""
     if not isinstance(entries, list):
         return ""
     for lang in ("pt", "en", "00", ""):
         for entry in entries:
             if isinstance(entry, dict) and entry.get("url"):
                 if not lang or entry.get("lang") == lang:
-                    return str(entry["url"])
+                    return sync_open_meta.upgrade_https(entry["url"])
     return ""
 
 
 def query_fanart(media_type: str, external_id: Any, fanart_api_key: str) -> dict[str, str]:
-    """Busca poster e backdrop HD no Fanart.tv."""
+    """Busca poster, backdrop 16:9 e logo transparente no Fanart.tv."""
+    empty = {"poster": "", "backdrop": "", "logo": ""}
     if not external_id or not fanart_api_key:
-        return {"poster": "", "backdrop": ""}
+        return empty
     endpoint = "movies" if media_type == "movie" else "tv"
     url = (
         f"https://webservice.fanart.tv/v3/{endpoint}/"
@@ -173,16 +254,22 @@ def query_fanart(media_type: str, external_id: Any, fanart_api_key: str) -> dict
     data = common.fetch_json(url)
     time.sleep(EXTERNAL_DELAY_SECONDS)
     if not isinstance(data, dict):
-        return {"poster": "", "backdrop": ""}
+        return empty
     if media_type == "movie":
         poster = pick_fanart_image(data.get("movieposter"))
         backdrop = pick_fanart_image(data.get("moviebackground")) or pick_fanart_image(
             data.get("hdmovieclearart")
         )
+        logo = pick_fanart_image(data.get("hdmovielogo")) or pick_fanart_image(
+            data.get("movielogo")
+        )
     else:
         poster = pick_fanart_image(data.get("tvposter"))
         backdrop = pick_fanart_image(data.get("showbackground"))
-    return {"poster": poster, "backdrop": backdrop}
+        logo = pick_fanart_image(data.get("hdtvlogo")) or pick_fanart_image(
+            data.get("clearlogo")
+        )
+    return {"poster": poster, "backdrop": backdrop, "logo": logo}
 
 
 def load_existing_shards(folder: Path) -> dict[str, dict[str, Any]]:
@@ -199,8 +286,8 @@ def load_existing_shards(folder: Path) -> dict[str, dict[str, Any]]:
 
 
 def safe_image_url(url: Any, config: dict[str, str], public_only: bool) -> str:
-    """Retorna URL de imagem publica validando contra vazamento de servidor Xtream."""
-    raw = str(url or "").strip()
+    """Garante URL HTTPS valida e sem vazamento do servidor Xtream."""
+    raw = sync_open_meta.upgrade_https(str(url or "").strip())
     if not raw:
         return ""
     if public_only and not common.is_safe_public_image_url(raw, config):
@@ -225,7 +312,7 @@ def consolidate_movies(
     config: dict[str, str],
     public_only: bool,
 ) -> list[dict[str, Any]]:
-    """Agrupa filmes duplicados entre categorias preservando todos os generos/tags."""
+    """Agrupa filmes duplicados entre categorias separando generos limpos de categorias."""
     grouped: dict[str, dict[str, Any]] = {}
     fallback_by_title: dict[str, str] = {}
 
@@ -246,7 +333,6 @@ def consolidate_movies(
         fallback_by_title.setdefault(tkey, key)
 
         cat_name = clean_category_label(vod_cats.get(str(raw.get("category_id") or ""), ""))
-        cat_norm = common.normalize_ascii(cat_name)
         stream_id = normalize_id(raw.get("stream_id"))
         ext = str(raw.get("container_extension") or "mp4").strip() or "mp4"
         poster = safe_image_url(raw.get("stream_icon"), config, public_only)
@@ -270,8 +356,9 @@ def consolidate_movies(
 
         if cat_name and cat_name not in entry["categories"]:
             entry["categories"].append(cat_name)
-            if cat_norm not in NON_GENRE_VOD_CATEGORIES and cat_name not in entry["genres"]:
-                entry["genres"].append(cat_name)
+            for g in normalize_clean_genres([cat_name]):
+                if g not in entry["genres"]:
+                    entry["genres"].append(g)
         for tag in tags:
             if tag not in entry["tags"]:
                 entry["tags"].append(tag)
@@ -296,70 +383,181 @@ def enrich_movies(
     consolidated: list[dict[str, Any]],
     cached_movies: dict[str, dict[str, Any]],
     imdb_lookup: dict[str, dict[str, Any]],
+    wikidata_by_imdb: dict[str, dict[str, Any]],
+    wiki_summaries: dict[str, str],
+    wiki_direct_summaries: dict[str, str],
+    discovered_imdb: dict[str, str],
+    cinemeta_map: dict[tuple[str, str], dict[str, Any]],
+    config: dict[str, str],
     trakt_client_id: str,
     fanart_api_key: str,
     public_only: bool,
     max_external_lookups: int,
 ) -> list[dict[str, Any]]:
-    """Enriquece filmes usando cache, IMDb Dataset e APIs incrementais."""
+    """Enriquece filmes usando cache, IMDb, Wikidata/Wikipedia PT, Cinemeta e APIs."""
     lookups_done = 0
     results: list[dict[str, Any]] = []
 
+    pre_docs: list[dict[str, Any]] = []
+    wiki_pending_titles: list[str] = []
+    wiki_pending_indices: list[int] = []
+
     for item in consolidated:
         key = item["key"]
-        cached = cached_movies.get(key) or {}
+        cached = cached_movies.get(key) or cached_movies.get(item["titleKey"]) or {}
         cached_img = cached.get("image") or {}
 
         imdb_hit = imdb_find(imdb_lookup, "movie", item["titleKey"], item["year"])
-        imdb_id = str(cached.get("imdbId") or (imdb_hit or {}).get("imdbId") or "")
-        year = item["year"] or cached.get("year") or (imdb_hit or {}).get("year")
-        rating = (imdb_hit or {}).get("rating") or cached.get("rating") or item["rating"]
+        imdb_id = str(
+            cached.get("imdbId")
+            or (imdb_hit or {}).get("imdbId")
+            or discovered_imdb.get(key)
+            or ""
+        )
+        wd_hit = wikidata_by_imdb.get(imdb_id) or {}
+        cm_meta = cinemeta_map.get(("movie", imdb_id)) or {}
+        cm_art = sync_cinemeta.extract_cinemeta_artwork(cm_meta)
 
-        genres: list[str] = []
-        for g in ((imdb_hit or {}).get("genres") or []) + (cached.get("genres") or []) + item["genres"]:
-            if g and g not in genres:
-                genres.append(g)
+        year = (
+            item["year"]
+            or (imdb_hit or {}).get("year")
+            or wd_hit.get("year")
+            or common.extract_year(cm_meta.get("releaseInfo"))
+            or cached.get("year")
+        )
+        rating = (
+            (imdb_hit or {}).get("rating")
+            or common.to_float(cm_meta.get("imdbRating"))
+            or cached.get("rating")
+            or item["rating"]
+        )
 
-        summary = str(cached.get("summary") or "")
-        poster = str(cached_img.get("poster") or item["poster"] or "")
-        backdrop = str(cached_img.get("backdrop") or "")
+        raw_genres = (
+            (wd_hit.get("genres") or [])
+            + ((imdb_hit or {}).get("genres") or [])
+            + (cm_meta.get("genres") or [])
+            + (cached.get("genres") or [])
+            + item["genres"]
+        )
+        genres = normalize_clean_genres(raw_genres)
 
-        needs_trakt = bool(trakt_client_id and not summary)
-        needs_fanart = bool(fanart_api_key and imdb_id and (not poster or not backdrop))
+        ptwiki = str(cached.get("ptwiki") or wd_hit.get("ptwiki") or "")
+        pt_summary = sync_open_meta.truncate_summary(
+            (wiki_summaries.get(ptwiki) if ptwiki else "")
+            or wiki_direct_summaries.get(key)
+            or (cached.get("summary") if ptwiki else "")
+        )
+        if not pt_summary and cached.get("summary") and not cm_meta.get("description"):
+            pt_summary = sync_open_meta.truncate_summary(cached.get("summary"))
+        poster = safe_image_url(cached_img.get("poster") or item["poster"] or cm_art["poster"], config, public_only)
+        backdrop = safe_image_url(cached_img.get("backdrop") or cm_art["backdrop"], config, public_only)
+        logo = safe_image_url(cached_img.get("logo") or wd_hit.get("logo") or cm_art["logo"], config, public_only)
 
-        if (needs_trakt or needs_fanart) and (max_external_lookups == 0 or lookups_done < max_external_lookups):
-            if needs_trakt:
-                trakt_data = query_trakt(item["title"], "movie", trakt_client_id)
+        # Busca Wikidata PT e Cinemeta Search para titulos ainda sem IMDb ID ou ptwiki
+        if (not imdb_id or not pt_summary or not year) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            if not imdb_id or not ptwiki:
+                wd_search = sync_open_meta.search_wikidata_entity_pt(item["title"], "movie")
                 lookups_done += 1
-                if trakt_data:
-                    summary = summary or common.strip_html(trakt_data.get("overview"))
-                    year = year or common.to_int(trakt_data.get("year"))
-                    if rating is None:
-                        rating = common.to_float(trakt_data.get("rating"))
-                    imdb_id = imdb_id or str((trakt_data.get("ids") or {}).get("imdb") or "")
-                    needs_fanart = bool(fanart_api_key and imdb_id and (not poster or not backdrop))
-            if needs_fanart and (max_external_lookups == 0 or lookups_done < max_external_lookups):
-                fanart = query_fanart("movie", imdb_id, fanart_api_key)
-                lookups_done += 1
-                poster = poster or fanart["poster"]
-                backdrop = backdrop or fanart["backdrop"]
+                if wd_search:
+                    imdb_id = imdb_id or str(wd_search.get("imdbId") or "")
+                    year = year or wd_search.get("year")
+                    ptwiki = ptwiki or str(wd_search.get("ptwiki") or "")
+                    logo = logo or str(wd_search.get("logo") or "")
+                    eng_title = str(wd_search.get("englishTitle") or "")
+                    if eng_title and imdb_hit is None:
+                        eng_hit = imdb_find(imdb_lookup, "movie", common.title_key(eng_title), year)
+                        if eng_hit:
+                            rating = rating or eng_hit.get("rating")
+                            genres = normalize_clean_genres(genres + (eng_hit.get("genres") or []))
 
+            if not imdb_id and (max_external_lookups == 0 or lookups_done < max_external_lookups):
+                cm_hit = sync_cinemeta.search_cinemeta("movie", item["title"])
+                lookups_done += 1
+                if cm_hit:
+                    imdb_id = str(cm_hit.get("imdb_id") or cm_hit.get("id") or "")
+                    year = year or common.extract_year(cm_hit.get("releaseInfo"))
+                    cm_meta2 = sync_cinemeta.fetch_cinemeta_meta("movie", imdb_id)
+                    if cm_meta2:
+                        cm_art2 = sync_cinemeta.extract_cinemeta_artwork(cm_meta2)
+                        poster = poster or cm_art2["poster"]
+                        backdrop = backdrop or cm_art2["backdrop"]
+                        logo = logo or cm_art2["logo"]
+                        rating = rating or common.to_float(cm_meta2.get("imdbRating"))
+                        genres = normalize_clean_genres(genres + (cm_meta2.get("genres") or []))
+                        cm_meta = cm_meta2
+
+            if ptwiki and not pt_summary:
+                wiki_pending_titles.append(ptwiki)
+                wiki_pending_indices.append(len(pre_docs))
+
+        summary = pt_summary or sync_open_meta.truncate_summary(cm_meta.get("description"))
+
+        if trakt_client_id and not pt_summary and (max_external_lookups == 0 or lookups_done < max_external_lookups):
+            trakt_data = query_trakt(item["title"], "movie", trakt_client_id)
+            lookups_done += 1
+            if trakt_data:
+                summary = sync_open_meta.truncate_summary(trakt_data.get("overview")) or summary
+                year = year or common.to_int(trakt_data.get("year"))
+                if rating is None:
+                    rating = common.to_float(trakt_data.get("rating"))
+                imdb_id = imdb_id or str((trakt_data.get("ids") or {}).get("imdb") or "")
+
+        if fanart_api_key and imdb_id and (not backdrop or not logo or not poster) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            fanart = query_fanart("movie", imdb_id, fanart_api_key)
+            lookups_done += 1
+            poster = poster or fanart["poster"]
+            backdrop = backdrop or fanart["backdrop"]
+            logo = logo or fanart["logo"]
+
+        final_key = make_media_key(item["title"], year)
         doc: dict[str, Any] = {
-            "key": key,
+            "key": final_key,
             "contentType": "movie",
             "title": item["title"],
             "year": year,
             "rating": rating,
             "imdbId": imdb_id,
+            "ptwiki": ptwiki,
             "genres": genres,
             "categories": item["categories"],
             "tags": item["tags"],
             "summary": summary,
-            "image": {"poster": poster, "backdrop": backdrop},
+            "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
         }
         if not public_only:
             doc["streams"] = item["streams"]
-        results.append(doc)
+        pre_docs.append(doc)
+
+    if wiki_pending_titles:
+        extra_wiki = sync_open_meta.fetch_wikipedia_pt_summaries(wiki_pending_titles)
+        for doc_idx, title_ref in zip(wiki_pending_indices, wiki_pending_titles):
+            if extra_wiki.get(title_ref):
+                pre_docs[doc_idx]["summary"] = extra_wiki[title_ref]
+
+    seen_keys: dict[str, dict[str, Any]] = {}
+    for doc in pre_docs:
+        k = doc["key"]
+        if k not in seen_keys:
+            seen_keys[k] = doc
+        else:
+            prev = seen_keys[k]
+            if not prev["summary"] and doc["summary"]:
+                prev["summary"] = doc["summary"]
+            if not prev["image"]["backdrop"] and doc["image"]["backdrop"]:
+                prev["image"]["backdrop"] = doc["image"]["backdrop"]
+            if not prev["image"]["logo"] and doc["image"]["logo"]:
+                prev["image"]["logo"] = doc["image"]["logo"]
+            for c in doc["categories"]:
+                if c not in prev["categories"]:
+                    prev["categories"].append(c)
+            for g in doc["genres"]:
+                if g not in prev["genres"]:
+                    prev["genres"].append(g)
+    results = list(seen_keys.values())
 
     print(f"[INFO] Filmes processados: {len(results)} (chamadas externas neste ciclo: {lookups_done}).")
     return results
@@ -371,7 +569,7 @@ def consolidate_series(
     config: dict[str, str],
     public_only: bool,
 ) -> list[dict[str, Any]]:
-    """Agrupa series duplicadas (ex.: variacoes com '_' ou '!') preservando todas as categorias."""
+    """Agrupa series duplicadas preservando categorias e generos limpos."""
     grouped: dict[str, dict[str, Any]] = {}
 
     for raw in raw_series_list:
@@ -386,7 +584,7 @@ def consolidate_series(
 
         sid = normalize_id(raw.get("series_id"))
         cat_name = clean_category_label(series_cats.get(str(raw.get("category_id") or ""), ""))
-        genres = [g.strip() for g in str(raw.get("genre") or "").split(",") if g.strip()]
+        genres = normalize_clean_genres([str(raw.get("genre") or "")])
         backdrop_raw = raw.get("backdrop_path")
         backdrop = (
             str(backdrop_raw[0]).strip()
@@ -395,16 +593,19 @@ def consolidate_series(
         )
         poster = safe_image_url(raw.get("cover"), config, public_only)
         backdrop = safe_image_url(backdrop, config, public_only)
-        summary = common.strip_html(raw.get("plot"))
+        summary = sync_open_meta.truncate_summary(raw.get("plot"))
         rating = common.to_float(raw.get("rating"))
         last_modified = str(raw.get("last_modified") or "")
 
+        rel_year = common.extract_year(raw.get("releaseDate") or raw.get("release_date"))
+        if rel_year and rel_year >= 2026:
+            rel_year = None
         entry = grouped.get(tkey)
         if entry is None:
             entry = {
                 "key": tkey,
                 "title": clean_title,
-                "year": year or common.extract_year(raw.get("releaseDate") or raw.get("release_date")),
+                "year": year or rel_year,
                 "rating": rating,
                 "genres": genres,
                 "categories": [],
@@ -430,8 +631,9 @@ def consolidate_series(
             entry["poster"] = poster
         if not entry["backdrop"] and backdrop:
             entry["backdrop"] = backdrop
-        if not entry["genres"] and genres:
-            entry["genres"] = genres
+        for g in genres:
+            if g not in entry["genres"]:
+                entry["genres"].append(g)
         if last_modified > entry["lastModified"]:
             entry["lastModified"] = last_modified
 
@@ -468,7 +670,7 @@ def index_tvmaze_episodes(tvmaze_show: dict[str, Any] | None) -> dict[tuple[int,
             continue
         season_num = common.to_int(ep.get("season"))
         ep_num = common.to_int(ep.get("number"))
-        if season_num is not None and ep_num is not None:
+        if season_num and season_num > 0 and ep_num and ep_num > 0:
             indexed[(season_num, ep_num)] = ep
     return indexed
 
@@ -486,18 +688,22 @@ def index_cached_episodes(cached_series: dict[str, Any] | None) -> dict[tuple[in
             if not isinstance(ep, dict):
                 continue
             enum = common.to_int(ep.get("episodeNumber"))
-            if snum is not None and enum is not None:
+            if snum and snum > 0 and enum and enum > 0:
                 indexed[(snum, enum)] = ep
     return indexed
 
 
-def is_episode_complete(ep: dict[str, Any] | None) -> bool:
-    """Verifica se o episodio ja possui sinopse e frame preenchidos."""
+def is_episode_complete(ep: dict[str, Any] | None, series_poster: str) -> bool:
+    """Verifica se o episodio ja possui nome real ou sinopse + cena propria (nao a capa vertical)."""
     if not isinstance(ep, dict):
         return False
     img = ep.get("image") or {}
-    has_frame = bool(str(img.get("frameMedium") or "").strip() or str(img.get("frameOriginal") or "").strip())
-    return bool(str(ep.get("summary") or "").strip() and has_frame)
+    fm = str(img.get("frameMedium") or "").strip()
+    fo = str(img.get("frameOriginal") or "").strip()
+    has_real_frame = bool((fm and fm != series_poster) or (fo and fo != series_poster))
+    has_real_name = bool(str(ep.get("name") or "").strip())
+    has_summary = bool(str(ep.get("summary") or "").strip())
+    return has_real_frame and (has_real_name or has_summary)
 
 
 def parse_runtime_minutes(raw_ep: dict[str, Any]) -> int | None:
@@ -509,18 +715,63 @@ def parse_runtime_minutes(raw_ep: dict[str, Any]) -> int | None:
     return common.to_int(info.get("duration"))
 
 
+def build_clean_episode_doc(
+    season_num: int,
+    ep_num: int,
+    ep_name: str,
+    airdate: str,
+    runtime: int | None,
+    ep_summary: str,
+    frame_m: str,
+    frame_o: str,
+    stream_id: Any = None,
+    ext: str = "mp4",
+    config: dict[str, str] | None = None,
+    public_only: bool = True,
+) -> dict[str, Any]:
+    """Monta documento enxuto de episodio dentro das regras do app."""
+    ep_doc: dict[str, Any] = {
+        "season": season_num,
+        "episodeNumber": ep_num,
+        "name": ep_name,
+    }
+    if airdate:
+        ep_doc["airdate"] = airdate
+    if runtime and runtime > 0:
+        ep_doc["runtime"] = runtime
+    if ep_summary:
+        ep_doc["summary"] = ep_summary
+    if frame_m or frame_o:
+        ep_doc["image"] = {
+            "frameMedium": frame_m or frame_o,
+            "frameOriginal": frame_o or frame_m,
+        }
+    if not public_only and stream_id is not None and config:
+        ep_doc["id"] = stream_id
+        ep_doc["stream"] = {
+            "videoUrl": build_stream_url(config, "series", stream_id, ext),
+            "extension": ext,
+        }
+    return ep_doc
+
+
 def process_series(
     consolidated: list[dict[str, Any]],
     cached_series_map: dict[str, dict[str, Any]],
     imdb_lookup: dict[str, dict[str, Any]],
+    wikidata_by_imdb: dict[str, dict[str, Any]],
+    wiki_summaries: dict[str, str],
+    wiki_direct_summaries: dict[str, str],
+    discovered_imdb: dict[str, str],
+    cinemeta_map: dict[tuple[str, str], dict[str, Any]],
     config: dict[str, str],
     trakt_client_id: str,
     fanart_api_key: str,
     public_only: bool,
     max_external_lookups: int,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Processa series e episodios com cache incremental e enriquecimento externo."""
-    # Baixa get_series_info apenas para series novas ou modificadas
+    """Processa series e episodios com cache incremental e enriquecimento em fontes abertas."""
+    # So consulta get_series_info para series novas ou com lastModified alterado
     to_fetch_info: list[dict[str, Any]] = []
     for item in consolidated:
         cached = cached_series_map.get(item["key"])
@@ -531,25 +782,35 @@ def process_series(
         if not (has_cached_seasons and same_modified and public_only):
             to_fetch_info.append(item)
 
-    fetched_info: dict[str, list[dict[str, Any]]] = {}
+    fetched_info: dict[str, tuple[list[dict[str, Any]], dict[str, Any]]] = {}
 
-    def fetch_one_series(item: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+    def fetch_one_series(item: dict[str, Any]) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
         all_eps: list[dict[str, Any]] = []
+        extra_info: dict[str, Any] = {}
         for sid in item["seriesIds"]:
-            info = common.fetch_json(build_xtream_api_url(config, "get_series_info", series_id=sid), timeout=15)
+            info = common.fetch_json(
+                build_xtream_api_url(config, "get_series_info", series_id=sid),
+                headers={"User-Agent": common.XTREAM_USER_AGENT},
+                timeout=15,
+            )
             if isinstance(info, dict):
+                s_info = info.get("info")
+                if isinstance(s_info, dict) and not extra_info:
+                    extra_info = s_info
                 all_eps.extend(extract_xtream_episodes(info))
-        return item["key"], all_eps
+        return item["key"], all_eps, extra_info
 
     if to_fetch_info:
         print(f"[INFO] Consultando get_series_info para {len(to_fetch_info)} series...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-            for s_key, eps in pool.map(fetch_one_series, to_fetch_info):
-                fetched_info[s_key] = eps
+            for s_key, eps, s_info in pool.map(fetch_one_series, to_fetch_info):
+                fetched_info[s_key] = (eps, s_info)
 
     lookups_done = 0
     series_full: list[dict[str, Any]] = []
     series_index: list[dict[str, Any]] = []
+    wiki_pending_titles: list[str] = []
+    wiki_pending_indices: list[int] = []
 
     for item in consolidated:
         key = item["key"]
@@ -558,156 +819,314 @@ def process_series(
         cached_img = cached.get("image") or {}
 
         imdb_hit = imdb_find(imdb_lookup, "series", key, item["year"])
-        imdb_id = str(cached.get("imdbId") or (imdb_hit or {}).get("imdbId") or "")
-        year = item["year"] or cached.get("year") or (imdb_hit or {}).get("year")
-        rating = (imdb_hit or {}).get("rating") or cached.get("rating") or item["rating"]
+        imdb_id = str(
+            cached.get("imdbId")
+            or (imdb_hit or {}).get("imdbId")
+            or discovered_imdb.get(key)
+            or ""
+        )
+        wd_hit = wikidata_by_imdb.get(imdb_id) or {}
+        cm_meta = cinemeta_map.get(("series", imdb_id)) or {}
+        cm_art = sync_cinemeta.extract_cinemeta_artwork(cm_meta)
+        cm_eps = sync_cinemeta.parse_cinemeta_episodes(cm_meta)
 
-        genres: list[str] = []
-        for g in ((imdb_hit or {}).get("genres") or []) + (cached.get("genres") or []) + item["genres"]:
-            if g and g not in genres:
-                genres.append(g)
+        cached_yr = cached.get("year")
+        if cached_yr and cached_yr >= 2026 and not item["year"]:
+            cached_yr = None
+        year = (
+            (imdb_hit or {}).get("year")
+            or wd_hit.get("year")
+            or common.extract_year(cm_meta.get("releaseInfo"))
+            or item["year"]
+            or cached_yr
+        )
+        rating = (
+            (imdb_hit or {}).get("rating")
+            or common.to_float(cm_meta.get("imdbRating"))
+            or cached.get("rating")
+            or item["rating"]
+        )
 
-        summary = str(cached.get("summary") or item["summary"] or "")
-        poster = str(cached_img.get("poster") or item["poster"] or "")
-        backdrop = str(cached_img.get("backdrop") or item["backdrop"] or "")
+        raw_genres = (
+            (wd_hit.get("genres") or [])
+            + ((imdb_hit or {}).get("genres") or [])
+            + (cm_meta.get("genres") or [])
+            + (cached.get("genres") or [])
+            + item["genres"]
+        )
+        genres = normalize_clean_genres(raw_genres)
 
-        raw_episodes = fetched_info.get(key)
-        seasons_list: list[dict[str, Any]] = []
+        ptwiki = str(cached.get("ptwiki") or wd_hit.get("ptwiki") or "")
+        tvmaze_id = str(cached.get("tvmazeId") or wd_hit.get("tvmazeId") or "")
+        tvdb_id = str(cached.get("tvdbId") or wd_hit.get("tvdbId") or "")
 
-        if raw_episodes is None:
-            # Reaproveita temporadas ja salvas quando nao precisou reconsultar get_series_info
-            seasons_list = list(cached.get("seasons") or [])
-        else:
-            # Mescla episodios deduplicados por (season, episodeNumber)
-            ep_slots: dict[tuple[int, int], dict[str, Any]] = {}
+        fetched_pair = fetched_info.get(key)
+        raw_episodes = fetched_pair[0] if fetched_pair else None
+        xtream_extra = fetched_pair[1] if fetched_pair else {}
+
+        pt_summary = sync_open_meta.truncate_summary(
+            (wiki_summaries.get(ptwiki) if ptwiki else "")
+            or wiki_direct_summaries.get(key)
+            or (cached.get("summary") if ptwiki else "")
+            or item["summary"]
+            or xtream_extra.get("plot")
+        )
+        if not pt_summary and cached.get("summary") and not cm_meta.get("description"):
+            pt_summary = sync_open_meta.truncate_summary(cached.get("summary"))
+        summary = pt_summary or sync_open_meta.truncate_summary(cm_meta.get("description"))
+        poster = safe_image_url(cached_img.get("poster") or item["poster"] or cm_art["poster"], config, public_only)
+        backdrop = safe_image_url(
+            cached_img.get("backdrop")
+            or item["backdrop"]
+            or cm_art["backdrop"]
+            or (
+                xtream_extra.get("backdrop_path")[0]
+                if isinstance(xtream_extra.get("backdrop_path"), list) and xtream_extra.get("backdrop_path")
+                else xtream_extra.get("backdrop_path")
+            ),
+            config,
+            public_only,
+        )
+        logo = safe_image_url(cached_img.get("logo") or wd_hit.get("logo") or cm_art["logo"], config, public_only)
+
+        # Constroi slots de episodios a partir da API Xtream OU do cache ja salvo
+        ep_slots: dict[tuple[int, int], dict[str, Any]] = {}
+        from_cache_only = raw_episodes is None
+        if raw_episodes is not None:
             for raw_ep in raw_episodes:
                 if raw_ep.get("id") is None:
                     continue
                 snum = common.to_int(raw_ep.get("season"), 1) or 1
                 enum = common.to_int(raw_ep.get("episode_num"), 0) or 0
-                if (snum, enum) not in ep_slots:
+                if snum > 0 and enum > 0 and (snum, enum) not in ep_slots:
                     ep_slots[(snum, enum)] = raw_ep
+        else:
+            for pair, c_ep in cached_eps.items():
+                ep_slots[pair] = c_ep
 
-            all_eps_complete = bool(ep_slots) and all(
-                is_episode_complete(cached_eps.get(pair)) for pair in ep_slots
-            )
-            need_external = (not summary or not poster or not all_eps_complete) and (
-                max_external_lookups == 0 or lookups_done < max_external_lookups
-            )
+        # Verifica se episodios ainda precisam de nome/sinopse/cena real (NAO pula mais o cache!)
+        all_eps_complete = bool(ep_slots) and all(
+            is_episode_complete(cached_eps.get(pair), poster) or ((pair in cm_eps) and bool(cm_eps[pair].get("thumbnail")))
+            for pair in ep_slots
+        )
 
-            tvmaze_show: dict[str, Any] | None = None
-            tvmaze_eps: dict[tuple[int, int], dict[str, Any]] = {}
-            tvdb_id: Any = cached.get("tvdbId")
-
-            if need_external:
-                tvmaze_show = query_tvmaze(item["title"])
+        need_wd_search = (not imdb_id or not ptwiki or not tvmaze_id) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        )
+        eng_title = str((imdb_hit or {}).get("primaryTitle") or (imdb_hit or {}).get("originalTitle") or "")
+        if need_wd_search and (not pt_summary or not all_eps_complete or not backdrop):
+            wd_search = sync_open_meta.search_wikidata_entity_pt(item["title"], "series")
+            lookups_done += 1
+            if wd_search:
+                imdb_id = imdb_id or str(wd_search.get("imdbId") or "")
+                tvdb_id = tvdb_id or str(wd_search.get("tvdbId") or "")
+                tvmaze_id = tvmaze_id or str(wd_search.get("tvmazeId") or "")
+                year = year or wd_search.get("year")
+                ptwiki = ptwiki or str(wd_search.get("ptwiki") or "")
+                logo = logo or str(wd_search.get("logo") or "")
+                eng_title = eng_title or str(wd_search.get("englishTitle") or "")
+                if ptwiki and not pt_summary:
+                    wiki_pending_titles.append(ptwiki)
+                    wiki_pending_indices.append(len(series_full))
+            if not imdb_id and (max_external_lookups == 0 or lookups_done < max_external_lookups):
+                cm_hit = sync_cinemeta.search_cinemeta("series", item["title"])
                 lookups_done += 1
+                if cm_hit:
+                    imdb_id = str(cm_hit.get("imdb_id") or cm_hit.get("id") or "")
+                    cm_meta2 = sync_cinemeta.fetch_cinemeta_meta("series", imdb_id)
+                    if cm_meta2:
+                        cm_art2 = sync_cinemeta.extract_cinemeta_artwork(cm_meta2)
+                        cm_eps = sync_cinemeta.parse_cinemeta_episodes(cm_meta2)
+                        poster = poster or cm_art2["poster"]
+                        backdrop = backdrop or cm_art2["backdrop"]
+                        logo = logo or cm_art2["logo"]
+                        rating = rating or common.to_float(cm_meta2.get("imdbRating"))
+                        genres = normalize_clean_genres(genres + (cm_meta2.get("genres") or []))
+                        summary = summary or sync_open_meta.truncate_summary(cm_meta2.get("description"))
+                        year = year or common.extract_year(cm_meta2.get("releaseInfo"))
+
+        need_tvmaze = (not all_eps_complete or not backdrop or not summary) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        )
+        tvmaze_show: dict[str, Any] | None = None
+        tvmaze_eps: dict[tuple[int, int], dict[str, Any]] = {}
+
+        if need_tvmaze:
+            tvmaze_show = sync_open_meta.fetch_tvmaze_show_full(
+                item["title"],
+                imdb_id=imdb_id,
+                tvmaze_id=tvmaze_id,
+                tvdb_id=tvdb_id,
+                alt_title=eng_title,
+            )
+            lookups_done += 1
+            if tvmaze_show:
+                tvmaze_id = tvmaze_id or str(tvmaze_show.get("id") or "")
+                externals = tvmaze_show.get("externals") or {}
+                tvdb_id = tvdb_id or str(externals.get("thetvdb") or "")
+                imdb_id = imdb_id or str(externals.get("imdb") or "")
                 tvmaze_eps = index_tvmaze_episodes(tvmaze_show)
-                if tvmaze_show:
-                    tvdb_id = tvdb_id or (tvmaze_show.get("externals") or {}).get("thetvdb")
-                    imdb_id = imdb_id or str((tvmaze_show.get("externals") or {}).get("imdb") or "")
-                    summary = summary or common.strip_html(tvmaze_show.get("summary"))
-                    tvmaze_img = tvmaze_show.get("image") or {}
-                    poster = poster or str(tvmaze_img.get("original") or tvmaze_img.get("medium") or "")
-                    if rating is None:
-                        rating = common.to_float((tvmaze_show.get("rating") or {}).get("average"))
-
-                is_anime = any(
-                    hint in common.normalize_ascii(" ".join(item["categories"]))
-                    for hint in ANIME_CATEGORY_HINTS
+                tvmaze_bg = sync_open_meta.extract_tvmaze_backdrop(tvmaze_show)
+                backdrop = backdrop or tvmaze_bg
+                tvmaze_img = tvmaze_show.get("image") or {}
+                poster = poster or sync_open_meta.upgrade_https(
+                    tvmaze_img.get("original") or tvmaze_img.get("medium")
                 )
-                if not tvmaze_show and is_anime and (max_external_lookups == 0 or lookups_done < max_external_lookups):
-                    jikan = query_jikan_anime(item["title"])
-                    lookups_done += 1
-                    if jikan:
-                        summary = summary or common.strip_html(jikan.get("synopsis"))
-                        j_img = ((jikan.get("images") or {}).get("jpg") or {})
-                        poster = poster or str(j_img.get("large_image_url") or j_img.get("image_url") or "")
-                        if rating is None:
-                            rating = common.to_float(jikan.get("score"))
+                if rating is None:
+                    rating = common.to_float((tvmaze_show.get("rating") or {}).get("average"))
+                if not genres and isinstance(tvmaze_show.get("genres"), list):
+                    genres = normalize_clean_genres(tvmaze_show["genres"])
+                if not summary:
+                    summary = sync_open_meta.truncate_summary(tvmaze_show.get("summary"))
 
-                if trakt_client_id and (not summary or not tvdb_id) and (
-                    max_external_lookups == 0 or lookups_done < max_external_lookups
-                ):
-                    trakt_show = query_trakt(item["title"], "show", trakt_client_id)
-                    lookups_done += 1
-                    if trakt_show:
-                        summary = summary or common.strip_html(trakt_show.get("overview"))
-                        tvdb_id = tvdb_id or (trakt_show.get("ids") or {}).get("tvdb")
-                        imdb_id = imdb_id or str((trakt_show.get("ids") or {}).get("imdb") or "")
+        is_anime = any(
+            hint in common.normalize_ascii(" ".join(item["categories"]))
+            for hint in ANIME_CATEGORY_HINTS
+        )
+        if (not tvmaze_show and not summary) and is_anime and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            jikan = query_jikan_anime(eng_title or item["title"])
+            lookups_done += 1
+            if jikan:
+                summary = summary or sync_open_meta.truncate_summary(jikan.get("synopsis"))
+                j_img = (jikan.get("images") or {}).get("jpg") or {}
+                poster = poster or sync_open_meta.upgrade_https(
+                    j_img.get("large_image_url") or j_img.get("image_url")
+                )
+                if rating is None:
+                    rating = common.to_float(jikan.get("score"))
 
-                if fanart_api_key and tvdb_id and (not poster or not backdrop) and (
-                    max_external_lookups == 0 or lookups_done < max_external_lookups
-                ):
-                    fanart = query_fanart("tv", tvdb_id, fanart_api_key)
-                    lookups_done += 1
-                    poster = poster or fanart["poster"]
-                    backdrop = backdrop or fanart["backdrop"]
+        if trakt_client_id and (not summary or not tvdb_id) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            trakt_show = query_trakt(eng_title or item["title"], "show", trakt_client_id)
+            lookups_done += 1
+            if trakt_show:
+                summary = summary or sync_open_meta.truncate_summary(trakt_show.get("overview"))
+                tvdb_id = tvdb_id or str((trakt_show.get("ids") or {}).get("tvdb") or "")
+                imdb_id = imdb_id or str((trakt_show.get("ids") or {}).get("imdb") or "")
 
-            seasons_map: dict[int, list[dict[str, Any]]] = {}
-            for (snum, enum), raw_ep in ep_slots.items():
-                ep_id = normalize_id(raw_ep.get("id"))
-                ext = str(raw_ep.get("container_extension") or "mp4").strip() or "mp4"
-                cached_ep = cached_eps.get((snum, enum))
+        if fanart_api_key and tvdb_id and (not backdrop or not logo or not poster) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            fanart = query_fanart("tv", tvdb_id, fanart_api_key)
+            lookups_done += 1
+            poster = poster or fanart["poster"]
+            backdrop = backdrop or fanart["backdrop"]
+            logo = logo or fanart["logo"]
 
-                if is_episode_complete(cached_ep) and cached_ep:
-                    ep_img = cached_ep.get("image") or {}
-                    ep_doc: dict[str, Any] = {
-                        "season": snum,
-                        "episodeNumber": enum,
-                        "name": str(cached_ep.get("name") or raw_ep.get("title") or f"Episódio {enum}"),
-                        "airdate": str(cached_ep.get("airdate") or ""),
-                        "runtime": cached_ep.get("runtime"),
-                        "summary": str(cached_ep.get("summary") or ""),
-                        "image": {
-                            "frameMedium": str(ep_img.get("frameMedium") or ""),
-                            "frameOriginal": str(ep_img.get("frameOriginal") or ""),
-                        },
-                    }
-                else:
-                    ep_info = raw_ep.get("info") if isinstance(raw_ep.get("info"), dict) else {}
-                    tvmaze_ep = tvmaze_eps.get((snum, enum)) or {}
-                    tvmaze_ep_img = tvmaze_ep.get("image") or {}
-                    xtream_frame = safe_image_url(ep_info.get("movie_image"), config, public_only)
+        seasons_map: dict[int, list[dict[str, Any]]] = {}
+        for (snum, enum), slot in ep_slots.items():
+            cached_ep = cached_eps.get((snum, enum))
+            tvmaze_ep = tvmaze_eps.get((snum, enum)) or {}
+            tvmaze_ep_img = tvmaze_ep.get("image") or {}
+            cm_ep = cm_eps.get((snum, enum)) or {}
+            cm_thumb = sync_open_meta.upgrade_https(cm_ep.get("thumbnail"))
 
-                    ep_summary = common.strip_html(tvmaze_ep.get("summary"))
-                    if not ep_summary:
-                        raw_plot = common.strip_html(ep_info.get("plot"))
-                        # Evita repetir a sinopse da serie inteira quando nao ha sinopse do episodio
-                        ep_summary = "" if raw_plot == summary else raw_plot
+            if from_cache_only:
+                c_img = slot.get("image") or {}
+                c_fm = sync_open_meta.upgrade_https(c_img.get("frameMedium"))
+                c_fo = sync_open_meta.upgrade_https(c_img.get("frameOriginal"))
+                if c_fm == poster:
+                    c_fm = ""
+                if c_fo == poster:
+                    c_fo = ""
 
-                    frame_m = str(tvmaze_ep_img.get("medium") or xtream_frame or "").strip()
-                    frame_o = str(tvmaze_ep_img.get("original") or frame_m or xtream_frame or "").strip()
+                ep_name = clean_episode_name(
+                    str(tvmaze_ep.get("name") or slot.get("name") or cm_ep.get("name") or cm_ep.get("title") or ""),
+                    item["title"],
+                )
+                ep_summary = sync_open_meta.truncate_summary(
+                    slot.get("summary") or tvmaze_ep.get("summary") or cm_ep.get("overview")
+                )
+                if ep_summary == summary:
+                    ep_summary = ""
+                frame_m = sync_open_meta.upgrade_https(tvmaze_ep_img.get("medium")) or c_fm or cm_thumb
+                frame_o = sync_open_meta.upgrade_https(tvmaze_ep_img.get("original")) or c_fo or frame_m or cm_thumb
+                airdate = str(tvmaze_ep.get("airdate") or slot.get("airdate") or cm_ep.get("released") or "")[:10].strip()
+                runtime = common.to_int(tvmaze_ep.get("runtime")) or common.to_int(slot.get("runtime"))
+                ep_doc = build_clean_episode_doc(
+                    snum, enum, ep_name, airdate, runtime, ep_summary, frame_m, frame_o,
+                    stream_id=slot.get("id"), public_only=public_only, config=config,
+                )
+            else:
+                ep_id = normalize_id(slot.get("id"))
+                ext = str(slot.get("container_extension") or "mp4").strip() or "mp4"
+                ep_info = slot.get("info") if isinstance(slot.get("info"), dict) else {}
 
-                    ep_doc = {
-                        "season": snum,
-                        "episodeNumber": enum,
-                        "name": str(tvmaze_ep.get("name") or raw_ep.get("title") or f"Episódio {enum}").strip(),
-                        "airdate": str(tvmaze_ep.get("airdate") or ep_info.get("release_date") or "").strip(),
-                        "runtime": common.to_int(tvmaze_ep.get("runtime")) or parse_runtime_minutes(raw_ep),
-                        "summary": ep_summary,
-                        "image": {
-                            "frameMedium": frame_m,
-                            "frameOriginal": frame_o,
-                        },
-                    }
+                c_img = (cached_ep or {}).get("image") or {}
+                c_fm = sync_open_meta.upgrade_https(c_img.get("frameMedium"))
+                c_fo = sync_open_meta.upgrade_https(c_img.get("frameOriginal"))
+                if c_fm == poster:
+                    c_fm = ""
+                if c_fo == poster:
+                    c_fo = ""
 
-                if not public_only:
-                    ep_doc["id"] = ep_id
-                    ep_doc["stream"] = {
-                        "videoUrl": build_stream_url(config, "series", ep_id, ext),
-                        "extension": ext,
-                    }
+                xtream_frame = safe_image_url(ep_info.get("movie_image"), config, public_only)
+                if xtream_frame == poster:
+                    xtream_frame = ""
 
-                seasons_map.setdefault(snum, []).append(ep_doc)
+                ep_name = clean_episode_name(
+                    str(
+                        tvmaze_ep.get("name")
+                        or (cached_ep or {}).get("name")
+                        or cm_ep.get("name")
+                        or cm_ep.get("title")
+                        or slot.get("title")
+                        or ""
+                    ),
+                    item["title"],
+                )
+                raw_plot = sync_open_meta.truncate_summary(ep_info.get("plot"))
+                ep_summary = sync_open_meta.truncate_summary(
+                    tvmaze_ep.get("summary")
+                    or (cached_ep or {}).get("summary")
+                    or cm_ep.get("overview")
+                    or ("" if raw_plot == summary else raw_plot)
+                )
+                if ep_summary == summary:
+                    ep_summary = ""
 
-            seasons_list = [
-                {
-                    "seasonNumber": snum,
-                    "episodes": sorted(ep_items, key=lambda e: e["episodeNumber"]),
-                }
-                for snum, ep_items in sorted(seasons_map.items(), key=lambda pair: pair[0])
-            ]
+                frame_m = (
+                    sync_open_meta.upgrade_https(tvmaze_ep_img.get("medium"))
+                    or c_fm
+                    or cm_thumb
+                    or xtream_frame
+                )
+                frame_o = (
+                    sync_open_meta.upgrade_https(tvmaze_ep_img.get("original"))
+                    or c_fo
+                    or frame_m
+                    or cm_thumb
+                    or xtream_frame
+                )
+                airdate = str(
+                    tvmaze_ep.get("airdate")
+                    or (cached_ep or {}).get("airdate")
+                    or ep_info.get("release_date")
+                    or cm_ep.get("released")
+                    or ""
+                )[:10].strip()
+                runtime = (
+                    common.to_int(tvmaze_ep.get("runtime"))
+                    or common.to_int((cached_ep or {}).get("runtime"))
+                    or parse_runtime_minutes(slot)
+                )
+                ep_doc = build_clean_episode_doc(
+                    snum, enum, ep_name, airdate, runtime, ep_summary, frame_m, frame_o,
+                    stream_id=ep_id, ext=ext, config=config, public_only=public_only,
+                )
+
+            seasons_map.setdefault(snum, []).append(ep_doc)
+
+        seasons_list = [
+            {
+                "seasonNumber": snum,
+                "episodes": sorted(ep_items, key=lambda e: e["episodeNumber"]),
+            }
+            for snum, ep_items in sorted(seasons_map.items(), key=lambda pair: pair[0])
+        ]
 
         bucket = common.shard_bucket(key)
         series_doc: dict[str, Any] = {
@@ -717,11 +1136,14 @@ def process_series(
             "year": year,
             "rating": rating,
             "imdbId": imdb_id,
+            "tvmazeId": tvmaze_id,
+            "tvdbId": tvdb_id,
+            "ptwiki": ptwiki,
             "genres": genres,
             "categories": item["categories"],
             "tags": item["tags"],
             "summary": summary,
-            "image": {"poster": poster, "backdrop": backdrop},
+            "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
             "lastModified": item["lastModified"],
             "seasons": seasons_list,
         }
@@ -736,11 +1158,19 @@ def process_series(
                 "genres": genres,
                 "categories": item["categories"],
                 "summary": summary,
-                "image": {"poster": poster, "backdrop": backdrop},
+                "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
                 "seasonCount": len(seasons_list),
                 "shard": f"data/series/{bucket}.json",
             }
         )
+
+    # Atualiza sinopses em portugues em lote na Wikipedia PT para series novas descobertas
+    if wiki_pending_titles:
+        extra_wiki = sync_open_meta.fetch_wikipedia_pt_summaries(wiki_pending_titles)
+        for doc_idx, title_ref in zip(wiki_pending_indices, wiki_pending_titles):
+            if extra_wiki.get(title_ref):
+                series_full[doc_idx]["summary"] = extra_wiki[title_ref]
+                series_index[doc_idx]["summary"] = extra_wiki[title_ref]
 
     print(f"[INFO] Series processadas: {len(series_full)} (chamadas externas neste ciclo: {lookups_done}).")
     return series_full, series_index
@@ -784,9 +1214,24 @@ def main() -> int:
 
     public_only = common.is_public_metadata_only()
     use_imdb = os.environ.get("USE_IMDB_DATASET", "true").strip().lower() not in {"0", "false", "no"}
-    max_lookups = common.to_int(os.environ.get("MAX_EXTERNAL_LOOKUPS"), 350)
+    use_wikidata_batch = os.environ.get("USE_WIKIDATA_BATCH", "true").strip().lower() not in {
+        "0",
+        "false",
+        "no",
+    }
+    max_lookups = common.to_int(os.environ.get("MAX_EXTERNAL_LOOKUPS"), 600)
     if max_lookups is None:
-        max_lookups = 350
+        max_lookups = 600
+    max_cinemeta = common.to_int(os.environ.get("MAX_CINEMETA_CALLS"), 2500)
+    if max_cinemeta is None:
+        max_cinemeta = 2500
+    max_cinemeta_search = common.to_int(os.environ.get("MAX_CINEMETA_SEARCH"), 800)
+    if max_cinemeta_search is None:
+        max_cinemeta_search = 800
+    max_wiki_search = common.to_int(os.environ.get("MAX_WIKI_SEARCH"), 400)
+    if max_wiki_search is None:
+        max_wiki_search = 400
+    use_cinemeta = os.environ.get("USE_CINEMETA", "true").strip().lower() not in {"0", "false", "no"}
 
     trakt_client_id = os.environ.get("TRAKT_CLIENT_ID", "").strip()
     fanart_api_key = os.environ.get("FANART_API_KEY", "").strip()
@@ -799,10 +1244,11 @@ def main() -> int:
     cached_movies = load_existing_shards(movies_dir)
     cached_series = load_existing_shards(series_dir)
 
-    raw_vod_cats = common.fetch_json(build_xtream_api_url(config, "get_vod_categories"))
-    raw_series_cats = common.fetch_json(build_xtream_api_url(config, "get_series_categories"))
-    raw_movies = common.fetch_json(build_xtream_api_url(config, "get_vod_streams"), timeout=45)
-    raw_series = common.fetch_json(build_xtream_api_url(config, "get_series"), timeout=45)
+    xtream_headers = {"User-Agent": common.XTREAM_USER_AGENT}
+    raw_vod_cats = common.fetch_json(build_xtream_api_url(config, "get_vod_categories"), headers=xtream_headers)
+    raw_series_cats = common.fetch_json(build_xtream_api_url(config, "get_series_categories"), headers=xtream_headers)
+    raw_movies = common.fetch_json(build_xtream_api_url(config, "get_vod_streams"), headers=xtream_headers, timeout=45)
+    raw_series = common.fetch_json(build_xtream_api_url(config, "get_series"), headers=xtream_headers, timeout=45)
 
     movies_ok = isinstance(raw_movies, list)
     series_ok = isinstance(raw_series, list)
@@ -834,6 +1280,114 @@ def main() -> int:
         needed_s = {s["key"] for s in consolidated_series if s["key"]}
         imdb_lookup = sync_imdb.build_imdb_lookup(needed_m, needed_s)
 
+    # Busca em lote no Cinemeta para titulos ainda sem IMDb ID (ignorando micro-shorts)
+    discovered_imdb: dict[str, str] = {}
+    if use_cinemeta:
+        search_targets: list[tuple[str, str, str]] = []
+        for s in consolidated_series:
+            c = cached_series.get(s["key"]) or {}
+            hit = imdb_find(imdb_lookup, "series", s["key"], s["year"])
+            if not (c.get("imdbId") or (hit or {}).get("imdbId")):
+                search_targets.append((s["key"], "series", s["title"]))
+        for m in consolidated_movies:
+            cats_low = common.normalize_ascii(" ".join(m["categories"]))
+            if "doramas curtos" in cats_low or "reels shorts" in cats_low:
+                continue
+            c = cached_movies.get(m["key"]) or cached_movies.get(m["titleKey"]) or {}
+            hit = imdb_find(imdb_lookup, "movie", m["titleKey"], m["year"])
+            if not (c.get("imdbId") or (hit or {}).get("imdbId")):
+                search_targets.append((m["key"], "movie", m["title"]))
+        if max_cinemeta_search > 0:
+            search_targets = search_targets[:max_cinemeta_search]
+        if search_targets:
+            print(f"[INFO] Buscando IMDb ID no Cinemeta Search para {len(search_targets)} titulos...")
+            cm_found = sync_cinemeta.batch_search_cinemeta(search_targets)
+            for k, hit in cm_found.items():
+                iid = str(hit.get("imdb_id") or hit.get("id") or "")
+                if iid.startswith("tt"):
+                    discovered_imdb[k] = iid
+            print(f"[OK] Cinemeta Search descobriu {len(discovered_imdb)} novos IMDb IDs.")
+
+    # Coleta IMDb IDs conhecidos para consulta em lote na Wikidata (CC0) + Wikipedia PT (CC BY-SA)
+    wikidata_by_imdb: dict[str, dict[str, Any]] = {}
+    wiki_summaries: dict[str, str] = {}
+    if use_wikidata_batch:
+        batch_imdb_ids: list[str] = []
+        for m in consolidated_movies:
+            c = cached_movies.get(m["key"]) or cached_movies.get(m["titleKey"]) or {}
+            hit = imdb_find(imdb_lookup, "movie", m["titleKey"], m["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(m["key"]) or "")
+            if iid and not (c.get("summary") and c.get("ptwiki")):
+                batch_imdb_ids.append(iid)
+        for s in consolidated_series:
+            c = cached_series.get(s["key"]) or {}
+            hit = imdb_find(imdb_lookup, "series", s["key"], s["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(s["key"]) or "")
+            if iid and not (c.get("summary") and c.get("tvmazeId")):
+                batch_imdb_ids.append(iid)
+
+        if batch_imdb_ids:
+            print(f"[INFO] Consultando Wikidata SPARQL em lote para {len(set(batch_imdb_ids))} IMDb IDs...")
+            wikidata_by_imdb = sync_open_meta.query_wikidata_sparql_by_imdb(batch_imdb_ids)
+            ptwiki_titles = [
+                v["ptwiki"] for v in wikidata_by_imdb.values() if v.get("ptwiki")
+            ]
+            if ptwiki_titles:
+                print(f"[INFO] Buscando {len(set(ptwiki_titles))} sinopses em portugues na Wikipedia PT...")
+                wiki_summaries = sync_open_meta.fetch_wikipedia_pt_summaries(ptwiki_titles)
+
+    # Busca direta na Wikipedia PT para titulos ainda sem sinopse em portugues
+    wiki_direct_summaries: dict[str, str] = {}
+    if use_wikidata_batch and max_wiki_search != 0:
+        wiki_search_items: list[tuple[str, str]] = []
+        for s in consolidated_series:
+            c = cached_series.get(s["key"]) or {}
+            hit = imdb_find(imdb_lookup, "series", s["key"], s["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(s["key"]) or "")
+            has_ptwiki = bool(c.get("ptwiki") or (wikidata_by_imdb.get(iid) or {}).get("ptwiki"))
+            if not has_ptwiki and not c.get("ptwiki"):
+                wiki_search_items.append((s["key"], f"{sync_cinemeta.normalize_search_query(s['title'])} série"))
+        for m in consolidated_movies:
+            cats_low = common.normalize_ascii(" ".join(m["categories"]))
+            if "doramas curtos" in cats_low or "reels shorts" in cats_low:
+                continue
+            c = cached_movies.get(m["key"]) or cached_movies.get(m["titleKey"]) or {}
+            hit = imdb_find(imdb_lookup, "movie", m["titleKey"], m["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(m["key"]) or "")
+            has_ptwiki = bool(c.get("ptwiki") or (wikidata_by_imdb.get(iid) or {}).get("ptwiki"))
+            if not has_ptwiki:
+                wiki_search_items.append((m["key"], f"{sync_cinemeta.normalize_search_query(m['title'])} filme"))
+        if max_wiki_search > 0:
+            wiki_search_items = wiki_search_items[:max_wiki_search]
+        if wiki_search_items:
+            print(f"[INFO] Buscando artigos diretos na Wikipedia PT para {len(wiki_search_items)} titulos...")
+            wiki_direct_summaries = sync_open_meta.search_wikipedia_pt_summaries_by_title(wiki_search_items)
+            print(f"[OK] Wikipedia PT direta trouxe {len(wiki_direct_summaries)} sinopses em portugues.")
+
+    cinemeta_map: dict[tuple[str, str], dict[str, Any]] = {}
+    if use_cinemeta:
+        cm_targets: list[tuple[str, str]] = []
+        for s in consolidated_series:
+            c = cached_series.get(s["key"]) or {}
+            c_img = c.get("image") or {}
+            hit = imdb_find(imdb_lookup, "series", s["key"], s["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(s["key"]) or "")
+            if iid and (not c_img.get("backdrop") or not c_img.get("logo") or not c.get("summary")):
+                cm_targets.append(("series", iid))
+        for m in consolidated_movies:
+            c = cached_movies.get(m["key"]) or cached_movies.get(m["titleKey"]) or {}
+            c_img = c.get("image") or {}
+            hit = imdb_find(imdb_lookup, "movie", m["titleKey"], m["year"])
+            iid = str(c.get("imdbId") or (hit or {}).get("imdbId") or discovered_imdb.get(m["key"]) or "")
+            if iid and (not c_img.get("backdrop") or not c_img.get("logo") or not c.get("summary")):
+                cm_targets.append(("movie", iid))
+        if max_cinemeta > 0:
+            cm_targets = cm_targets[:max_cinemeta]
+        if cm_targets:
+            print(f"[INFO] Consultando Cinemeta em paralelo para {len(cm_targets)} titulos...")
+            cinemeta_map = sync_cinemeta.batch_fetch_cinemeta(cm_targets)
+            print(f"[OK] Cinemeta retornou {len(cinemeta_map)} metadados.")
+
     updated_at = int(time.time())
     movie_shards: list[dict[str, Any]] = []
     series_shards: list[dict[str, Any]] = []
@@ -845,6 +1399,12 @@ def main() -> int:
             consolidated_movies,
             cached_movies,
             imdb_lookup,
+            wikidata_by_imdb,
+            wiki_summaries,
+            wiki_direct_summaries,
+            discovered_imdb,
+            cinemeta_map,
+            config,
             trakt_client_id,
             fanart_api_key,
             public_only,
@@ -860,6 +1420,11 @@ def main() -> int:
             consolidated_series,
             cached_series,
             imdb_lookup,
+            wikidata_by_imdb,
+            wiki_summaries,
+            wiki_direct_summaries,
+            discovered_imdb,
+            cinemeta_map,
             config,
             trakt_client_id,
             fanart_api_key,

@@ -177,7 +177,7 @@ def fetch_sports_iptv_channels(config: dict[str, str]) -> list[dict[str, Any]]:
         }
     )
     url = f"{config['url']}/player_api.php?{params}"
-    raw_streams = common.fetch_json(url)
+    raw_streams = common.fetch_json(url, headers={"User-Agent": common.XTREAM_USER_AGENT})
     if not isinstance(raw_streams, list):
         print("[WARN] Falha ao consultar get_live_streams; matchedIptvStreams ficara vazio.")
         return []
