@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796775870,
+  "updatedAt": 1796779454,
   "publicMetadataOnly": true,
   "liveNow": [
     {
@@ -7,16 +7,16 @@
       "sport": "Basquete",
       "league": "NBA",
       "status": "IN_PROGRESS",
-      "clock": "6:08",
+      "clock": "0.0",
       "startTime": "2026-12-09T00:00:00Z",
       "homeTeam": {
         "name": "Atlanta Hawks",
-        "score": "11",
+        "score": "45",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
       },
       "awayTeam": {
         "name": "Boston Celtics",
-        "score": "16",
+        "score": "62",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
       },
       "broadcastInfo": "Prime Video / ERADM",
@@ -31,40 +31,11 @@
       ]
     },
     {
-      "eventId": "401936454",
-      "sport": "Futebol",
-      "league": "Playoff Finals 2Nd Stage",
-      "status": "IN_PROGRESS",
-      "clock": "57'",
-      "startTime": "2026-12-08T23:00:00Z",
-      "homeTeam": {
-        "name": "Universitario",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2685.png"
-      },
-      "awayTeam": {
-        "name": "Alianza Lima",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2680.png"
-      },
-      "broadcastInfo": "",
-      "suggestedChannels": [
-        "CazéTV",
-        "Canal Goat",
-        "SporTV",
-        "ESPN",
-        "BandSports",
-        "OneFootball"
-      ]
-    }
-  ],
-  "upcomingToday": [
-    {
       "eventId": "401937811",
       "sport": "Futebol",
       "league": "Playoffs Semifinals",
-      "status": "SCHEDULED",
-      "clock": "",
+      "status": "IN_PROGRESS",
+      "clock": "9'",
       "startTime": "2026-12-09T01:15:00Z",
       "homeTeam": {
         "name": "América de Cali",
@@ -90,12 +61,12 @@
       "eventId": "401937812",
       "sport": "Futebol",
       "league": "Playoffs Semifinals",
-      "status": "SCHEDULED",
-      "clock": "",
+      "status": "IN_PROGRESS",
+      "clock": "9'",
       "startTime": "2026-12-09T01:15:00Z",
       "homeTeam": {
         "name": "Millonarios",
-        "score": "0",
+        "score": "1",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5484.png"
       },
       "awayTeam": {
@@ -112,7 +83,9 @@
         "BandSports",
         "OneFootball"
       ]
-    },
+    }
+  ],
+  "upcomingToday": [
     {
       "eventId": "401937080",
       "sport": "Basquete",
