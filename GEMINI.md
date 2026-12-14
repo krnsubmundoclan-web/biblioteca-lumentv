@@ -21,3 +21,8 @@ Este projeto gera e atualiza automaticamente uma base gratuita de metadados (fil
 
 5. **Preservação em Falhas:**
    - Toda gravação em `data/` usa `common.atomic_write_json`. Falhas temporárias de rede ou API não podem apagar nem corromper os shards existentes.
+
+6. **Sinopses Sempre em Portugues:**
+   - `scripts/sinopses_pt.py` roda depois do `sync_vod.py`. Texto so com a historia: sem elenco, ano ou direcao.
+   - `data/sinopses_pt.json` (escritas a mao, por `imdbId`) tem prioridade; `""` deixa o titulo sem texto quando a fonte ligou o filme errado.
+   - Unica excecao a regra 1: este passo usa `torch` e `transformers` para rodar o tradutor aberto dentro do Action.
