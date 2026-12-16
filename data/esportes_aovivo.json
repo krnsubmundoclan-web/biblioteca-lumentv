@@ -1,61 +1,1371 @@
 {
-  "updatedAt": 1797392319,
+  "updatedAt": 1797432772,
   "publicMetadataOnly": true,
   "liveNow": [
     {
-      "eventId": "401910115",
-      "sport": "Basquete",
-      "league": "NBA",
+      "eventId": "401900853",
+      "sport": "Futebol",
+      "league": "2026 27 Saudi Pro League",
       "status": "IN_PROGRESS",
-      "clock": "2:21",
-      "startTime": "2026-12-16T01:00:00Z",
+      "clock": "23'",
+      "startTime": "2026-12-16T14:30:00Z",
       "homeTeam": {
-        "name": "Cleveland Cavaliers",
-        "score": "111",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
+        "name": "Al Fateh",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png"
       },
       "awayTeam": {
-        "name": "San Antonio Spurs",
-        "score": "110",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+        "name": "Al Kholood",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
       },
-      "broadcastInfo": "NBC",
+      "broadcastInfo": "",
       "suggestedChannels": [
-        "NBC",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
         "ESPN",
-        "Amazon Prime",
-        "Band",
-        "NBA",
-        "Disney+"
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401900847",
+      "sport": "Futebol",
+      "league": "2026 27 Saudi Pro League",
+      "status": "IN_PROGRESS",
+      "clock": "8'",
+      "startTime": "2026-12-16T14:45:00Z",
+      "homeTeam": {
+        "name": "Al Shabab",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png"
+      },
+      "awayTeam": {
+        "name": "Neom SC",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401931836",
+      "sport": "Futebol",
+      "league": "5Th Round",
+      "status": "IN_PROGRESS",
+      "clock": "45'",
+      "startTime": "2026-12-16T14:00:00Z",
+      "homeTeam": {
+        "name": "Vianense",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "Mafra",
+        "score": "0",
+        "logo": ""
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401925386",
+      "sport": "Futebol",
+      "league": "Regular Season",
+      "status": "IN_PROGRESS",
+      "clock": "45'+3'",
+      "startTime": "2026-12-16T14:00:00Z",
+      "homeTeam": {
+        "name": "Odisha FC",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png"
+      },
+      "awayTeam": {
+        "name": "Sporting Club Delhi",
+        "score": "1",
+        "logo": ""
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401901986",
+      "sport": "Futebol",
+      "league": "2026 27 South African Premiership",
+      "status": "IN_PROGRESS",
+      "clock": "64'",
+      "startTime": "2026-12-16T13:30:00Z",
+      "homeTeam": {
+        "name": "Richards Bay FC",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18825.png"
+      },
+      "awayTeam": {
+        "name": "Orlando Pirates",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
       ]
     }
   ],
   "upcomingToday": [
     {
-      "eventId": "401910116",
-      "sport": "Basquete",
-      "league": "NBA",
+      "eventId": "401931554",
+      "sport": "Futebol",
+      "league": "Final",
       "status": "SCHEDULED",
       "clock": "",
-      "startTime": "2026-12-16T04:00:00Z",
+      "startTime": "2026-12-16T16:00:00Z",
       "homeTeam": {
-        "name": "Portland Trail Blazers",
+        "name": "Paris Saint-Germain",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
       },
       "awayTeam": {
-        "name": "Denver Nuggets",
+        "name": "Mamelodi Sundowns",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png"
       },
-      "broadcastInfo": "NBC",
+      "broadcastInfo": "beIn Sports",
       "suggestedChannels": [
-        "NBC",
+        "beIn Sports",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
         "ESPN",
-        "Amazon Prime",
-        "Band",
-        "NBA",
-        "Disney+"
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401900852",
+      "sport": "Futebol",
+      "league": "2026 27 Saudi Pro League",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T16:00:00Z",
+      "homeTeam": {
+        "name": "Al Fayha",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png"
+      },
+      "awayTeam": {
+        "name": "Al Nassr",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401901985",
+      "sport": "Futebol",
+      "league": "2026 27 South African Premiership",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T16:00:00Z",
+      "homeTeam": {
+        "name": "Polokwane City FC",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7099.png"
+      },
+      "awayTeam": {
+        "name": "Golden Arrows",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7077.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401896749",
+      "sport": "Futebol",
+      "league": "Regular Season",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T17:00:00Z",
+      "homeTeam": {
+        "name": "Atromitos",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png"
+      },
+      "awayTeam": {
+        "name": "AEK Athens",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401932626",
+      "sport": "Futebol",
+      "league": "Second Round",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T17:45:00Z",
+      "homeTeam": {
+        "name": "GVVV",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9987.png"
+      },
+      "awayTeam": {
+        "name": "Feyenoord Rotterdam",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938088",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T18:00:00Z",
+      "homeTeam": {
+        "name": "Castellón",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png"
+      },
+      "awayTeam": {
+        "name": "Albacete",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938085",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T18:00:00Z",
+      "homeTeam": {
+        "name": "Girona",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9812.png"
+      },
+      "awayTeam": {
+        "name": "Alavés",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938082",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T18:00:00Z",
+      "homeTeam": {
+        "name": "Reus FC Reddis",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "Real Sociedad",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401931838",
+      "sport": "Futebol",
+      "league": "5Th Round",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T18:00:00Z",
+      "homeTeam": {
+        "name": "Maritimo",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png"
+      },
+      "awayTeam": {
+        "name": "Lusitania",
+        "score": "0",
+        "logo": ""
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923257",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20707.png"
+      },
+      "awayTeam": {
+        "name": "Sheffield United",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21038.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923386",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Birmingham City",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19968.png"
+      },
+      "awayTeam": {
+        "name": "Nottingham Forest",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21070.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923293",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Burnley",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21048.png"
+      },
+      "awayTeam": {
+        "name": "Liverpool",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19971.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923376",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21037.png"
+      },
+      "awayTeam": {
+        "name": "Wolverhampton",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21042.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923384",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Ipswich Town",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21068.png"
+      },
+      "awayTeam": {
+        "name": "Tottenham Hotspur",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20062.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923299",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Leicester City",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21036.png"
+      },
+      "awayTeam": {
+        "name": "Charlton Athletic",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21035.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923283",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "London City Lionesses",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21053.png"
+      },
+      "awayTeam": {
+        "name": "Bristol City",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19974.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923382",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Newcastle United",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21076.png"
+      },
+      "awayTeam": {
+        "name": "Manchester United",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20061.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923302",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Southampton",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21039.png"
+      },
+      "awayTeam": {
+        "name": "Brighton & Hove Albion",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19976.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923277",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Sunderland",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21060.png"
+      },
+      "awayTeam": {
+        "name": "Everton",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19972.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401923388",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Watford",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "West Ham United",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19975.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401882466",
+      "sport": "Futebol",
+      "league": "2026 27 Spanish Liga F",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "Tenerife",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131393.png"
+      },
+      "awayTeam": {
+        "name": "Alavés",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21378.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401932556",
+      "sport": "Futebol",
+      "league": "Second Round",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:00:00Z",
+      "homeTeam": {
+        "name": "HSV Hoek",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18836.png"
+      },
+      "awayTeam": {
+        "name": "AZ Alkmaar",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401932163",
+      "sport": "Futebol",
+      "league": "Quarterfinals",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T19:30:00Z",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401932187",
+      "sport": "Futebol",
+      "league": "Quarterfinals",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Liverpool",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+      },
+      "awayTeam": {
+        "name": "AFC Bournemouth",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916972",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Bayern Munich",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20103.png"
+      },
+      "awayTeam": {
+        "name": "Barcelona",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20091.png"
+      },
+      "broadcastInfo": "ESPN Deportes / CBSSN / Paramount+",
+      "suggestedChannels": [
+        "ESPN Deportes",
+        "CBSSN",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916970",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "HB Køge",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21127.png"
+      },
+      "awayTeam": {
+        "name": "Benfica",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20830.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916971",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Internazionale",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131635.png"
+      },
+      "awayTeam": {
+        "name": "Arsenal",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19973.png"
+      },
+      "broadcastInfo": "ESPN+ / Paramount+",
+      "suggestedChannels": [
+        "ESPN+",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916969",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Manchester City",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19257.png"
+      },
+      "awayTeam": {
+        "name": "Austria Vienna",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131643.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916967",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "OL Lyonnes",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19256.png"
+      },
+      "awayTeam": {
+        "name": "BK Häcken",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21124.png"
+      },
+      "broadcastInfo": "ESPN+ / Paramount+",
+      "suggestedChannels": [
+        "ESPN+",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916968",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "OH Leuven",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131423.png"
+      },
+      "awayTeam": {
+        "name": "Chelsea",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19970.png"
+      },
+      "broadcastInfo": "ESPN+ / Paramount+",
+      "suggestedChannels": [
+        "ESPN+",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916966",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Paris Saint-Germain",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19258.png"
+      },
+      "awayTeam": {
+        "name": "Juventus",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20092.png"
+      },
+      "broadcastInfo": "ESPN+ / Paramount+",
+      "suggestedChannels": [
+        "ESPN+",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916973",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Roma",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21685.png"
+      },
+      "awayTeam": {
+        "name": "Real Madrid",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21128.png"
+      },
+      "broadcastInfo": "ESPN+ / Paramount+",
+      "suggestedChannels": [
+        "ESPN+",
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401916965",
+      "sport": "Futebol",
+      "league": "League Phase",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Servette",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20835.png"
+      },
+      "awayTeam": {
+        "name": "Paris FC",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21640.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938081",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Arosa",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "Atlético Madrid",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938084",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Mirandés",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4515.png"
+      },
+      "awayTeam": {
+        "name": "Deportivo",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938067",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Rayo Majadahonda",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9028.png"
+      },
+      "awayTeam": {
+        "name": "Osasuna",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401938069",
+      "sport": "Futebol",
+      "league": "Round Of 32",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Sant Andreu",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "Valencia",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401912251",
+      "sport": "Futebol",
+      "league": "Round Of 16",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "Napoli",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png"
+      },
+      "awayTeam": {
+        "name": "Fiorentina",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
+      },
+      "broadcastInfo": "Paramount+",
+      "suggestedChannels": [
+        "Paramount+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401932557",
+      "sport": "Futebol",
+      "league": "Second Round",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:00:00Z",
+      "homeTeam": {
+        "name": "PSV Eindhoven",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png"
+      },
+      "awayTeam": {
+        "name": "Vitesse",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/154.png"
+      },
+      "broadcastInfo": "ESPN+",
+      "suggestedChannels": [
+        "ESPN+",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401931839",
+      "sport": "Futebol",
+      "league": "5Th Round",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T20:45:00Z",
+      "homeTeam": {
+        "name": "Sporting CP",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
+      },
+      "awayTeam": {
+        "name": "Atlético CP",
+        "score": "0",
+        "logo": ""
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401942558",
+      "sport": "Futebol",
+      "league": "2026 Club Friendly",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T22:00:00Z",
+      "homeTeam": {
+        "name": "Atlético de San Luis",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15720.png"
+      },
+      "awayTeam": {
+        "name": "Atlante",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/226.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401941991",
+      "sport": "Futebol",
+      "league": "Playoffs",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-16T23:00:00Z",
+      "homeTeam": {
+        "name": "Mineros Potosí",
+        "score": "0",
+        "logo": ""
+      },
+      "awayTeam": {
+        "name": "ABB",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130875.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401940757",
+      "sport": "Futebol",
+      "league": "Playoffs Finals",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-17T00:30:00Z",
+      "homeTeam": {
+        "name": "Atlético Bucaramanga",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png"
+      },
+      "awayTeam": {
+        "name": "Independiente Santa Fe",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5488.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401942479",
+      "sport": "Futebol",
+      "league": "Apertura Playoffs Finals",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-17T02:00:00Z",
+      "homeTeam": {
+        "name": "Club Deportivo Marathón",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7249.png"
+      },
+      "awayTeam": {
+        "name": "Club Deportivo Olimpia",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/884.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
+      ]
+    },
+    {
+      "eventId": "401915250",
+      "sport": "Futebol",
+      "league": "Apertura Grand Final",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-17T02:00:00Z",
+      "homeTeam": {
+        "name": "Alajuelense",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png"
+      },
+      "awayTeam": {
+        "name": "Sporting San José",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20705.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "OneFootball"
       ]
     }
   ]
