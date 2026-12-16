@@ -1,12 +1,9 @@
-"""Coleta jogos ao vivo e do dia via ESPN Public Scoreboard API.
-
-Suporta modo publico sem credenciais (`PUBLIC_METADATA_ONLY=true`, gerando
-`suggestedChannels` para cruzamento local no app) ou modo privado completo
-(`PUBLIC_METADATA_ONLY=false`, cruzando com `get_live_streams` do Xtream Codes).
-"""
+"""Coleta jogos ao vivo, agenda multi-dia, resultados e grade EPG de TV ao vivo BR."""
 
 from __future__ import annotations
 
+import concurrent.futures
+import os
 import re
 import sys
 import time
@@ -15,57 +12,152 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 try:
-    from . import common
+    from . import common, sync_epg
 except ImportError:
     import common
+    import sync_epg
 
 BRT_TZ = timezone(timedelta(hours=-3))
+MOZ_UA = sync_epg.MOZ_UA
 
-ESPN_ENDPOINTS: list[dict[str, str]] = [
+ESPN_ENDPOINTS: list[dict[str, Any]] = [
     {
         "sport": "Futebol",
         "league": "Brasileirão Série A",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Brasileirão Série B",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.2/scoreboard",
+        "multiday": True,
     },
     {
         "sport": "Futebol",
         "league": "Copa do Brasil",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brasil/scoreboard",
+        "multiday": False,
     },
     {
         "sport": "Futebol",
         "league": "Libertadores",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Sul-Americana",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard",
+        "multiday": True,
     },
     {
         "sport": "Futebol",
         "league": "Champions League",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Europa League",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Conference League",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard",
+        "multiday": False,
     },
     {
         "sport": "Futebol",
         "league": "Premier League",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+        "multiday": True,
     },
     {
         "sport": "Futebol",
         "league": "La Liga",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Serie A Itália",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Bundesliga",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Ligue 1",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Liga Portugal",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard",
+        "multiday": False,
+    },
+    {
+        "sport": "Futebol",
+        "league": "Liga Argentina",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard",
+        "multiday": False,
+    },
+    {
+        "sport": "Futebol",
+        "league": "MLS",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard",
+        "multiday": False,
+    },
+    {
+        "sport": "Automobilismo",
+        "league": "Fórmula 1",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard",
+        "multiday": False,
     },
     {
         "sport": "Basquete",
         "league": "NBA",
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+        "multiday": True,
+    },
+    {
+        "sport": "Futebol americano",
+        "league": "NFL",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+        "multiday": False,
+    },
+    {
+        "sport": "Hóquei",
+        "league": "NHL",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
+        "multiday": False,
     },
     {
         "sport": "MMA",
         "league": "UFC",
         "url": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+        "multiday": False,
+    },
+    {
+        "sport": "Tênis",
+        "league": "ATP Tour",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
+        "multiday": False,
     },
     {
         "sport": "Futebol",
         "league": "Futebol Geral",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+        "multiday": False,
     },
 ]
 
@@ -115,14 +207,28 @@ SPORTS_CHANNEL_KEYWORDS: tuple[str, ...] = (
 
 LEAGUE_CHANNEL_HINTS: dict[str, tuple[str, ...]] = {
     "Brasileirão Série A": ("premiere", "sportv", "globo", "caze tv", "amazon prime", "record"),
+    "Brasileirão Série B": ("sportv", "premiere", "band", "canal goat", "disney"),
     "Copa do Brasil": ("premiere", "sportv", "globo", "amazon prime", "caze tv"),
     "Libertadores": ("espn", "globo", "paramount", "disney"),
+    "Sul-Americana": ("espn", "paramount", "sbt", "disney"),
     "Champions League": ("tnt", "space", "max", "sbt"),
+    "Europa League": ("caze tv", "band", "espn"),
+    "Conference League": ("caze tv", "espn"),
     "Premier League": ("espn", "disney"),
     "La Liga": ("espn", "disney"),
+    "Serie A Itália": ("espn", "disney", "caze tv"),
+    "Bundesliga": ("caze tv", "sportv", "band", "canal goat"),
+    "Ligue 1": ("caze tv", "espn"),
+    "Liga Portugal": ("espn", "disney"),
+    "Liga Argentina": ("espn", "disney"),
+    "MLS": ("apple tv",),
+    "Fórmula 1": ("band", "band sports"),
     "NBA": ("espn", "amazon prime", "band", "nba", "disney"),
+    "NFL": ("espn", "disney", "caze tv", "band"),
+    "NHL": ("espn", "disney"),
     "UFC": ("combate", "ufc fight pass", "band"),
-    "Futebol Geral": ("caze tv", "canal goat", "sportv", "espn", "band sports", "onefootball"),
+    "ATP Tour": ("espn", "disney"),
+    "Futebol Geral": ("caze tv", "canal goat", "sportv", "espn", "band sports", "xsports", "onefootball"),
 }
 
 CHANNEL_DISPLAY_NAMES: dict[str, str] = {
@@ -146,6 +252,8 @@ CHANNEL_DISPLAY_NAMES: dict[str, str] = {
     "combate": "Combate",
     "ufc fight pass": "UFC Fight Pass",
     "onefootball": "OneFootball",
+    "xsports": "Xsports",
+    "apple tv": "Apple TV+",
 }
 
 MAX_MATCHED_STREAMS = 8
@@ -343,10 +451,15 @@ def parse_league_events(
     sports_channels: list[dict[str, Any]],
     now_utc: datetime,
     public_only: bool,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Classifica eventos de uma liga em liveNow e upcomingToday."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Classifica eventos em liveNow, upcomingToday, upcomingNextDays e recentResults."""
     live_now: list[dict[str, Any]] = []
     upcoming_today: list[dict[str, Any]] = []
+    upcoming_next: list[dict[str, Any]] = []
+    recent_results: list[dict[str, Any]] = []
+
+    cutoff_recent = now_utc - timedelta(hours=30)
+    cutoff_future = now_utc + timedelta(hours=72)
 
     for event in scoreboard.get("events") or []:
         if not isinstance(event, dict):
@@ -373,13 +486,16 @@ def parse_league_events(
             status_node = comp.get("status") or event.get("status") or {}
             status_type = status_node.get("type") or {}
             state = str(status_type.get("state") or "").lower()
-            if state == "post":
-                continue
 
             start_raw = str(comp.get("date") or event.get("date") or "")
             event_dt = parse_espn_datetime(start_raw)
-            if state != "in" and not is_scheduled_today(event_dt, now_utc):
-                continue
+            is_today = is_scheduled_today(event_dt, now_utc)
+            if state == "post":
+                if event_dt is None or event_dt < cutoff_recent:
+                    continue
+            elif state != "in" and not is_today:
+                if event_dt is None or event_dt < now_utc or event_dt > cutoff_future:
+                    continue
 
             competitors = comp.get("competitors") or []
             home_comp = next(
@@ -402,18 +518,30 @@ def parse_league_events(
                 or ""
             ).strip()
 
+            venue_name = str(((comp.get("venue") or event.get("venue") or {}).get("fullName")) or "").strip()
+            round_name = str(
+                ((event.get("season") or {}).get("slug") or "")
+                if league != "Futebol Geral"
+                else ""
+            ).strip()
+
+            status_label = "IN_PROGRESS" if state == "in" else ("FINAL" if state == "post" else "SCHEDULED")
             entry: dict[str, Any] = {
                 "eventId": final_event_id,
                 "sport": sport,
                 "league": league_name,
-                "status": "IN_PROGRESS" if state == "in" else "SCHEDULED",
-                "clock": clock if state == "in" else "",
+                "status": status_label,
+                "clock": clock if state == "in" else (str(status_type.get("shortDetail") or "F") if state == "post" else ""),
                 "startTime": format_start_time(event_dt, start_raw),
                 "homeTeam": extract_competitor(home_comp),
                 "awayTeam": extract_competitor(away_comp),
                 "broadcastInfo": broadcast_info,
                 "suggestedChannels": build_suggested_channels(broadcast_info, league),
             }
+            if venue_name:
+                entry["venue"] = venue_name
+            if round_name and "-" not in round_name:
+                entry["round"] = round_name
             if not public_only:
                 entry["matchedIptvStreams"] = match_iptv_channels(
                     broadcast_info, league, sports_channels
@@ -421,39 +549,76 @@ def parse_league_events(
 
             if state == "in":
                 live_now.append(entry)
-            else:
+            elif state == "post":
+                recent_results.append(entry)
+            elif is_today:
                 upcoming_today.append(entry)
+            else:
+                upcoming_next.append(entry)
 
-    return live_now, upcoming_today
+    return live_now, upcoming_today, upcoming_next, recent_results
+
+
+def _fetch_espn_endpoint_urls(base_url: str, multiday: bool, now_brt: datetime) -> list[str]:
+    """Gera URLs ESPN em pt-BR (padrao + ontem/amanha/depois para ligas principais)."""
+    urls = [f"{base_url}?lang=pt&region=br&limit=100"]
+    if multiday:
+        for delta in (-1, 1, 2):
+            dstr = (now_brt + timedelta(days=delta)).strftime("%Y%m%d")
+            urls.append(f"{base_url}?lang=pt&region=br&dates={dstr}&limit=100")
+    return urls
 
 
 def main() -> int:
-    """Coleta scoreboards da ESPN e salva data/esportes_aovivo.json."""
+    """Coleta scoreboards da ESPN + grade EPG brasileira e salva JSONs em data/."""
     public_only = common.is_public_metadata_only()
+    use_epg = os.environ.get("USE_EPG", "true").strip().lower() not in {"0", "false", "no"}
     sports_channels = (
         [] if public_only else fetch_sports_iptv_channels(common.get_xtream_config())
     )
     now_utc = datetime.now(timezone.utc)
+    now_brt = now_utc.astimezone(BRT_TZ)
 
     live_by_id: dict[str, dict[str, Any]] = {}
     upcoming_by_id: dict[str, dict[str, Any]] = {}
+    next_days_by_id: dict[str, dict[str, Any]] = {}
+    recent_by_id: dict[str, dict[str, Any]] = {}
     successful_sources = 0
 
+    fetch_tasks: list[tuple[dict[str, Any], str]] = []
     for source in ESPN_ENDPOINTS:
-        data = common.fetch_json(source["url"])
-        if not isinstance(data, dict):
-            print(f"[WARN] Falha ao consultar scoreboard de {source['league']}.")
-            continue
-        successful_sources += 1
-        live_items, upcoming_items = parse_league_events(
-            data, source["sport"], source["league"], sports_channels, now_utc, public_only
-        )
-        for item in live_items:
-            live_by_id.setdefault(item["eventId"], item)
-        for item in upcoming_items:
-            upcoming_by_id.setdefault(item["eventId"], item)
+        for url in _fetch_espn_endpoint_urls(source["url"], bool(source.get("multiday")), now_brt):
+            fetch_tasks.append((source, url))
 
-    output_path = common.get_project_root() / "data" / "esportes_aovivo.json"
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        future_map = {
+            pool.submit(common.fetch_json, url, {"User-Agent": MOZ_UA}, 15, 1, 1.0): (source, url)
+            for source, url in fetch_tasks
+        }
+        epg_future = pool.submit(sync_epg.collect_epg_guides, int(now_utc.timestamp())) if use_epg else None
+
+        for fut in concurrent.futures.as_completed(future_map):
+            source, _ = future_map[fut]
+            data = fut.result()
+            if not isinstance(data, dict):
+                continue
+            successful_sources += 1
+            live_items, today_items, next_items, post_items = parse_league_events(
+                data, source["sport"], source["league"], sports_channels, now_utc, public_only
+            )
+            for item in live_items:
+                live_by_id.setdefault(item["eventId"], item)
+            for item in today_items:
+                upcoming_by_id.setdefault(item["eventId"], item)
+            for item in next_items:
+                next_days_by_id.setdefault(item["eventId"], item)
+            for item in post_items:
+                recent_by_id.setdefault(item["eventId"], item)
+
+        epg_bundle = epg_future.result() if epg_future is not None else None
+
+    data_dir = common.get_project_root() / "data"
+    output_path = data_dir / "esportes_aovivo.json"
     if successful_sources == 0:
         print(
             "[ERROR] Todos os endpoints da ESPN falharam. "
@@ -463,16 +628,46 @@ def main() -> int:
 
     live_now = list(live_by_id.values())
     upcoming_today = sorted(upcoming_by_id.values(), key=lambda item: item.get("startTime") or "")
-    payload = {
+    upcoming_next_days = sorted(next_days_by_id.values(), key=lambda item: item.get("startTime") or "")
+    recent_results = sorted(recent_by_id.values(), key=lambda item: item.get("startTime") or "", reverse=True)[:80]
+
+    payload: dict[str, Any] = {
         "updatedAt": int(time.time()),
         "publicMetadataOnly": public_only,
         "liveNow": live_now,
         "upcomingToday": upcoming_today,
+        "upcomingNextDays": upcoming_next_days,
+        "recentResults": recent_results,
     }
+    if epg_bundle and epg_bundle["tvGuide"]["channelCount"] > 0:
+        payload["liveSportsOnTv"] = epg_bundle["liveSportsOnTv"]
+        common.atomic_write_json(data_dir / "programacao_tv.json", epg_bundle["tvGuide"], compact=True)
+        common.atomic_write_json(data_dir / "programacao_agora.json", epg_bundle["tvNow"], compact=True)
+        print(
+            f"[OK] Grade EPG salva: {epg_bundle['tvGuide']['channelCount']} canais "
+            f"({epg_bundle['tvGuide']['famousCount']} famosos), "
+            f"{epg_bundle['tvGuide']['programmeCount']} programas."
+        )
+
     common.atomic_write_json(output_path, payload)
+
+    manifest_path = data_dir / "manifest.json"
+    if manifest_path.exists():
+        manifest = common.load_json_file(manifest_path, {})
+        if isinstance(manifest, dict) and manifest:
+            files_node = manifest.setdefault("files", {})
+            files_node["sportsLive"] = "data/esportes_aovivo.json"
+            if epg_bundle and epg_bundle["tvGuide"]["channelCount"] > 0:
+                files_node["tvGuide"] = "data/programacao_tv.json"
+                files_node["tvNow"] = "data/programacao_agora.json"
+            manifest["sportsUpdatedAt"] = payload["updatedAt"]
+            common.atomic_write_json(manifest_path, manifest)
+
     print(
         f"[OK] Esportes salvo em {output_path}: "
-        f"{len(live_now)} ao vivo, {len(upcoming_today)} hoje, publicMetadataOnly={public_only}."
+        f"{len(live_now)} ao vivo, {len(upcoming_today)} hoje, "
+        f"{len(upcoming_next_days)} proximos dias, {len(recent_results)} resultados, "
+        f"publicMetadataOnly={public_only}."
     )
     return 0
 

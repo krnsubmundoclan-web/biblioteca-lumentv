@@ -8,7 +8,8 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 - **Séries e Episódios (`data/series_index.json` + `data/series/{letra}.json`):** índice leve para listagem/busca e arquivos separados por letra com temporadas, sinopse e frame individual de cada episódio.
 - **Originais por Plataforma (`data/originais.json`):** seções dedicadas (`Original Netflix`, `Original Apple TV+`, `Original Prime Video`, `Original Disney+`, `Original Max`, `Original Paramount+`, `Original Globoplay`, `Original Crunchyroll`) cruzando filmes e séries.
 - **Em Alta (`data/em_alta.json`):** ranking de destaques do catálogo (`Cinemeta Top`).
-- **Jogos ao Vivo e Esportes (`data/esportes_aovivo.json`):** placares e agenda em tempo real via endpoints públicos da **ESPN** (Brasileirão, Copa do Brasil, Libertadores, Champions, Premier League, La Liga, NBA, UFC e futebol geral) com emissoras sugeridas (`Premiere`, `SporTV`, `ESPN`, `CazéTV`, `Max`, `Paramount`, `Amazon Prime`, `Disney`, `Combate`, `Canal Goat`, etc.).
+- **Jogos ao Vivo e Esportes (`data/esportes_aovivo.json`):** placares ao vivo, jogos de hoje, agenda dos próximos 3 dias (`upcomingNextDays`), resultados recentes (`recentResults`) e grade esportiva na TV (`liveSportsOnTv`) via **ESPN** (Brasileirão A/B, Copa do Brasil, Libertadores, Sul-Americana, Champions, Europa League, Premier League, La Liga, Serie A Itália, Bundesliga, Ligue 1, Portugal, Argentina, MLS, NBA, NFL, NHL, F1, UFC, ATP) + emissoras sugeridas (`Premiere`, `SporTV`, `ESPN`, `CazéTV`, `Max`, `Paramount`, `Amazon Prime`, `Disney`, `Combate`, `Canal Goat`, `Xsports`, etc.).
+- **Grade Completa de TV ao Vivo / EPG (`data/programacao_tv.json` e `data/programacao_agora.json`):** programação em tempo real ("Agora e A Seguir") e grade de 38 horas de mais de 350 canais brasileiros (Globo, SBT, Record, Band, SporTV, Premiere, ESPN, Telecine, HBO, TNT, Warner, Discovery, CazéTV, etc.) agregada de `vinnyoliveira/epg-br`, `limaalef/BrazilTVEPG`, `epgshare01`, `JulioCesarXY/EPG-Plex-Brazil` e logos do `iptv-org`.
 - **Regras de Classificação (`data/classificacao_regras.json`):** regras públicas para corrigir canais ao vivo (`( Alter )`, Animes 24h, Doramas 24h, PPV esportivos, `SBT Humor/Novelas`, etc.).
 - **Índice Mestre (`data/manifest.json`):** resumo atualizado de todos os arquivos gerados.
 
@@ -32,11 +33,14 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 │   ├── sync_extras.py               # Originais por plataforma, Em Alta, AniList e TMDB opcional
 │   ├── sync_vod.py                  # Consolidação e enriquecimento em shards (filmes e séries)
 │   ├── sinopses_pt.py               # Tradução incremental para português (Helsinki-NLP)
-│   └── sync_esportes.py             # Coletor ESPN + sugestões de canais esportivos
+│   ├── sync_epg.py                  # Agregador EPG BR (epg-br, BrazilTVEPG, epgshare01, iptv-org)
+│   └── sync_esportes.py             # Coletor ESPN multi-ligas + grade esportiva na TV
 ├── data/
 │   ├── manifest.json                # Índice mestre da Biblioteca
 │   ├── originais.json               # Seções Original Netflix, Apple TV+, Prime Video, etc.
 │   ├── em_alta.json                 # Destaques em alta no catálogo
+│   ├── programacao_tv.json          # Grade EPG completa de canais ao vivo BR (38h)
+│   ├── programacao_agora.json       # Snapshot leve "Agora e A Seguir" dos canais BR
 │   ├── classificacao_regras.json    # Regras públicas de organização para o app
 │   ├── series_index.json            # Índice leve de séries (sem episódios)
 │   ├── filmes/                      # Shards de filmes (0_9.json, a.json..z.json)

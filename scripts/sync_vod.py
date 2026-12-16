@@ -1590,6 +1590,8 @@ def main() -> int:
         "files": {
             "seriesIndex": "data/series_index.json",
             "sportsLive": "data/esportes_aovivo.json",
+            "tvGuide": "data/programacao_tv.json",
+            "tvNow": "data/programacao_agora.json",
             "classificationRules": "data/classificacao_regras.json",
             "originals": "data/originais.json",
             "trending": "data/em_alta.json",

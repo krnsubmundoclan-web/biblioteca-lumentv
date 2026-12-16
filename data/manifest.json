@@ -11,7 +11,9 @@
     "sportsLive": "data/esportes_aovivo.json",
     "classificationRules": "data/classificacao_regras.json",
     "originals": "data/originais.json",
-    "trending": "data/em_alta.json"
+    "trending": "data/em_alta.json",
+    "tvGuide": "data/programacao_tv.json",
+    "tvNow": "data/programacao_agora.json"
   },
   "movieShards": [
     {
@@ -286,5 +288,6 @@
       "path": "data/series/z.json",
       "count": 27
     }
-  ]
+  ],
+  "sportsUpdatedAt": 1797439079
 }
