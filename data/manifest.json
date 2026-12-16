@@ -1,9 +1,9 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1797383961,
+  "updatedAt": 1797415084,
   "publicMetadataOnly": true,
   "totals": {
-    "movies": 20613,
+    "movies": 20608,
     "series": 8219
   },
   "files": {
@@ -27,12 +27,12 @@
     {
       "bucket": "b",
       "path": "data/filmes/b.json",
-      "count": 715
+      "count": 713
     },
     {
       "bucket": "c",
       "path": "data/filmes/c.json",
-      "count": 1325
+      "count": 1324
     },
     {
       "bucket": "d",
@@ -52,7 +52,7 @@
     {
       "bucket": "g",
       "path": "data/filmes/g.json",
-      "count": 376
+      "count": 375
     },
     {
       "bucket": "h",
@@ -117,7 +117,7 @@
     {
       "bucket": "t",
       "path": "data/filmes/t.json",
-      "count": 1089
+      "count": 1088
     },
     {
       "bucket": "u",
