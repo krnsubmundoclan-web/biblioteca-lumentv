@@ -18,10 +18,11 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import common, sync_cinemeta, sync_imdb, sync_open_meta
+    from . import common, sync_cinemeta, sync_extras, sync_imdb, sync_open_meta
 except ImportError:
     import common
     import sync_cinemeta
+    import sync_extras
     import sync_imdb
     import sync_open_meta
 
@@ -272,16 +273,36 @@ def query_fanart(media_type: str, external_id: Any, fanart_api_key: str) -> dict
     return {"poster": poster, "backdrop": backdrop, "logo": logo}
 
 
+def _item_cache_score(item: dict[str, Any]) -> tuple[int, int, int]:
+    """Pontua riqueza do item em cache para desempate por titleKey."""
+    img = item.get("image") or {}
+    return (
+        1 if item.get("imdbId") else 0,
+        (1 if img.get("backdrop") else 0) + (1 if img.get("logo") else 0) + (1 if item.get("summary") else 0),
+        int(item.get("year") or 0),
+    )
+
+
 def load_existing_shards(folder: Path) -> dict[str, dict[str, Any]]:
     """Carrega itens salvos de todos os shards JSON existentes numa pasta."""
     indexed: dict[str, dict[str, Any]] = {}
+    fallback_by_title: dict[str, dict[str, Any]] = {}
     if not folder.exists():
         return indexed
     for file_path in sorted(folder.glob("*.json")):
         payload = common.load_json_file(file_path, {})
         for item in payload.get("items") or []:
-            if isinstance(item, dict) and item.get("key"):
-                indexed[str(item["key"])] = item
+            if not isinstance(item, dict) or not item.get("key"):
+                continue
+            full_key = str(item["key"])
+            indexed[full_key] = item
+            base_key = full_key.split("|", 1)[0]
+            if base_key != full_key:
+                prev = fallback_by_title.get(base_key)
+                if prev is None or _item_cache_score(item) > _item_cache_score(prev):
+                    fallback_by_title[base_key] = item
+    for base_key, item in fallback_by_title.items():
+        indexed.setdefault(base_key, item)
     return indexed
 
 
@@ -393,6 +414,8 @@ def enrich_movies(
     fanart_api_key: str,
     public_only: bool,
     max_external_lookups: int,
+    platform_indexes: dict[str, dict[str, set[str]]] | None = None,
+    tmdb_api_key: str = "",
 ) -> list[dict[str, Any]]:
     """Enriquece filmes usando cache, IMDb, Wikidata/Wikipedia PT, Cinemeta e APIs."""
     lookups_done = 0
@@ -447,7 +470,7 @@ def enrich_movies(
             or wiki_direct_summaries.get(key)
             or (cached.get("summary") if ptwiki else "")
         )
-        if not pt_summary and cached.get("summary") and not cm_meta.get("description"):
+        if not pt_summary and cached.get("summary"):
             pt_summary = sync_open_meta.truncate_summary(cached.get("summary"))
         poster = safe_image_url(cached_img.get("poster") or item["poster"] or cm_art["poster"], config, public_only)
         backdrop = safe_image_url(cached_img.get("backdrop") or cm_art["backdrop"], config, public_only)
@@ -513,6 +536,50 @@ def enrich_movies(
             backdrop = backdrop or fanart["backdrop"]
             logo = logo or fanart["logo"]
 
+        is_movie_anime = any(
+            h in common.normalize_ascii(" ".join(item["categories"] + genres))
+            for h in ("anime", "crunchyroll", "funimation")
+        )
+        if is_movie_anime and (not summary or not backdrop) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            anilist = sync_extras.query_anilist_anime(item["title"])
+            lookups_done += 1
+            if anilist:
+                summary = summary or anilist["summary"]
+                poster = poster or anilist["poster"]
+                backdrop = backdrop or anilist["backdrop"]
+                year = year or anilist["year"]
+                if rating is None:
+                    rating = anilist["rating"]
+                if anilist["genres"]:
+                    genres = normalize_clean_genres(genres + anilist["genres"])
+
+        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "movie")
+            lookups_done += 1
+            if tmdb_hit:
+                summary = tmdb_hit["summary"] or summary
+                poster = poster or tmdb_hit["poster"]
+                backdrop = backdrop or tmdb_hit["backdrop"]
+                year = year or tmdb_hit["year"]
+                if rating is None:
+                    rating = tmdb_hit["rating"]
+
+        eng_title = str((imdb_hit or {}).get("primaryTitle") or wd_hit.get("englishTitle") or "")
+        platforms = sync_extras.match_item_platforms(
+            item["title"],
+            item["categories"],
+            imdb_id,
+            platform_indexes or {},
+            extra_title=eng_title,
+        )
+        for cached_p in cached.get("platforms") or []:
+            if cached_p in sync_extras.PLATFORM_TITLES and cached_p not in platforms:
+                platforms.append(cached_p)
+
         final_key = make_media_key(item["title"], year)
         doc: dict[str, Any] = {
             "key": final_key,
@@ -528,6 +595,8 @@ def enrich_movies(
             "summary": summary,
             "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
         }
+        if platforms:
+            doc["platforms"] = platforms
         if not public_only:
             doc["streams"] = item["streams"]
         pre_docs.append(doc)
@@ -557,6 +626,10 @@ def enrich_movies(
             for g in doc["genres"]:
                 if g not in prev["genres"]:
                     prev["genres"].append(g)
+            for plat in doc.get("platforms") or []:
+                prev.setdefault("platforms", [])
+                if plat not in prev["platforms"]:
+                    prev["platforms"].append(plat)
     results = list(seen_keys.values())
 
     print(f"[INFO] Filmes processados: {len(results)} (chamadas externas neste ciclo: {lookups_done}).")
@@ -769,6 +842,8 @@ def process_series(
     fanart_api_key: str,
     public_only: bool,
     max_external_lookups: int,
+    platform_indexes: dict[str, dict[str, set[str]]] | None = None,
+    tmdb_api_key: str = "",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Processa series e episodios com cache incremental e enriquecimento em fontes abertas."""
     # So consulta get_series_info para series novas ou com lastModified alterado
@@ -871,7 +946,7 @@ def process_series(
             or item["summary"]
             or xtream_extra.get("plot")
         )
-        if not pt_summary and cached.get("summary") and not cm_meta.get("description"):
+        if not pt_summary and cached.get("summary"):
             pt_summary = sync_open_meta.truncate_summary(cached.get("summary"))
         summary = pt_summary or sync_open_meta.truncate_summary(cm_meta.get("description"))
         poster = safe_image_url(cached_img.get("poster") or item["poster"] or cm_art["poster"], config, public_only)
@@ -997,6 +1072,21 @@ def process_series(
                 if rating is None:
                     rating = common.to_float(jikan.get("score"))
 
+        if is_anime and (not summary or not backdrop or not poster) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            anilist = sync_extras.query_anilist_anime(eng_title or item["title"])
+            lookups_done += 1
+            if anilist:
+                summary = summary or anilist["summary"]
+                poster = poster or anilist["poster"]
+                backdrop = backdrop or anilist["backdrop"]
+                year = year or anilist["year"]
+                if rating is None:
+                    rating = anilist["rating"]
+                if anilist["genres"]:
+                    genres = normalize_clean_genres(genres + anilist["genres"])
+
         if trakt_client_id and (not summary or not tvdb_id) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
         ):
@@ -1015,6 +1105,19 @@ def process_series(
             poster = poster or fanart["poster"]
             backdrop = backdrop or fanart["backdrop"]
             logo = logo or fanart["logo"]
+
+        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year) and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "series")
+            lookups_done += 1
+            if tmdb_hit:
+                summary = tmdb_hit["summary"] or summary
+                poster = poster or tmdb_hit["poster"]
+                backdrop = backdrop or tmdb_hit["backdrop"]
+                year = year or tmdb_hit["year"]
+                if rating is None:
+                    rating = tmdb_hit["rating"]
 
         seasons_map: dict[int, list[dict[str, Any]]] = {}
         for (snum, enum), slot in ep_slots.items():
@@ -1128,6 +1231,17 @@ def process_series(
             for snum, ep_items in sorted(seasons_map.items(), key=lambda pair: pair[0])
         ]
 
+        platforms = sync_extras.match_item_platforms(
+            item["title"],
+            item["categories"],
+            imdb_id,
+            platform_indexes or {},
+            extra_title=eng_title,
+        )
+        for cached_p in cached.get("platforms") or []:
+            if cached_p in sync_extras.PLATFORM_TITLES and cached_p not in platforms:
+                platforms.append(cached_p)
+
         bucket = common.shard_bucket(key)
         series_doc: dict[str, Any] = {
             "key": key,
@@ -1147,22 +1261,24 @@ def process_series(
             "lastModified": item["lastModified"],
             "seasons": seasons_list,
         }
+        series_idx_item: dict[str, Any] = {
+            "key": key,
+            "title": item["title"],
+            "year": year,
+            "rating": rating,
+            "imdbId": imdb_id,
+            "genres": genres,
+            "categories": item["categories"],
+            "summary": summary,
+            "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
+            "seasonCount": len(seasons_list),
+            "shard": f"data/series/{bucket}.json",
+        }
+        if platforms:
+            series_doc["platforms"] = platforms
+            series_idx_item["platforms"] = platforms
         series_full.append(series_doc)
-        series_index.append(
-            {
-                "key": key,
-                "title": item["title"],
-                "year": year,
-                "rating": rating,
-                "imdbId": imdb_id,
-                "genres": genres,
-                "categories": item["categories"],
-                "summary": summary,
-                "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
-                "seasonCount": len(seasons_list),
-                "shard": f"data/series/{bucket}.json",
-            }
-        )
+        series_index.append(series_idx_item)
 
     # Atualiza sinopses em portugues em lote na Wikipedia PT para series novas descobertas
     if wiki_pending_titles:
@@ -1232,9 +1348,16 @@ def main() -> int:
     if max_wiki_search is None:
         max_wiki_search = 400
     use_cinemeta = os.environ.get("USE_CINEMETA", "true").strip().lower() not in {"0", "false", "no"}
+    use_extras = os.environ.get("USE_EXTRAS", "true").strip().lower() not in {"0", "false", "no"}
 
     trakt_client_id = os.environ.get("TRAKT_CLIENT_ID", "").strip()
     fanart_api_key = os.environ.get("FANART_API_KEY", "").strip()
+    tmdb_api_key = os.environ.get("TMDB_API_KEY", "").strip()
+
+    platform_indexes: dict[str, dict[str, set[str]]] = {}
+    if use_extras:
+        print("[INFO] Carregando indices de plataformas originais (Wikidata/Wikipedia PT/GitHub)...")
+        platform_indexes = sync_extras.fetch_platform_indexes()
 
     root = common.get_project_root()
     data_dir = root / "data"
@@ -1391,8 +1514,10 @@ def main() -> int:
     updated_at = int(time.time())
     movie_shards: list[dict[str, Any]] = []
     series_shards: list[dict[str, Any]] = []
-    total_movies = len(cached_movies)
-    total_series = len(cached_series)
+    final_movies: list[dict[str, Any]] = list({id(v): v for v in cached_movies.values()}.values())
+    final_series: list[dict[str, Any]] = list({id(v): v for v in cached_series.values()}.values())
+    total_movies = len(final_movies)
+    total_series = len(final_series)
 
     if movies_ok:
         enriched_movies = enrich_movies(
@@ -1409,8 +1534,11 @@ def main() -> int:
             fanart_api_key,
             public_only,
             max_lookups,
+            platform_indexes=platform_indexes,
+            tmdb_api_key=tmdb_api_key,
         )
         movie_shards = write_shards(movies_dir, enriched_movies, updated_at, "filmes")
+        final_movies = enriched_movies
         total_movies = len(enriched_movies)
     else:
         print("[WARN] Falha em get_vod_streams; shards de filmes anteriores preservados.")
@@ -1430,8 +1558,11 @@ def main() -> int:
             fanart_api_key,
             public_only,
             max_lookups,
+            platform_indexes=platform_indexes,
+            tmdb_api_key=tmdb_api_key,
         )
         series_shards = write_shards(series_dir, enriched_series, updated_at, "series")
+        final_series = enriched_series
         total_series = len(enriched_series)
         common.atomic_write_json(
             data_dir / "series_index.json",
@@ -1440,6 +1571,16 @@ def main() -> int:
         )
     else:
         print("[WARN] Falha em get_series; shards de series anteriores preservados.")
+
+    if use_extras:
+        originals_payload = sync_extras.build_originals_payload(final_movies, final_series, updated_at)
+        common.atomic_write_json(data_dir / "originais.json", originals_payload, compact=True)
+        trending_payload = sync_extras.build_trending_payload(final_movies, final_series, updated_at)
+        common.atomic_write_json(data_dir / "em_alta.json", trending_payload, compact=True)
+        sec_summary = ", ".join(f"{s['title']}={s['total']}" for s in originals_payload["sections"])
+        print(
+            f"[OK] Secoes originais ({sec_summary}) e Em Alta ({trending_payload['count']} itens) atualizados."
+        )
 
     manifest = {
         "name": "Biblioteca de Informações LumenTV",
@@ -1450,6 +1591,8 @@ def main() -> int:
             "seriesIndex": "data/series_index.json",
             "sportsLive": "data/esportes_aovivo.json",
             "classificationRules": "data/classificacao_regras.json",
+            "originals": "data/originais.json",
+            "trending": "data/em_alta.json",
         },
         "movieShards": movie_shards,
         "seriesShards": series_shards,

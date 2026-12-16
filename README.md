@@ -4,8 +4,10 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 
 ## O que ela entrega ao Lumen TV
 
-- **Filmes (`data/filmes/{letra}.json`):** títulos limpos, ano, gêneros reais mesclados, nota, `imdbId`, sinopse, poster e backdrop em arquivos leves divididos por inicial (`a.json`..`z.json`, `0_9.json`).
+- **Filmes (`data/filmes/{letra}.json`):** títulos limpos, ano, gêneros reais mesclados, nota, `imdbId`, `platforms`, sinopse, poster e backdrop em arquivos leves divididos por inicial (`a.json`..`z.json`, `0_9.json`).
 - **Séries e Episódios (`data/series_index.json` + `data/series/{letra}.json`):** índice leve para listagem/busca e arquivos separados por letra com temporadas, sinopse e frame individual de cada episódio.
+- **Originais por Plataforma (`data/originais.json`):** seções dedicadas (`Original Netflix`, `Original Apple TV+`, `Original Prime Video`, `Original Disney+`, `Original Max`, `Original Paramount+`, `Original Globoplay`, `Original Crunchyroll`) cruzando filmes e séries.
+- **Em Alta (`data/em_alta.json`):** ranking de destaques do catálogo (`Cinemeta Top`).
 - **Jogos ao Vivo e Esportes (`data/esportes_aovivo.json`):** placares e agenda em tempo real via endpoints públicos da **ESPN** (Brasileirão, Copa do Brasil, Libertadores, Champions, Premier League, La Liga, NBA, UFC e futebol geral) com emissoras sugeridas (`Premiere`, `SporTV`, `ESPN`, `CazéTV`, `Max`, `Paramount`, `Amazon Prime`, `Disney`, `Combate`, `Canal Goat`, etc.).
 - **Regras de Classificação (`data/classificacao_regras.json`):** regras públicas para corrigir canais ao vivo (`( Alter )`, Animes 24h, Doramas 24h, PPV esportivos, `SBT Humor/Novelas`, etc.).
 - **Índice Mestre (`data/manifest.json`):** resumo atualizado de todos os arquivos gerados.
@@ -24,11 +26,17 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 │       └── atualizar_esportes.yml   # Roda a cada 15 minutos + manual (ESPN + emissoras)
 ├── scripts/
 │   ├── common.py                    # Utilitários HTTP, sanitização, normalização de chaves e escrita atômica
-│   ├── sync_imdb.py                 # Leitor em streaming do dataset oficial não-comercial do IMDb
+│   ├── sync_imdb.py                 # Leitor em streaming do dataset do IMDb
+│   ├── sync_open_meta.py            # Wikidata, Wikipedia PT e TVmaze
+│   ├── sync_cinemeta.py             # Coletor paralelo Cinemeta (artwork + episodios)
+│   ├── sync_extras.py               # Originais por plataforma, Em Alta, AniList e TMDB opcional
 │   ├── sync_vod.py                  # Consolidação e enriquecimento em shards (filmes e séries)
+│   ├── sinopses_pt.py               # Tradução incremental para português (Helsinki-NLP)
 │   └── sync_esportes.py             # Coletor ESPN + sugestões de canais esportivos
 ├── data/
 │   ├── manifest.json                # Índice mestre da Biblioteca
+│   ├── originais.json               # Seções Original Netflix, Apple TV+, Prime Video, etc.
+│   ├── em_alta.json                 # Destaques em alta no catálogo
 │   ├── classificacao_regras.json    # Regras públicas de organização para o app
 │   ├── series_index.json            # Índice leve de séries (sem episódios)
 │   ├── filmes/                      # Shards de filmes (0_9.json, a.json..z.json)

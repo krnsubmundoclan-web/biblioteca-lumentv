@@ -1,15 +1,17 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1797361500,
+  "updatedAt": 1797383961,
   "publicMetadataOnly": true,
   "totals": {
-    "movies": 20614,
+    "movies": 20613,
     "series": 8219
   },
   "files": {
     "seriesIndex": "data/series_index.json",
     "sportsLive": "data/esportes_aovivo.json",
-    "classificationRules": "data/classificacao_regras.json"
+    "classificationRules": "data/classificacao_regras.json",
+    "originals": "data/originais.json",
+    "trending": "data/em_alta.json"
   },
   "movieShards": [
     {
@@ -80,7 +82,7 @@
     {
       "bucket": "m",
       "path": "data/filmes/m.json",
-      "count": 1361
+      "count": 1360
     },
     {
       "bucket": "n",
