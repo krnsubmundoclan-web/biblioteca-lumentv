@@ -540,7 +540,10 @@ def enrich_movies(
             h in common.normalize_ascii(" ".join(item["categories"] + genres))
             for h in ("anime", "crunchyroll", "funimation")
         )
-        if is_movie_anime and (not summary or not backdrop) and (
+        reviews: list[dict[str, Any]] = list(cached.get("reviews") or [])
+        tmdb_id = cached.get("tmdbId")
+
+        if is_movie_anime and (not summary or not backdrop or not reviews) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
         ):
             anilist = sync_extras.query_anilist_anime(item["title"])
@@ -554,19 +557,32 @@ def enrich_movies(
                     rating = anilist["rating"]
                 if anilist["genres"]:
                     genres = normalize_clean_genres(genres + anilist["genres"])
+                if not reviews and anilist.get("reviews"):
+                    reviews = anilist["reviews"]
 
-        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year) and (
+        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year or not reviews) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
         ):
-            tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "movie")
+            if not tmdb_id:
+                tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "movie")
+                lookups_done += 1
+                if tmdb_hit:
+                    tmdb_id = tmdb_hit.get("tmdbId")
+                    summary = tmdb_hit["summary"] or summary
+                    poster = poster or tmdb_hit["poster"]
+                    backdrop = backdrop or tmdb_hit["backdrop"]
+                    year = year or tmdb_hit["year"]
+                    if rating is None:
+                        rating = tmdb_hit["rating"]
+            if tmdb_id and not reviews and (max_external_lookups == 0 or lookups_done < max_external_lookups):
+                reviews = sync_extras.fetch_tmdb_reviews(tmdb_id, tmdb_api_key, "movie")
+                lookups_done += 1
+
+        if trakt_client_id and imdb_id and not reviews and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            reviews = sync_extras.fetch_trakt_comments(imdb_id, trakt_client_id, "movie")
             lookups_done += 1
-            if tmdb_hit:
-                summary = tmdb_hit["summary"] or summary
-                poster = poster or tmdb_hit["poster"]
-                backdrop = backdrop or tmdb_hit["backdrop"]
-                year = year or tmdb_hit["year"]
-                if rating is None:
-                    rating = tmdb_hit["rating"]
 
         eng_title = str((imdb_hit or {}).get("primaryTitle") or wd_hit.get("englishTitle") or "")
         platforms = sync_extras.match_item_platforms(
@@ -595,6 +611,10 @@ def enrich_movies(
             "summary": summary,
             "image": {"poster": poster, "backdrop": backdrop, "logo": logo},
         }
+        if tmdb_id:
+            doc["tmdbId"] = tmdb_id
+        if reviews:
+            doc["reviews"] = reviews
         if platforms:
             doc["platforms"] = platforms
         if not public_only:
@@ -630,6 +650,10 @@ def enrich_movies(
                 prev.setdefault("platforms", [])
                 if plat not in prev["platforms"]:
                     prev["platforms"].append(plat)
+            if not prev.get("reviews") and doc.get("reviews"):
+                prev["reviews"] = doc["reviews"]
+            if not prev.get("tmdbId") and doc.get("tmdbId"):
+                prev["tmdbId"] = doc["tmdbId"]
     results = list(seen_keys.values())
 
     print(f"[INFO] Filmes processados: {len(results)} (chamadas externas neste ciclo: {lookups_done}).")
@@ -671,7 +695,7 @@ def consolidate_series(
         last_modified = str(raw.get("last_modified") or "")
 
         rel_year = common.extract_year(raw.get("releaseDate") or raw.get("release_date"))
-        if rel_year and rel_year >= 2026:
+        if rel_year and rel_year > 2026:
             rel_year = None
         entry = grouped.get(tkey)
         if entry is None:
@@ -906,7 +930,7 @@ def process_series(
         cm_eps = sync_cinemeta.parse_cinemeta_episodes(cm_meta)
 
         cached_yr = cached.get("year")
-        if cached_yr and cached_yr >= 2026 and not item["year"]:
+        if cached_yr and cached_yr > 2026 and not item["year"]:
             cached_yr = None
         year = (
             (imdb_hit or {}).get("year")
@@ -1072,7 +1096,10 @@ def process_series(
                 if rating is None:
                     rating = common.to_float(jikan.get("score"))
 
-        if is_anime and (not summary or not backdrop or not poster) and (
+        reviews: list[dict[str, Any]] = list(cached.get("reviews") or [])
+        tmdb_id = cached.get("tmdbId")
+
+        if is_anime and (not summary or not backdrop or not poster or not reviews) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
         ):
             anilist = sync_extras.query_anilist_anime(eng_title or item["title"])
@@ -1086,6 +1113,8 @@ def process_series(
                     rating = anilist["rating"]
                 if anilist["genres"]:
                     genres = normalize_clean_genres(genres + anilist["genres"])
+                if not reviews and anilist.get("reviews"):
+                    reviews = anilist["reviews"]
 
         if trakt_client_id and (not summary or not tvdb_id) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
@@ -1106,18 +1135,29 @@ def process_series(
             backdrop = backdrop or fanart["backdrop"]
             logo = logo or fanart["logo"]
 
-        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year) and (
+        if tmdb_api_key and imdb_id and (not backdrop or not pt_summary or not year or not reviews) and (
             max_external_lookups == 0 or lookups_done < max_external_lookups
         ):
-            tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "series")
+            if not tmdb_id:
+                tmdb_hit = sync_extras.query_tmdb_by_imdb(imdb_id, tmdb_api_key, "series")
+                lookups_done += 1
+                if tmdb_hit:
+                    tmdb_id = tmdb_hit.get("tmdbId")
+                    summary = tmdb_hit["summary"] or summary
+                    poster = poster or tmdb_hit["poster"]
+                    backdrop = backdrop or tmdb_hit["backdrop"]
+                    year = year or tmdb_hit["year"]
+                    if rating is None:
+                        rating = tmdb_hit["rating"]
+            if tmdb_id and not reviews and (max_external_lookups == 0 or lookups_done < max_external_lookups):
+                reviews = sync_extras.fetch_tmdb_reviews(tmdb_id, tmdb_api_key, "series")
+                lookups_done += 1
+
+        if trakt_client_id and imdb_id and not reviews and (
+            max_external_lookups == 0 or lookups_done < max_external_lookups
+        ):
+            reviews = sync_extras.fetch_trakt_comments(imdb_id, trakt_client_id, "series")
             lookups_done += 1
-            if tmdb_hit:
-                summary = tmdb_hit["summary"] or summary
-                poster = poster or tmdb_hit["poster"]
-                backdrop = backdrop or tmdb_hit["backdrop"]
-                year = year or tmdb_hit["year"]
-                if rating is None:
-                    rating = tmdb_hit["rating"]
 
         seasons_map: dict[int, list[dict[str, Any]]] = {}
         for (snum, enum), slot in ep_slots.items():
@@ -1274,6 +1314,10 @@ def process_series(
             "seasonCount": len(seasons_list),
             "shard": f"data/series/{bucket}.json",
         }
+        if tmdb_id:
+            series_doc["tmdbId"] = tmdb_id
+        if reviews:
+            series_doc["reviews"] = reviews
         if platforms:
             series_doc["platforms"] = platforms
             series_idx_item["platforms"] = platforms

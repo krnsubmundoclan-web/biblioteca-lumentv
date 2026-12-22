@@ -82,7 +82,8 @@ Acesse **Settings → Secrets and variables → Actions**:
 | `XTREAM_URL` | Sim (para `atualizar_vod.yml`) | URL base do servidor (sem `/` no final). Usada só em memória no Action para saber quais títulos catalogar. |
 | `XTREAM_USER` | Sim (para `atualizar_vod.yml`) | Usuário Xtream. Nunca é gravado nos JSONs quando `PUBLIC_METADATA_ONLY=true`. |
 | `XTREAM_PASS` | Sim (para `atualizar_vod.yml`) | Senha Xtream. Nunca é gravada nos JSONs quando `PUBLIC_METADATA_ONLY=true`. |
-| `TRAKT_CLIENT_ID` | Opcional | Client ID gratuito do Trakt (sinopses extras de filmes e IDs). |
+| `TMDB_API_KEY` | Opcional | API Key gratuita do TMDB (avaliações/comentários em `pt-BR`, sinopses e backdrops). |
+| `TRAKT_CLIENT_ID` | Opcional | Client ID gratuito do Trakt (sinopses, comentários sem spoilers e IDs). |
 | `FANART_API_KEY` | Opcional | Project Key gratuita do Fanart.tv (pôsteres e backdrops HD). |
 
 #### Variables (aba *Variables*, opcionais):

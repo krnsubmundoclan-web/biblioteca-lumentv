@@ -434,16 +434,63 @@ def build_trending_payload(
     return {"updatedAt": updated_at, "count": len(result_items), "items": result_items}
 
 
-def query_anilist_anime(title: str) -> dict[str, Any] | None:
-    """Fallback gratuito sem chave na API GraphQL do AniList para animes."""
+def clean_review_text(raw: Any, max_len: int = 360) -> str:
+    """Limpa HTML/markdown basico e limita tamanho de um comentario/avaliacao."""
+    txt = str(raw or "")
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]+)\]\([^)]*\)", r"\1", txt)
+    txt = re.sub(r"[*_`~#>]+", " ", txt)
+    txt = re.sub(r"https?://\S+", "", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if len(txt) <= max_len:
+        return txt
+    return txt[: max_len - 3].rstrip() + "..."
+
+
+def _normalize_reviews(raw_reviews: list[dict[str, Any]], limit: int = 3) -> list[dict[str, Any]]:
+    """Filtra reviews validos, sem duplicacao e dentro dos limites."""
+    out: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for rev in raw_reviews:
+        if not isinstance(rev, dict):
+            continue
+        txt = clean_review_text(rev.get("text"))
+        if len(txt) < 20:
+            continue
+        sig = common.normalize_ascii(txt[:90])
+        if sig in seen_texts:
+            continue
+        seen_texts.add(sig)
+        item: dict[str, Any] = {
+            "author": str(rev.get("author") or "Usuário").strip()[:60],
+            "source": str(rev.get("source") or "").strip(),
+            "lang": "pt" if str(rev.get("lang") or "").lower().startswith("pt") else "en",
+            "text": txt,
+        }
+        rating = common.to_float(rev.get("rating"))
+        if rating is not None and 0 < rating <= 10:
+            item["rating"] = round(rating, 1)
+        out.append(item)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def query_anilist_anime(title: str, include_reviews: bool = True) -> dict[str, Any] | None:
+    """Fallback gratuito sem chave na API GraphQL do AniList para animes e reviews."""
     clean = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", str(title or "")).strip()
     if not clean:
         return None
+    reviews_block = (
+        "reviews(perPage: 3, sort: RATING_DESC) { nodes { summary body score user { name } } } "
+        if include_reviews
+        else ""
+    )
     query = (
         "query ($search: String) { "
         "Media(search: $search, type: ANIME) { "
         "id averageScore genres description(asHtml: false) bannerImage "
-        "startDate { year } coverImage { extraLarge large } "
+        f"startDate {{ year }} coverImage {{ extraLarge large }} {reviews_block}"
         "} }"
     )
     body = json.dumps({"query": query, "variables": {"search": clean}}).encode("utf-8")
@@ -461,6 +508,24 @@ def query_anilist_anime(title: str) -> dict[str, Any] | None:
         score = common.to_float(media.get("averageScore"))
         rating = round(score / 10.0, 1) if score and score > 0 else None
         cover = media.get("coverImage") or {}
+        raw_revs: list[dict[str, Any]] = []
+        for node in ((media.get("reviews") or {}).get("nodes") or []):
+            if not isinstance(node, dict):
+                continue
+            r_score = common.to_float(node.get("score"))
+            r_rating = round(r_score / 10.0, 1) if r_score and r_score > 0 else None
+            txt = str(node.get("summary") or "").strip()
+            if len(txt) < 40 and node.get("body"):
+                txt = str(node.get("body") or "")
+            raw_revs.append(
+                {
+                    "author": ((node.get("user") or {}).get("name") or "AniList"),
+                    "source": "AniList",
+                    "rating": r_rating,
+                    "lang": "en",
+                    "text": txt,
+                }
+            )
         return {
             "year": common.to_int((media.get("startDate") or {}).get("year")),
             "rating": rating,
@@ -468,9 +533,74 @@ def query_anilist_anime(title: str) -> dict[str, Any] | None:
             "summary": sync_open_meta.truncate_summary(media.get("description")),
             "poster": sync_open_meta.upgrade_https(cover.get("extraLarge") or cover.get("large")),
             "backdrop": sync_open_meta.upgrade_https(media.get("bannerImage")),
+            "reviews": _normalize_reviews(raw_revs),
         }
     except Exception:
         return None
+
+
+def fetch_tmdb_reviews(tmdb_id: int | str, api_key: str, media_type: str = "movie", limit: int = 3) -> list[dict[str, Any]]:
+    """Busca reviews do TMDB priorizando pt-BR e completando com en-US."""
+    if not api_key or not tmdb_id:
+        return []
+    endpoint = "movie" if media_type == "movie" else "tv"
+    collected: list[dict[str, Any]] = []
+    for lang_code, short_lang in (("pt-BR", "pt"), ("en-US", "en")):
+        if len(collected) >= limit:
+            break
+        url = (
+            f"https://api.themoviedb.org/3/{endpoint}/{urllib.parse.quote(str(tmdb_id))}/reviews"
+            f"?api_key={urllib.parse.quote(api_key)}&language={lang_code}&page=1"
+        )
+        data = common.fetch_json(url, timeout=15)
+        if not isinstance(data, dict):
+            continue
+        for hit in (data.get("results") or [])[:5]:
+            if not isinstance(hit, dict):
+                continue
+            details = hit.get("author_details") or {}
+            collected.append(
+                {
+                    "author": hit.get("author") or details.get("username") or "TMDB",
+                    "source": "TMDB",
+                    "rating": details.get("rating"),
+                    "lang": short_lang,
+                    "text": hit.get("content") or "",
+                }
+            )
+    return _normalize_reviews(collected, limit=limit)
+
+
+def fetch_trakt_comments(imdb_id: str, client_id: str, media_type: str = "movie", limit: int = 3) -> list[dict[str, Any]]:
+    """Busca comentarios curtidos (sem spoilers) no Trakt quando TRAKT_CLIENT_ID esta configurado."""
+    if not client_id or not imdb_id:
+        return []
+    endpoint = "movies" if media_type == "movie" else "shows"
+    url = f"https://api.trakt.tv/{endpoint}/{urllib.parse.quote(imdb_id)}/comments/likes?limit=6"
+    headers = {
+        "Content-Type": "application/json",
+        "trakt-api-version": "2",
+        "trakt-api-key": client_id,
+    }
+    data = common.fetch_json(url, headers=headers, timeout=15)
+    if not isinstance(data, list):
+        return []
+    collected: list[dict[str, Any]] = []
+    for item in data:
+        if not isinstance(item, dict) or item.get("spoiler"):
+            continue
+        user = item.get("user") or {}
+        stats = item.get("user_stats") or {}
+        collected.append(
+            {
+                "author": user.get("name") or user.get("username") or "Trakt",
+                "source": "Trakt",
+                "rating": stats.get("rating"),
+                "lang": "en",
+                "text": item.get("comment") or "",
+            }
+        )
+    return _normalize_reviews(collected, limit=limit)
 
 
 def query_tmdb_by_imdb(imdb_id: str, api_key: str, media_type: str = "movie") -> dict[str, Any] | None:

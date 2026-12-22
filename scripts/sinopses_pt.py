@@ -170,6 +170,13 @@ def main(tradutor=None) -> int:
         if em_ingles(str(e.get("summary") or ""))
     ]
     textos += [x for x in dict.fromkeys(str(e["summary"]) for e in episodios) if marca(x) not in auto]
+    reviews_en = [
+        r
+        for _, o in titulos
+        for r in (o.get("reviews") or [])
+        if isinstance(r, dict) and r.get("text") and em_ingles(str(r.get("text") or ""))
+    ]
+    textos += [x for x in dict.fromkeys(str(r["text"]) for r in reviews_en) if marca(x) not in auto]
     print(f"[INFO] {len(textos)} textos para traduzir.")
     feitas = 0
     try:
@@ -192,6 +199,18 @@ def main(tradutor=None) -> int:
         pt = auto.get(marca(str(e["summary"])), "")
         if pt:
             e["summary"] = pt
+            trocados += 1
+    for r in reviews_en:
+        orig_txt = str(r.get("text") or "")
+        if not em_ingles(orig_txt):
+            if r.get("lang") != "pt":
+                r["lang"] = "pt"
+                trocados += 1
+            continue
+        pt = auto.get(marca(orig_txt), "")
+        if pt:
+            r["text"] = pt
+            r["lang"] = "pt"
             trocados += 1
     indice = common.load_json_file(data / "series_index.json", {})
     por_chave: dict[str, str] = {}
