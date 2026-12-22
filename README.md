@@ -10,6 +10,7 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 - **Em Alta (`data/em_alta.json`):** ranking de destaques do catálogo (`Cinemeta Top`).
 - **Jogos ao Vivo e Esportes (`data/esportes_aovivo.json`):** placares ao vivo, jogos de hoje, agenda dos próximos 3 dias (`upcomingNextDays`), resultados recentes (`recentResults`) e grade esportiva na TV (`liveSportsOnTv`) via **ESPN** (Brasileirão A/B, Copa do Brasil, Libertadores, Sul-Americana, Champions, Europa League, Premier League, La Liga, Serie A Itália, Bundesliga, Ligue 1, Portugal, Argentina, MLS, NBA, NFL, NHL, F1, UFC, ATP) + emissoras sugeridas (`Premiere`, `SporTV`, `ESPN`, `CazéTV`, `Max`, `Paramount`, `Amazon Prime`, `Disney`, `Combate`, `Canal Goat`, `Xsports`, etc.).
 - **Grade Completa de TV ao Vivo / EPG (`data/programacao_tv.json` e `data/programacao_agora.json`):** programação em tempo real ("Agora e A Seguir") e grade de 38 horas de mais de 350 canais brasileiros (Globo, SBT, Record, Band, SporTV, Premiere, ESPN, Telecine, HBO, TNT, Warner, Discovery, CazéTV, etc.) agregada de `vinnyoliveira/epg-br`, `limaalef/BrazilTVEPG`, `epgshare01`, `JulioCesarXY/EPG-Plex-Brazil` e logos do `iptv-org`.
+- **Listas IPTV Gratuitas BR (`data/lista_gratuita_br.m3u`, `data/lista_gratuita_abertos.m3u`, `data/lista_gratuita_pluto.m3u`):** listas curadas e validadas ao vivo a cada 4 horas (juntando `cattv-playlist`, `Free-TV/IPTV`, `iptv-org BR` e API da Pluto TV BR), removendo canais offline/geo-bloqueados e mantendo até 2 links por canal para fallback automático.
 - **Regras de Classificação (`data/classificacao_regras.json`):** regras públicas para corrigir canais ao vivo (`( Alter )`, Animes 24h, Doramas 24h, PPV esportivos, `SBT Humor/Novelas`, etc.).
 - **Índice Mestre (`data/manifest.json`):** resumo atualizado de todos os arquivos gerados.
 
@@ -24,7 +25,8 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 ├── .github/
 │   └── workflows/
 │       ├── atualizar_vod.yml        # Roda a cada 6 horas + manual (IMDb + TVmaze/Jikan/Trakt/Fanart)
-│       └── atualizar_esportes.yml   # Roda a cada 15 minutos + manual (ESPN + emissoras)
+│       ├── atualizar_esportes.yml   # Roda a cada 30 min + manual (ESPN + grade EPG)
+│       └── atualizar_lista_gratuita.yml # Roda a cada 4 horas + manual (canais abertos + Pluto BR testados)
 ├── scripts/
 │   ├── common.py                    # Utilitários HTTP, sanitização, normalização de chaves e escrita atômica
 │   ├── sync_imdb.py                 # Leitor em streaming do dataset do IMDb
@@ -34,6 +36,7 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 │   ├── sync_vod.py                  # Consolidação e enriquecimento em shards (filmes e séries)
 │   ├── sinopses_pt.py               # Tradução incremental para português (Helsinki-NLP)
 │   ├── sync_epg.py                  # Agregador EPG BR (epg-br, BrazilTVEPG, epgshare01, iptv-org)
+│   ├── sync_lista_gratuita.py       # Curador e validador ao vivo de listas IPTV gratuitas BR
 │   └── sync_esportes.py             # Coletor ESPN multi-ligas + grade esportiva na TV
 ├── data/
 │   ├── manifest.json                # Índice mestre da Biblioteca
@@ -41,6 +44,10 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 │   ├── em_alta.json                 # Destaques em alta no catálogo
 │   ├── programacao_tv.json          # Grade EPG completa de canais ao vivo BR (38h)
 │   ├── programacao_agora.json       # Snapshot leve "Agora e A Seguir" dos canais BR
+│   ├── lista_gratuita_br.m3u        # Lista gratuita completa BR (Abertos + Pluto, testada)
+│   ├── lista_gratuita_abertos.m3u   # Lista gratuita focada em canais abertos/notícias/variedades BR
+│   ├── lista_gratuita_pluto.m3u     # Lista gratuita oficial Pluto TV BR
+│   ├── lista_gratuita_br.json       # Índice JSON dos canais gratuitos validados
 │   ├── classificacao_regras.json    # Regras públicas de organização para o app
 │   ├── series_index.json            # Índice leve de séries (sem episódios)
 │   ├── filmes/                      # Shards de filmes (0_9.json, a.json..z.json)

@@ -1,0 +1,48 @@
+name: Atualizar Lista Gratuita BR (LumenTV)
+
+on:
+  schedule:
+    # A cada 4 horas (minuto 41 para evitar fila de pico do GitHub Actions)
+    - cron: "41 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-lista-gratuita-lumentv
+  cancel-in-progress: false
+
+jobs:
+  atualizar-lista-gratuita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validar e gerar listas IPTV gratuitas BR
+        run: python scripts/sync_lista_gratuita.py
+
+      - name: Commit e push das listas gratuitas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lista_gratuita_br.m3u data/lista_gratuita_abertos.m3u data/lista_gratuita_pluto.m3u data/lista_gratuita_br.json data/manifest.json
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteracao nas listas gratuitas."
+          else
+            git commit -m "chore(gratis): atualizar listas IPTV gratuitas BR [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin "${{ github.ref_name }}" && git push && break
+              echo "Push falhou (tentativa $attempt), tentando novamente..."
+              sleep 5
+            done
+          fi

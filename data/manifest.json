@@ -13,7 +13,11 @@
     "tvNow": "data/programacao_agora.json",
     "classificationRules": "data/classificacao_regras.json",
     "originals": "data/originais.json",
-    "trending": "data/em_alta.json"
+    "trending": "data/em_alta.json",
+    "freeListComplete": "data/lista_gratuita_br.m3u",
+    "freeListOpen": "data/lista_gratuita_abertos.m3u",
+    "freeListPluto": "data/lista_gratuita_pluto.m3u",
+    "freeListIndex": "data/lista_gratuita_br.json"
   },
   "movieShards": [
     {
