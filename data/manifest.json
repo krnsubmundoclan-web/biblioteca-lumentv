@@ -1,6 +1,6 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1797871714,
+  "updatedAt": 1797908599,
   "publicMetadataOnly": true,
   "totals": {
     "movies": 20605,
@@ -11,13 +11,13 @@
     "sportsLive": "data/esportes_aovivo.json",
     "tvGuide": "data/programacao_tv.json",
     "tvNow": "data/programacao_agora.json",
-    "classificationRules": "data/classificacao_regras.json",
-    "originals": "data/originais.json",
-    "trending": "data/em_alta.json",
     "freeListComplete": "data/lista_gratuita_br.m3u",
     "freeListOpen": "data/lista_gratuita_abertos.m3u",
     "freeListPluto": "data/lista_gratuita_pluto.m3u",
-    "freeListIndex": "data/lista_gratuita_br.json"
+    "freeListIndex": "data/lista_gratuita_br.json",
+    "classificationRules": "data/classificacao_regras.json",
+    "originals": "data/originais.json",
+    "trending": "data/em_alta.json"
   },
   "movieShards": [
     {
@@ -292,7 +292,5 @@
       "path": "data/series/z.json",
       "count": 27
     }
-  ],
-  "sportsUpdatedAt": 1797896936,
-  "freeListUpdatedAt": 1797901732
+  ]
 }
