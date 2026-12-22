@@ -91,7 +91,8 @@ Acesse **Settings → Secrets and variables → Actions**:
 | :--- | :--- | :--- |
 | `PUBLIC_METADATA_ONLY` | `true` | `true` = nunca grava URLs/credenciais IPTV nos JSONs (seguro para consumo público). `false` = inclui URLs de stream (use apenas em repo privado). |
 | `USE_IMDB_DATASET` | `true` | Baixa em lote os datasets diários do IMDb (`datasets.imdbws.com`) para preencher ano, gêneros, nota e `imdbId` sem limite de requisições. |
-| `MAX_EXTERNAL_LOOKUPS` | `350` | Limite de consultas externas (TVmaze/Jikan/Trakt/Fanart) por execução de 6h, acumulando o progresso nos shards em cache (`0` = sem limite). |
+| `MAX_REVIEW_LOOKUPS` | `120` | Quantidade de títulos enriquecidos por rodada com comentários em PT-BR (Filmow + Wikipedia PT, sem chave). |
+| `MAX_EXTERNAL_LOOKUPS` | `350` | Limite de consultas externas (TVmaze/Jikan/AniList/Trakt/Fanart/TMDB) por execução de 6h (`0` = sem limite). |
 
 ### 3. Permissões do GitHub Actions
 Em **Settings → Actions → General → Workflow permissions**, habilite **Read and write permissions** para que os workflows possam commitar as atualizações em `data/`.

@@ -1362,6 +1362,79 @@ def write_shards(
     return shard_meta
 
 
+def attach_open_reviews(
+    movies: list[dict[str, Any]],
+    series_list: list[dict[str, Any]],
+    max_lookups: int = 120,
+) -> int:
+    """Completa reviews em PT-BR sem chave via Filmow + Wikipedia PT (Recepcao/Critica)."""
+    candidates: list[dict[str, Any]] = []
+    for doc in movies + series_list:
+        if doc.get("reviews"):
+            continue
+        cats = common.normalize_ascii(" ".join(doc.get("categories") or []))
+        if "doramas curtos" in cats or "reels shorts" in cats:
+            continue
+        candidates.append(doc)
+
+    if not candidates:
+        return 0
+
+    # Prioriza lancamentos, bem avaliados e titulos com ptwiki/ano conhecido
+    def prio(doc: dict[str, Any]) -> tuple[int, int, float, int]:
+        cats = " ".join(doc.get("categories") or []).upper()
+        lanc = 0 if "LANÇAMENTO" in cats else 1
+        yr = int(doc.get("year") or 0)
+        rt = float(doc.get("rating") or 0.0)
+        has_wiki = 0 if doc.get("ptwiki") else 1
+        return (lanc, -yr, -rt, has_wiki)
+
+    candidates.sort(key=prio)
+    if max_lookups > 0:
+        selected = candidates[:max_lookups]
+    else:
+        selected = candidates
+
+    filmow_targets = [
+        (
+            f"{doc.get('contentType')}:{doc.get('key')}",
+            str(doc.get("contentType") or "movie"),
+            str(doc.get("title") or ""),
+            common.to_int(doc.get("year")),
+        )
+        for doc in selected
+    ]
+    print(f"[INFO] Buscando avaliacoes em PT-BR no Filmow para {len(filmow_targets)} titulos...")
+    filmow_map = sync_extras.batch_fetch_filmow_reviews(filmow_targets)
+
+    added_filmow = 0
+    wiki_need_titles: list[str] = []
+    wiki_need_docs: list[dict[str, Any]] = []
+    for doc in selected:
+        tkey = f"{doc.get('contentType')}:{doc.get('key')}"
+        revs = filmow_map.get(tkey)
+        if revs:
+            doc["reviews"] = revs
+            added_filmow += 1
+        elif doc.get("ptwiki"):
+            wiki_need_titles.append(str(doc["ptwiki"]))
+            wiki_need_docs.append(doc)
+
+    added_wiki = 0
+    if wiki_need_titles:
+        wiki_revs = sync_extras.fetch_wikipediapt_critique_batch(wiki_need_titles)
+        for doc in wiki_need_docs:
+            revs = wiki_revs.get(str(doc.get("ptwiki") or ""))
+            if revs:
+                doc["reviews"] = revs
+                added_wiki += 1
+
+    print(
+        f"[OK] Reviews em PT-BR sem chave adicionados: Filmow={added_filmow}, Wikipedia PT={added_wiki}."
+    )
+    return added_filmow + added_wiki
+
+
 def main() -> int:
     """Executa sincronizacao sharded da Biblioteca de Informacoes LumenTV."""
     config = common.get_xtream_config()
@@ -1391,6 +1464,9 @@ def main() -> int:
     max_wiki_search = common.to_int(os.environ.get("MAX_WIKI_SEARCH"), 400)
     if max_wiki_search is None:
         max_wiki_search = 400
+    max_review_lookups = common.to_int(os.environ.get("MAX_REVIEW_LOOKUPS"), 120)
+    if max_review_lookups is None:
+        max_review_lookups = 120
     use_cinemeta = os.environ.get("USE_CINEMETA", "true").strip().lower() not in {"0", "false", "no"}
     use_extras = os.environ.get("USE_EXTRAS", "true").strip().lower() not in {"0", "false", "no"}
 
@@ -1581,12 +1657,12 @@ def main() -> int:
             platform_indexes=platform_indexes,
             tmdb_api_key=tmdb_api_key,
         )
-        movie_shards = write_shards(movies_dir, enriched_movies, updated_at, "filmes")
         final_movies = enriched_movies
         total_movies = len(enriched_movies)
     else:
         print("[WARN] Falha em get_vod_streams; shards de filmes anteriores preservados.")
 
+    series_idx: list[dict[str, Any]] = []
     if series_ok:
         enriched_series, series_idx = process_series(
             consolidated_series,
@@ -1605,16 +1681,27 @@ def main() -> int:
             platform_indexes=platform_indexes,
             tmdb_api_key=tmdb_api_key,
         )
-        series_shards = write_shards(series_dir, enriched_series, updated_at, "series")
         final_series = enriched_series
         total_series = len(enriched_series)
+    else:
+        print("[WARN] Falha em get_series; shards de series anteriores preservados.")
+
+    if use_extras and max_review_lookups != 0 and (movies_ok or series_ok):
+        attach_open_reviews(
+            final_movies if movies_ok else [],
+            final_series if series_ok else [],
+            max_review_lookups,
+        )
+
+    if movies_ok:
+        movie_shards = write_shards(movies_dir, final_movies, updated_at, "filmes")
+    if series_ok:
+        series_shards = write_shards(series_dir, final_series, updated_at, "series")
         common.atomic_write_json(
             data_dir / "series_index.json",
             {"updatedAt": updated_at, "count": len(series_idx), "items": series_idx},
             compact=True,
         )
-    else:
-        print("[WARN] Falha em get_series; shards de series anteriores preservados.")
 
     if use_extras:
         originals_payload = sync_extras.build_originals_payload(final_movies, final_series, updated_at)

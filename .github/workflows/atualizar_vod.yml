@@ -43,6 +43,7 @@ jobs:
           MAX_CINEMETA_CALLS: ${{ vars.MAX_CINEMETA_CALLS || '3000' }}
           MAX_CINEMETA_SEARCH: ${{ vars.MAX_CINEMETA_SEARCH || '800' }}
           MAX_WIKI_SEARCH: ${{ vars.MAX_WIKI_SEARCH || '150' }}
+          MAX_REVIEW_LOOKUPS: ${{ vars.MAX_REVIEW_LOOKUPS || '120' }}
           MAX_EXTERNAL_LOOKUPS: ${{ vars.MAX_EXTERNAL_LOOKUPS || '600' }}
         run: python scripts/sync_vod.py
 

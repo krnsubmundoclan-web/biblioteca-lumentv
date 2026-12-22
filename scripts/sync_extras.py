@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import csv
+import html as html_lib
 import io
 import json
 import os
@@ -629,3 +631,198 @@ def query_tmdb_by_imdb(imdb_id: str, api_key: str, media_type: str = "movie") ->
         "year": common.extract_year(date_field),
         "rating": common.to_float(hit.get("vote_average")),
     }
+
+
+FILMOW_SEARCH_HIT_RE = re.compile(r'href="(/(?:[a-z0-9-]+)-t\d+/)"')
+FILMOW_JSONLD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+FILMOW_SEASON_RE = re.compile(r"\s*\(\d+[ªa]?\s*temporada\)\s*$", re.I)
+MOZ_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+}
+
+
+def _fetch_html(url: str, timeout: int = 12) -> str | None:
+    req = urllib.request.Request(url, headers=MOZ_HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+    except Exception:
+        return None
+
+
+def parse_filmow_reviews_from_html(
+    page_html: str,
+    expected_title: str,
+    media_type: str,
+    expected_year: int | None = None,
+    limit: int = 3,
+) -> tuple[bool, list[dict[str, Any]]]:
+    """Valida metadado JSON-LD do Filmow e extrai comentarios em PT-BR sem spoilers."""
+    matched_meta = False
+    exp_key = common.title_key(expected_title)
+    for jld_raw in FILMOW_JSONLD_RE.findall(page_html):
+        try:
+            obj = json.loads(jld_raw)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(obj, dict):
+            continue
+        otype = obj.get("@type")
+        if media_type == "movie" and otype != "Movie":
+            continue
+        if media_type == "series" and otype not in ("TVSeries", "TVSeason"):
+            continue
+        j_name = FILMOW_SEASON_RE.sub("", str(obj.get("name") or "")).strip()
+        j_key = common.title_key(j_name)
+        if exp_key and j_key and exp_key != j_key and exp_key not in j_key and j_key not in exp_key:
+            continue
+        j_year = common.extract_year(obj.get("datePublished"))
+        if media_type == "movie" and expected_year and j_year and abs(j_year - expected_year) > 1:
+            continue
+        matched_meta = True
+        break
+
+    if not matched_meta:
+        return False, []
+
+    parts = page_html.split('<div class="comment-header">')
+    collected: list[dict[str, Any]] = []
+    for chunk in parts[1:20]:
+        auth_m = re.search(r'class="comment-author"[^>]*>(.*?)</a>', chunk, re.S)
+        rate_m = re.search(r'title="Nota:\s*([0-9.,]+)\s*estrelas?"', chunk, re.I)
+        txt_m = re.search(
+            r'<div class="comment-text[^"]*">(.*?)<div class="comment-edit-textarea"',
+            chunk,
+            re.S,
+        )
+        if not txt_m:
+            continue
+        raw_html = txt_m.group(1)
+        raw_html = re.sub(r'<div class="spoilerHidden">.*?</div>\s*</div>', " ", raw_html, flags=re.S)
+        raw_html = re.sub(r'<div class="spoiler"[^>]*>.*?</div>', " ", raw_html, flags=re.S)
+        txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_html))
+        txt = re.sub(r"\s+", " ", txt).strip()
+        if len(txt) < 30:
+            continue
+        rating_5 = common.to_float(rate_m.group(1).replace(",", ".")) if rate_m else None
+        collected.append(
+            {
+                "author": html_lib.unescape(auth_m.group(1)).strip() if auth_m else "Filmow",
+                "source": "Filmow",
+                "rating": round(rating_5 * 2.0, 1) if rating_5 and 0 < rating_5 <= 5 else None,
+                "lang": "pt",
+                "text": txt,
+            }
+        )
+    # Prefere comentarios com nota informada antes dos sem nota
+    collected.sort(key=lambda r: (0 if r.get("rating") else 1, -len(r["text"])))
+    return True, _normalize_reviews(collected, limit=limit)
+
+
+def fetch_filmow_reviews(
+    title: str,
+    media_type: str = "movie",
+    year: int | None = None,
+    limit: int = 3,
+) -> list[dict[str, Any]]:
+    """Busca avaliacoes reais em portugues no Filmow sem exigir API key."""
+    clean = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", str(title or "")).strip()
+    if not clean:
+        return []
+    query = f"{clean} {year}" if (media_type == "movie" and year) else clean
+    search_html = _fetch_html(f"https://filmow.com/buscar/?q={urllib.parse.quote(query)}", timeout=10)
+    if not search_html:
+        return []
+
+    seen_slugs: list[str] = []
+    for slug in FILMOW_SEARCH_HIT_RE.findall(search_html):
+        if slug not in seen_slugs:
+            seen_slugs.append(slug)
+        if len(seen_slugs) >= 3:
+            break
+
+    # Para series, prioriza slugs da 1a temporada ou principal
+    if media_type == "series":
+        seen_slugs.sort(key=lambda s: (0 if "1a-temporada" in s or "temporada" not in s else 1))
+
+    for slug in seen_slugs:
+        page = _fetch_html(f"https://filmow.com{slug}", timeout=10)
+        if not page:
+            continue
+        ok, revs = parse_filmow_reviews_from_html(
+            page, expected_title=clean, media_type=media_type, expected_year=year, limit=limit
+        )
+        if ok and revs:
+            return revs
+        time.sleep(0.15)
+    return []
+
+
+def fetch_wikipediapt_critique_batch(ptwiki_titles: list[str]) -> dict[str, list[dict[str, Any]]]:
+    """Extrai consenso critico em portugues das secoes de Recepcao/Critica na Wikipedia PT."""
+    unique = [t for t in dict.fromkeys(ptwiki_titles) if t]
+    out: dict[str, list[dict[str, Any]]] = {}
+    for idx in range(0, len(unique), 10):
+        chunk = unique[idx : idx + 10]
+        params = urllib.parse.urlencode(
+            {
+                "action": "query",
+                "titles": "|".join(chunk),
+                "prop": "extracts",
+                "explaintext": "1",
+                "exsectionformat": "wiki",
+                "redirects": "1",
+                "format": "json",
+            }
+        )
+        data = common.fetch_json(f"{WIKIPEDIA_PT_API_URL}?{params}", timeout=20)
+        if not isinstance(data, dict):
+            continue
+        pages = ((data.get("query") or {}).get("pages") or {})
+        for page in pages.values():
+            if not isinstance(page, dict):
+                continue
+            ptitle = str(page.get("title") or "").strip()
+            extract = str(page.get("extract") or "")
+            if not ptitle or not extract:
+                continue
+            secs = re.findall(r"={2,4}\s*([^=]+?)\s*={2,4}\n+(.+?)(?=\n={2,4}|\Z)", extract, re.S)
+            for heading, body in secs:
+                if not re.search(r"recep[çc][ãa]o|cr[ií]tica|avalia[çc][ãa]o", heading, re.I):
+                    continue
+                cleaned = re.sub(r"\s+", " ", body).strip()
+                if len(cleaned) < 50:
+                    continue
+                revs = _normalize_reviews(
+                    [{"author": "Consenso da Crítica", "source": "Wikipedia PT", "lang": "pt", "text": cleaned}],
+                    limit=1,
+                )
+                if revs:
+                    out[ptitle] = revs
+                    break
+        time.sleep(0.2)
+    return out
+
+
+def batch_fetch_filmow_reviews(
+    targets: list[tuple[str, str, str, int | None]],
+    max_workers: int = 4,
+) -> dict[str, list[dict[str, Any]]]:
+    """Busca reviews no Filmow em paralelo leve para `(key, media_type, title, year)`."""
+    if not targets:
+        return {}
+    results: dict[str, list[dict[str, Any]]] = {}
+
+    def work(tgt: tuple[str, str, str, int | None]) -> tuple[str, list[dict[str, Any]]]:
+        key, mtype, title, year = tgt
+        return key, fetch_filmow_reviews(title, mtype, year)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for key, revs in pool.map(work, targets):
+            if revs:
+                results[key] = revs
+    return results
