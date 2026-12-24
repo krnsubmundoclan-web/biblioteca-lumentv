@@ -1,10 +1,10 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1798038368,
+  "updatedAt": 1798071834,
   "publicMetadataOnly": true,
   "totals": {
-    "movies": 20605,
-    "series": 8219
+    "movies": 20881,
+    "series": 7854
   },
   "files": {
     "seriesIndex": "data/series_index.json",
@@ -23,122 +23,122 @@
     {
       "bucket": "0_9",
       "path": "data/filmes/0_9.json",
-      "count": 270
+      "count": 271
     },
     {
       "bucket": "a",
       "path": "data/filmes/a.json",
-      "count": 3241
+      "count": 3285
     },
     {
       "bucket": "b",
       "path": "data/filmes/b.json",
-      "count": 713
+      "count": 721
     },
     {
       "bucket": "c",
       "path": "data/filmes/c.json",
-      "count": 1323
+      "count": 1337
     },
     {
       "bucket": "d",
       "path": "data/filmes/d.json",
-      "count": 1000
+      "count": 1008
     },
     {
       "bucket": "e",
       "path": "data/filmes/e.json",
-      "count": 848
+      "count": 859
     },
     {
       "bucket": "f",
       "path": "data/filmes/f.json",
-      "count": 515
+      "count": 517
     },
     {
       "bucket": "g",
       "path": "data/filmes/g.json",
-      "count": 375
+      "count": 378
     },
     {
       "bucket": "h",
       "path": "data/filmes/h.json",
-      "count": 381
+      "count": 384
     },
     {
       "bucket": "i",
       "path": "data/filmes/i.json",
-      "count": 371
+      "count": 370
     },
     {
       "bucket": "j",
       "path": "data/filmes/j.json",
-      "count": 359
+      "count": 368
     },
     {
       "bucket": "k",
       "path": "data/filmes/k.json",
-      "count": 155
+      "count": 160
     },
     {
       "bucket": "l",
       "path": "data/filmes/l.json",
-      "count": 523
+      "count": 525
     },
     {
       "bucket": "m",
       "path": "data/filmes/m.json",
-      "count": 1360
+      "count": 1389
     },
     {
       "bucket": "n",
       "path": "data/filmes/n.json",
-      "count": 630
+      "count": 647
     },
     {
       "bucket": "o",
       "path": "data/filmes/o.json",
-      "count": 2854
+      "count": 2887
     },
     {
       "bucket": "p",
       "path": "data/filmes/p.json",
-      "count": 1001
+      "count": 1017
     },
     {
       "bucket": "q",
       "path": "data/filmes/q.json",
-      "count": 248
+      "count": 254
     },
     {
       "bucket": "r",
       "path": "data/filmes/r.json",
-      "count": 601
+      "count": 608
     },
     {
       "bucket": "s",
       "path": "data/filmes/s.json",
-      "count": 1180
+      "count": 1200
     },
     {
       "bucket": "t",
       "path": "data/filmes/t.json",
-      "count": 1088
+      "count": 1100
     },
     {
       "bucket": "u",
       "path": "data/filmes/u.json",
-      "count": 888
+      "count": 905
     },
     {
       "bucket": "v",
       "path": "data/filmes/v.json",
-      "count": 456
+      "count": 466
     },
     {
       "bucket": "w",
       "path": "data/filmes/w.json",
-      "count": 109
+      "count": 108
     },
     {
       "bucket": "x",
@@ -153,7 +153,7 @@
     {
       "bucket": "z",
       "path": "data/filmes/z.json",
-      "count": 66
+      "count": 67
     }
   ],
   "seriesShards": [
@@ -165,117 +165,117 @@
     {
       "bucket": "a",
       "path": "data/series/a.json",
-      "count": 1103
+      "count": 1061
     },
     {
       "bucket": "b",
       "path": "data/series/b.json",
-      "count": 367
+      "count": 336
     },
     {
       "bucket": "c",
       "path": "data/series/c.json",
-      "count": 599
+      "count": 576
     },
     {
       "bucket": "d",
       "path": "data/series/d.json",
-      "count": 437
+      "count": 422
     },
     {
       "bucket": "e",
       "path": "data/series/e.json",
-      "count": 266
+      "count": 256
     },
     {
       "bucket": "f",
       "path": "data/series/f.json",
-      "count": 243
+      "count": 240
     },
     {
       "bucket": "g",
       "path": "data/series/g.json",
-      "count": 219
+      "count": 199
     },
     {
       "bucket": "h",
       "path": "data/series/h.json",
-      "count": 223
+      "count": 208
     },
     {
       "bucket": "i",
       "path": "data/series/i.json",
-      "count": 185
+      "count": 169
     },
     {
       "bucket": "j",
       "path": "data/series/j.json",
-      "count": 118
+      "count": 117
     },
     {
       "bucket": "k",
       "path": "data/series/k.json",
-      "count": 139
+      "count": 86
     },
     {
       "bucket": "l",
       "path": "data/series/l.json",
-      "count": 234
+      "count": 236
     },
     {
       "bucket": "m",
       "path": "data/series/m.json",
-      "count": 573
+      "count": 558
     },
     {
       "bucket": "n",
       "path": "data/series/n.json",
-      "count": 209
+      "count": 204
     },
     {
       "bucket": "o",
       "path": "data/series/o.json",
-      "count": 773
+      "count": 763
     },
     {
       "bucket": "p",
       "path": "data/series/p.json",
-      "count": 370
+      "count": 367
     },
     {
       "bucket": "q",
       "path": "data/series/q.json",
-      "count": 77
+      "count": 79
     },
     {
       "bucket": "r",
       "path": "data/series/r.json",
-      "count": 269
+      "count": 264
     },
     {
       "bucket": "s",
       "path": "data/series/s.json",
-      "count": 635
+      "count": 577
     },
     {
       "bucket": "t",
       "path": "data/series/t.json",
-      "count": 586
+      "count": 582
     },
     {
       "bucket": "u",
       "path": "data/series/u.json",
-      "count": 158
+      "count": 153
     },
     {
       "bucket": "v",
       "path": "data/series/v.json",
-      "count": 180
+      "count": 172
     },
     {
       "bucket": "w",
       "path": "data/series/w.json",
-      "count": 73
+      "count": 74
     },
     {
       "bucket": "x",
@@ -285,14 +285,12 @@
     {
       "bucket": "y",
       "path": "data/series/y.json",
-      "count": 67
+      "count": 46
     },
     {
       "bucket": "z",
       "path": "data/series/z.json",
-      "count": 27
+      "count": 20
     }
-  ],
-  "sportsUpdatedAt": 1798060644,
-  "freeListUpdatedAt": 1798053516
+  ]
 }
