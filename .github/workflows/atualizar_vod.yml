@@ -47,6 +47,11 @@ jobs:
           MAX_EXTERNAL_LOOKUPS: ${{ vars.MAX_EXTERNAL_LOOKUPS || '600' }}
         run: python scripts/sync_vod.py
 
+      - name: Originais de cada plataforma
+        if: ${{ !cancelled() }}  # vale mesmo se o fornecedor nao responder
+        continue-on-error: true
+        run: python scripts/sync_originais.py
+
       - name: Guardar o modelo do tradutor
         if: ${{ !cancelled() }}  # vale mesmo se o fornecedor nao responder
         uses: actions/cache@v4

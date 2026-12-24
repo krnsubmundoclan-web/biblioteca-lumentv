@@ -1704,11 +1704,17 @@ def main() -> int:
         )
 
     if use_extras:
-        originals_payload = sync_extras.build_originals_payload(final_movies, final_series, updated_at)
-        common.atomic_write_json(data_dir / "originais.json", originals_payload, compact=True)
+        orig_path = data_dir / "originais.json"
+        existing_orig = common.load_json_file(orig_path, {})
+        has_v2_originals = isinstance(existing_orig, dict) and common.to_int(existing_orig.get("version"), 1) >= 2
+        if not has_v2_originals:
+            originals_payload = sync_extras.build_originals_payload(final_movies, final_series, updated_at)
+            common.atomic_write_json(orig_path, originals_payload, compact=True)
+            sec_summary = ", ".join(f"{s['title']}={s['total']}" for s in originals_payload["sections"])
+        else:
+            sec_summary = "v2 preservado para sync_originais.py"
         trending_payload = sync_extras.build_trending_payload(final_movies, final_series, updated_at)
         common.atomic_write_json(data_dir / "em_alta.json", trending_payload, compact=True)
-        sec_summary = ", ".join(f"{s['title']}={s['total']}" for s in originals_payload["sections"])
         print(
             f"[OK] Secoes originais ({sec_summary}) e Em Alta ({trending_payload['count']} itens) atualizados."
         )

@@ -32,7 +32,8 @@ Repositório automatizado no GitHub (sugestão de nome do repositório no GitHub
 │   ├── sync_imdb.py                 # Leitor em streaming do dataset do IMDb
 │   ├── sync_open_meta.py            # Wikidata, Wikipedia PT e TVmaze
 │   ├── sync_cinemeta.py             # Coletor paralelo Cinemeta (artwork + episodios)
-│   ├── sync_extras.py               # Originais por plataforma, Em Alta, AniList e TMDB opcional
+│   ├── sync_extras.py               # Em Alta, AniList, reviews PT-BR (Filmow/Wiki) e TMDB/Trakt opcional
+│   ├── sync_originais.py            # Classificação exata v2 (originais + famosos + logos por plataforma)
 │   ├── sync_vod.py                  # Consolidação e enriquecimento em shards (filmes e séries)
 │   ├── sinopses_pt.py               # Tradução incremental para português (Helsinki-NLP)
 │   ├── sync_epg.py                  # Agregador EPG BR (epg-br, BrazilTVEPG, epgshare01, iptv-org)
