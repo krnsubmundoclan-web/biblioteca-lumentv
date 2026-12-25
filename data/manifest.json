@@ -1,6 +1,6 @@
 {
   "name": "Biblioteca de Informações LumenTV",
-  "updatedAt": 1798157340,
+  "updatedAt": 1798183519,
   "publicMetadataOnly": true,
   "totals": {
     "movies": 20881,
@@ -292,7 +292,5 @@
       "path": "data/series/z.json",
       "count": 20
     }
-  ],
-  "freeListUpdatedAt": 1798159473,
-  "sportsUpdatedAt": 1798163121
+  ]
 }
