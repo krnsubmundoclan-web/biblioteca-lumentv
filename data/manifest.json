@@ -292,5 +292,6 @@
       "path": "data/series/z.json",
       "count": 20
     }
-  ]
+  ],
+  "freeListUpdatedAt": 1798159473
 }
