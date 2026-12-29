@@ -1,333 +1,88 @@
 {
-  "updatedAt": 1798515517,
+  "updatedAt": 1798546978,
   "publicMetadataOnly": true,
-  "liveNow": [
-    {
-      "eventId": "401910208",
-      "sport": "Basquete",
-      "league": "NBA",
-      "status": "IN_PROGRESS",
-      "clock": "31.1",
-      "startTime": "2026-12-29T01:00:00Z",
-      "homeTeam": {
-        "name": "Boston Celtics",
-        "score": "134",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
-      },
-      "awayTeam": {
-        "name": "Cleveland Cavaliers",
-        "score": "120",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
-      },
-      "broadcastInfo": "NBC",
-      "suggestedChannels": [
-        "NBC",
-        "ESPN",
-        "Amazon Prime",
-        "Band",
-        "NBA",
-        "Disney+"
-      ],
-      "venue": "TD Garden"
-    },
-    {
-      "eventId": "401910209",
-      "sport": "Basquete",
-      "league": "NBA",
-      "status": "IN_PROGRESS",
-      "clock": "4:32",
-      "startTime": "2026-12-29T02:00:00Z",
-      "homeTeam": {
-        "name": "Phoenix Suns",
-        "score": "85",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
-      },
-      "awayTeam": {
-        "name": "Golden State Warriors",
-        "score": "63",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
-      },
-      "broadcastInfo": "NBA League Pass / Arizona's Family CBS5 / Suns Live / KPHE / KPHO",
-      "suggestedChannels": [
-        "NBA League Pass",
-        "Arizona's Family CBS5",
-        "Suns Live",
-        "KPHE",
-        "KPHO",
-        "ESPN",
-        "Amazon Prime",
-        "Band"
-      ],
-      "venue": "Mortgage Matchup Center"
-    },
-    {
-      "eventId": "401910207",
-      "sport": "Basquete",
-      "league": "NBA",
-      "status": "IN_PROGRESS",
-      "clock": "0.0",
-      "startTime": "2026-12-29T00:30:00Z",
-      "homeTeam": {
-        "name": "Toronto Raptors",
-        "score": "55",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
-      },
-      "awayTeam": {
-        "name": "New Orleans Pelicans",
-        "score": "52",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
-      },
-      "broadcastInfo": "NBA League Pass / GCSEN / Pelicans.com",
-      "suggestedChannels": [
-        "NBA League Pass",
-        "GCSEN",
-        "Pelicans.com",
-        "ESPN",
-        "Amazon Prime",
-        "Band",
-        "Disney+"
-      ],
-      "venue": "Scotiabank Arena"
-    },
-    {
-      "eventId": "401893013",
-      "sport": "Hóquei",
-      "league": "NHL",
-      "status": "IN_PROGRESS",
-      "clock": "0:17",
-      "startTime": "2026-12-29T00:00:00Z",
-      "homeTeam": {
-        "name": "Buffalo Sabres",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png"
-      },
-      "awayTeam": {
-        "name": "Detroit Red Wings",
-        "score": "3",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png"
-      },
-      "broadcastInfo": "ESPN+ / MSGB / DSN",
-      "suggestedChannels": [
-        "ESPN+",
-        "MSGB",
-        "DSN",
-        "Disney+"
-      ],
-      "venue": "KeyBank Center"
-    },
-    {
-      "eventId": "401893014",
-      "sport": "Hóquei",
-      "league": "NHL",
-      "status": "IN_PROGRESS",
-      "clock": "0:53",
-      "startTime": "2026-12-29T00:00:00Z",
-      "homeTeam": {
-        "name": "Florida Panthers",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png"
-      },
-      "awayTeam": {
-        "name": "Nashville Predators",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png"
-      },
-      "broadcastInfo": "ESPN+ / Scripps Sports",
-      "suggestedChannels": [
-        "ESPN+",
-        "Scripps Sports",
-        "Disney+"
-      ],
-      "venue": "Amerant Bank Arena"
-    },
-    {
-      "eventId": "401893015",
-      "sport": "Hóquei",
-      "league": "NHL",
-      "status": "IN_PROGRESS",
-      "clock": "0:24",
-      "startTime": "2026-12-29T00:00:00Z",
-      "homeTeam": {
-        "name": "Washington Capitals",
-        "score": "2",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png"
-      },
-      "awayTeam": {
-        "name": "Edmonton Oilers",
-        "score": "2",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png"
-      },
-      "broadcastInfo": "ESPN+ / MNMT",
-      "suggestedChannels": [
-        "ESPN+",
-        "MNMT",
-        "Disney+"
-      ],
-      "venue": "Capital One Arena"
-    },
-    {
-      "eventId": "401893016",
-      "sport": "Hóquei",
-      "league": "NHL",
-      "status": "IN_PROGRESS",
-      "clock": "0:29",
-      "startTime": "2026-12-29T00:00:00Z",
-      "homeTeam": {
-        "name": "Carolina Hurricanes",
-        "score": "5",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png"
-      },
-      "awayTeam": {
-        "name": "Tampa Bay Lightning",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png"
-      },
-      "broadcastInfo": "ESPN+ / The Spot - MTN / CARNHL",
-      "suggestedChannels": [
-        "ESPN+",
-        "The Spot - MTN",
-        "CARNHL",
-        "Disney+"
-      ],
-      "venue": "Lenovo Center"
-    },
-    {
-      "eventId": "401893017",
-      "sport": "Hóquei",
-      "league": "NHL",
-      "status": "IN_PROGRESS",
-      "clock": "0:13",
-      "startTime": "2026-12-29T01:00:00Z",
-      "homeTeam": {
-        "name": "Winnipeg Jets",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png"
-      },
-      "awayTeam": {
-        "name": "San Jose Sharks",
-        "score": "5",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png"
-      },
-      "broadcastInfo": "ESPN+ / NBC Sports BA",
-      "suggestedChannels": [
-        "ESPN+",
-        "NBC Sports BA",
-        "Disney+"
-      ],
-      "venue": "Canada Life Centre"
-    },
-    {
-      "eventId": "401873155",
-      "sport": "Futebol americano",
-      "league": "NFL",
-      "status": "IN_PROGRESS",
-      "clock": "15:00",
-      "startTime": "2026-12-29T01:15:00Z",
-      "homeTeam": {
-        "name": "Detroit Lions",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png"
-      },
-      "awayTeam": {
-        "name": "New York Giants",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png"
-      },
-      "broadcastInfo": "ESPN / ABC",
-      "suggestedChannels": [
-        "ESPN",
-        "ABC",
-        "Disney+",
-        "CazéTV",
-        "Band"
-      ],
-      "venue": "Ford Field"
-    }
-  ],
+  "liveNow": [],
   "upcomingToday": [
     {
-      "eventId": "401910209",
-      "sport": "Basquete",
-      "league": "NBA",
+      "eventId": "401950492",
+      "sport": "Futebol",
+      "league": "2026 Club Friendly",
       "status": "SCHEDULED",
       "clock": "",
-      "startTime": "2026-12-29T02:00:00Z",
+      "startTime": "2026-12-29T13:00:00Z",
       "homeTeam": {
-        "name": "Phoenix Suns",
+        "name": "Londrina",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17333.png"
       },
       "awayTeam": {
-        "name": "Golden State Warriors",
+        "name": "Operário MS",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
+        "logo": ""
       },
-      "broadcastInfo": "NBA League Pass / Arizona's Family CBS5 / Suns Live / KPHE / KPHO",
+      "broadcastInfo": "",
       "suggestedChannels": [
-        "NBA League Pass",
-        "Arizona's Family CBS5",
-        "Suns Live",
-        "KPHE",
-        "KPHO",
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
         "ESPN",
-        "Amazon Prime",
-        "Band"
+        "BandSports",
+        "Xsports",
+        "OneFootball"
       ],
-      "venue": "Mortgage Matchup Center"
+      "venue": "Estadio VGD"
     },
     {
-      "eventId": "401893018",
-      "sport": "Hóquei",
-      "league": "NHL",
+      "eventId": "401953458",
+      "sport": "Futebol",
+      "league": "2026 Club Friendly",
       "status": "SCHEDULED",
       "clock": "",
-      "startTime": "2026-12-29T02:30:00Z",
+      "startTime": "2026-12-29T18:00:00Z",
       "homeTeam": {
-        "name": "Vancouver Canucks",
+        "name": "Tropezón",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png"
+        "logo": ""
       },
       "awayTeam": {
-        "name": "Los Angeles Kings",
+        "name": "Rayo Cantabria",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png"
+        "logo": ""
       },
-      "broadcastInfo": "ESPN+ / ABTV",
+      "broadcastInfo": "",
       "suggestedChannels": [
-        "ESPN+",
-        "ABTV",
-        "Disney+"
-      ],
-      "venue": "Rogers Arena"
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "Xsports",
+        "OneFootball"
+      ]
     },
     {
-      "eventId": "401910210",
-      "sport": "Basquete",
-      "league": "NBA",
+      "eventId": "401885357",
+      "sport": "Futebol",
+      "league": "Liga Portugal",
       "status": "SCHEDULED",
       "clock": "",
-      "startTime": "2026-12-29T03:30:00Z",
+      "startTime": "2026-12-29T18:45:00Z",
       "homeTeam": {
-        "name": "Denver Nuggets",
+        "name": "Casa Pia",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png"
       },
       "awayTeam": {
-        "name": "Minnesota Timberwolves",
+        "name": "FC Famalicao",
         "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png"
       },
-      "broadcastInfo": "NBC / DAZN MIN",
+      "broadcastInfo": "",
       "suggestedChannels": [
-        "NBC",
-        "DAZN MIN",
         "ESPN",
-        "Amazon Prime",
-        "Band",
-        "NBA",
         "Disney+"
       ],
-      "venue": "Ball Arena"
+      "venue": "Estádio Municipal de Rio Maior"
     },
     {
       "eventId": "401879190",
@@ -400,6 +155,59 @@
         "Disney+"
       ],
       "venue": "Hill Dickinson Stadium"
+    },
+    {
+      "eventId": "401885350",
+      "sport": "Futebol",
+      "league": "Liga Portugal",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-29T20:45:00Z",
+      "homeTeam": {
+        "name": "Benfica",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png"
+      },
+      "awayTeam": {
+        "name": "Sporting CP",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "ESPN",
+        "Disney+"
+      ],
+      "venue": "Estádio da Luz"
+    },
+    {
+      "eventId": "401952082",
+      "sport": "Futebol",
+      "league": "2026 Club Friendly",
+      "status": "SCHEDULED",
+      "clock": "",
+      "startTime": "2026-12-29T21:00:00Z",
+      "homeTeam": {
+        "name": "Tigres UANL",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/232.png"
+      },
+      "awayTeam": {
+        "name": "Club Jaiba Brava",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10131.png"
+      },
+      "broadcastInfo": "",
+      "suggestedChannels": [
+        "CazéTV",
+        "Canal Goat",
+        "SporTV",
+        "ESPN",
+        "BandSports",
+        "Xsports",
+        "OneFootball"
+      ],
+      "venue": "Estadio Universitario"
     }
   ],
   "upcomingNextDays": [
@@ -1000,6 +808,170 @@
   ],
   "recentResults": [
     {
+      "eventId": "401910210",
+      "sport": "Basquete",
+      "league": "NBA",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T03:30:00Z",
+      "homeTeam": {
+        "name": "Denver Nuggets",
+        "score": "101",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+      },
+      "awayTeam": {
+        "name": "Minnesota Timberwolves",
+        "score": "113",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
+      },
+      "broadcastInfo": "NBC / DAZN MIN",
+      "suggestedChannels": [
+        "NBC",
+        "DAZN MIN",
+        "ESPN",
+        "Amazon Prime",
+        "Band",
+        "NBA",
+        "Disney+"
+      ],
+      "venue": "Ball Arena"
+    },
+    {
+      "eventId": "401893018",
+      "sport": "Hóquei",
+      "league": "NHL",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T02:30:00Z",
+      "homeTeam": {
+        "name": "Vancouver Canucks",
+        "score": "2",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png"
+      },
+      "awayTeam": {
+        "name": "Los Angeles Kings",
+        "score": "3",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png"
+      },
+      "broadcastInfo": "ESPN+ / ABTV",
+      "suggestedChannels": [
+        "ESPN+",
+        "ABTV",
+        "Disney+"
+      ],
+      "venue": "Rogers Arena"
+    },
+    {
+      "eventId": "401910209",
+      "sport": "Basquete",
+      "league": "NBA",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T02:00:00Z",
+      "homeTeam": {
+        "name": "Phoenix Suns",
+        "score": "110",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+      },
+      "awayTeam": {
+        "name": "Golden State Warriors",
+        "score": "107",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
+      },
+      "broadcastInfo": "NBA League Pass / Arizona's Family CBS5 / Suns Live / KPHE / KPHO",
+      "suggestedChannels": [
+        "NBA League Pass",
+        "Arizona's Family CBS5",
+        "Suns Live",
+        "KPHE",
+        "KPHO",
+        "ESPN",
+        "Amazon Prime",
+        "Band"
+      ],
+      "venue": "Mortgage Matchup Center"
+    },
+    {
+      "eventId": "401873155",
+      "sport": "Futebol americano",
+      "league": "NFL",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T01:15:00Z",
+      "homeTeam": {
+        "name": "Detroit Lions",
+        "score": "17",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png"
+      },
+      "awayTeam": {
+        "name": "New York Giants",
+        "score": "10",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png"
+      },
+      "broadcastInfo": "ESPN / ABC",
+      "suggestedChannels": [
+        "ESPN",
+        "ABC",
+        "Disney+",
+        "CazéTV",
+        "Band"
+      ],
+      "venue": "Ford Field"
+    },
+    {
+      "eventId": "401910208",
+      "sport": "Basquete",
+      "league": "NBA",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T01:00:00Z",
+      "homeTeam": {
+        "name": "Boston Celtics",
+        "score": "134",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
+      },
+      "awayTeam": {
+        "name": "Cleveland Cavaliers",
+        "score": "120",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
+      },
+      "broadcastInfo": "NBC",
+      "suggestedChannels": [
+        "NBC",
+        "ESPN",
+        "Amazon Prime",
+        "Band",
+        "NBA",
+        "Disney+"
+      ],
+      "venue": "TD Garden"
+    },
+    {
+      "eventId": "401893017",
+      "sport": "Hóquei",
+      "league": "NHL",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T01:00:00Z",
+      "homeTeam": {
+        "name": "Winnipeg Jets",
+        "score": "0",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png"
+      },
+      "awayTeam": {
+        "name": "San Jose Sharks",
+        "score": "5",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png"
+      },
+      "broadcastInfo": "ESPN+ / NBC Sports BA",
+      "suggestedChannels": [
+        "ESPN+",
+        "NBC Sports BA",
+        "Disney+"
+      ],
+      "venue": "Canada Life Centre"
+    },
+    {
       "eventId": "401910207",
       "sport": "Basquete",
       "league": "NBA",
@@ -1029,28 +1001,106 @@
       "venue": "Scotiabank Arena"
     },
     {
-      "eventId": "401885352",
-      "sport": "Futebol",
-      "league": "Liga Portugal",
+      "eventId": "401893013",
+      "sport": "Hóquei",
+      "league": "NHL",
       "status": "FINAL",
-      "clock": "F",
-      "startTime": "2026-12-28T20:45:00Z",
+      "clock": "FIM",
+      "startTime": "2026-12-29T00:00:00Z",
       "homeTeam": {
-        "name": "FC Porto",
-        "score": "3",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
+        "name": "Buffalo Sabres",
+        "score": "2",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png"
       },
       "awayTeam": {
-        "name": "C.D. Nacional",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png"
+        "name": "Detroit Red Wings",
+        "score": "6",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png"
       },
-      "broadcastInfo": "",
+      "broadcastInfo": "ESPN+ / MSGB / DSN",
       "suggestedChannels": [
-        "ESPN",
+        "ESPN+",
+        "MSGB",
+        "DSN",
         "Disney+"
       ],
-      "venue": "Estádio do Dragão"
+      "venue": "KeyBank Center"
+    },
+    {
+      "eventId": "401893014",
+      "sport": "Hóquei",
+      "league": "NHL",
+      "status": "FINAL",
+      "clock": "Final/TE",
+      "startTime": "2026-12-29T00:00:00Z",
+      "homeTeam": {
+        "name": "Florida Panthers",
+        "score": "3",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png"
+      },
+      "awayTeam": {
+        "name": "Nashville Predators",
+        "score": "2",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png"
+      },
+      "broadcastInfo": "ESPN+ / Scripps Sports",
+      "suggestedChannels": [
+        "ESPN+",
+        "Scripps Sports",
+        "Disney+"
+      ],
+      "venue": "Amerant Bank Arena"
+    },
+    {
+      "eventId": "401893015",
+      "sport": "Hóquei",
+      "league": "NHL",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T00:00:00Z",
+      "homeTeam": {
+        "name": "Washington Capitals",
+        "score": "4",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png"
+      },
+      "awayTeam": {
+        "name": "Edmonton Oilers",
+        "score": "2",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png"
+      },
+      "broadcastInfo": "ESPN+ / MNMT",
+      "suggestedChannels": [
+        "ESPN+",
+        "MNMT",
+        "Disney+"
+      ],
+      "venue": "Capital One Arena"
+    },
+    {
+      "eventId": "401893016",
+      "sport": "Hóquei",
+      "league": "NHL",
+      "status": "FINAL",
+      "clock": "FIM",
+      "startTime": "2026-12-29T00:00:00Z",
+      "homeTeam": {
+        "name": "Carolina Hurricanes",
+        "score": "6",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png"
+      },
+      "awayTeam": {
+        "name": "Tampa Bay Lightning",
+        "score": "2",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png"
+      },
+      "broadcastInfo": "ESPN+ / The Spot - MTN / CARNHL",
+      "suggestedChannels": [
+        "ESPN+",
+        "The Spot - MTN",
+        "CARNHL",
+        "Disney+"
+      ],
+      "venue": "Lenovo Center"
     },
     {
       "eventId": "401893012",
@@ -1077,110 +1127,6 @@
         "Disney+"
       ],
       "venue": "Grand Casino Arena"
-    },
-    {
-      "eventId": "401885355",
-      "sport": "Futebol",
-      "league": "Liga Portugal",
-      "status": "FINAL",
-      "clock": "F",
-      "startTime": "2026-12-28T18:45:00Z",
-      "homeTeam": {
-        "name": "Gil Vicente",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png"
-      },
-      "awayTeam": {
-        "name": "Arouca",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png"
-      },
-      "broadcastInfo": "",
-      "suggestedChannels": [
-        "ESPN",
-        "Disney+"
-      ],
-      "venue": "Estádio Cidade de Barcelos"
-    },
-    {
-      "eventId": "401885354",
-      "sport": "Futebol",
-      "league": "Liga Portugal",
-      "status": "FINAL",
-      "clock": "F",
-      "startTime": "2026-12-28T18:00:00Z",
-      "homeTeam": {
-        "name": "Maritimo",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png"
-      },
-      "awayTeam": {
-        "name": "Braga",
-        "score": "2",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png"
-      },
-      "broadcastInfo": "",
-      "suggestedChannels": [
-        "ESPN",
-        "Disney+"
-      ],
-      "venue": "Estádio do Marítimo"
-    },
-    {
-      "eventId": "401942557",
-      "sport": "Futebol",
-      "league": "2026 Club Friendly",
-      "status": "FINAL",
-      "clock": "F",
-      "startTime": "2026-12-28T16:00:00Z",
-      "homeTeam": {
-        "name": "Necaxa",
-        "score": "1",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png"
-      },
-      "awayTeam": {
-        "name": "Club Atlético Morelia",
-        "score": "0",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/221.png"
-      },
-      "broadcastInfo": "",
-      "suggestedChannels": [
-        "CazéTV",
-        "Canal Goat",
-        "SporTV",
-        "ESPN",
-        "BandSports",
-        "Xsports",
-        "OneFootball"
-      ],
-      "venue": "Estadio Casa Club"
-    },
-    {
-      "eventId": "401873154",
-      "sport": "Futebol americano",
-      "league": "NFL",
-      "status": "FINAL",
-      "clock": "FIM",
-      "startTime": "2026-12-28T01:20:00Z",
-      "homeTeam": {
-        "name": "Dallas Cowboys",
-        "score": "24",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png"
-      },
-      "awayTeam": {
-        "name": "Jacksonville Jaguars",
-        "score": "30",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png"
-      },
-      "broadcastInfo": "NBC",
-      "suggestedChannels": [
-        "NBC",
-        "ESPN",
-        "Disney+",
-        "CazéTV",
-        "Band"
-      ],
-      "venue": "AT&T Stadium"
     }
   ],
   "liveSportsOnTv": [
@@ -1189,26 +1135,26 @@
       "key": "bandsports",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/BandSports.br.webp",
       "now": {
-        "s": 1798515000,
-        "e": 1798515900,
-        "t": "Oléé S.A",
-        "c": "ENTERTAINMENT",
-        "d": "🟢 Livre para todos os públicos ⏱ 15 mins | 🎭 Notícias, Talk Show, Negócios, Jornalismo, Esportivo, Esporte Uma discussão sobre o que acontece fora das disputas esportivas. Tudo..."
+        "s": 1798546500,
+        "e": 1798550100,
+        "t": "Esporte Total",
+        "c": "NEWS",
+        "d": "⏱ 60 mins | 🎭 Jornalismo, Esportivo, Esporte Um resumo das rodadas mais recentes do futebol brasileiro e internacional, e tudo sobre as modalidades esportivas ao redor do mundo"
       },
       "next": [
         {
-          "s": 1798515900,
-          "e": 1798516800,
-          "t": "Vila Bandsports",
+          "s": 1798550100,
+          "e": 1798552800,
+          "t": "Expedicionário do Brasil",
           "c": "DRAMA",
-          "d": "🟢 Livre para todos os públicos ⏱ 15 mins | 🎭 Séries, Jornalismo, Esportivo, Esporte O programa acompanha a preparação de atletas olímpicos do Brasil para os Jogos de Los Angeles..."
+          "d": "🟢 Livre para todos os públicos 📖 T3 E2 | ⏱ 45 mins | 🎭 Turismo, Aventura, Esporte, Bilhar, Viagem Renato Castanho visita e explora caminhos históricos do Brasil"
         },
         {
-          "s": 1798516800,
-          "e": 1798520400,
-          "t": "Esporte Total",
-          "c": "ENTERTAINMENT",
-          "d": "⏱ 60 mins | 🎭 Entretenimento, Estilo de vida, Esporte Um resumo das rodadas mais recentes do futebol brasileiro e internacional, e tudo sobre as modalidades esportivas ao redor..."
+          "s": 1798552800,
+          "e": 1798553700,
+          "t": "Africa Eco Race",
+          "c": "DRAMA",
+          "d": "🟠 Não recomendado para menores de 14 anos ⏱ 15 mins | 🎭 Séries, Esporte, Bilhar Aventureiros atravessam desertos e regiões selvagens da África em um rali extenuante de Marrocos..."
         }
       ]
     },
@@ -1217,26 +1163,26 @@
       "key": "cazetv",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/CazeTV.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798519711,
+        "s": 1798545820,
+        "e": 1798553020,
         "t": "Replays e compactos",
         "c": "SPORTS",
         "d": "⏱ 120 mins | 🎭 Esporte Reprises, compactos e melhores momentos dos eventos transmitidos pela Cazé TV. 📺 HD"
       },
       "next": [
         {
-          "s": 1798519711,
-          "e": 1798526911,
+          "s": 1798553020,
+          "e": 1798560220,
           "t": "Replays e compactos",
           "c": "SPORTS",
           "d": "⏱ 120 mins | 🎭 Esporte Reprises, compactos e melhores momentos dos eventos transmitidos pela Cazé TV. 📺 HD"
         },
         {
-          "s": 1798526911,
-          "e": 1798534111,
+          "s": 1798560220,
+          "e": 1798563600,
           "t": "Replays e compactos",
           "c": "SPORTS",
-          "d": "⏱ 120 mins | 🎭 Esporte Reprises, compactos e melhores momentos dos eventos transmitidos pela Cazé TV. 📺 HD"
+          "d": "⏱ 56 mins | 🎭 Esporte Reprises, compactos e melhores momentos dos eventos transmitidos pela Cazé TV. 📺 HD"
         }
       ]
     },
@@ -1245,20 +1191,20 @@
       "key": "combate",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Combate.br.webp",
       "now": {
-        "s": 1798512000,
-        "e": 1798520100,
-        "t": "Jungle Fight 159"
+        "s": 1798542600,
+        "e": 1798551000,
+        "t": "Volta Ao Mundo Bambas 12"
       },
       "next": [
         {
-          "s": 1798520100,
-          "e": 1798530900,
-          "t": "Glory Collison 10"
+          "s": 1798551000,
+          "e": 1798557000,
+          "t": "Finais"
         },
         {
-          "s": 1798530900,
-          "e": 1798539900,
-          "t": "Bare Knuckle 97"
+          "s": 1798557000,
+          "e": 1798563600,
+          "t": "Volta Ao Mundo Bambas 11"
         }
       ]
     },
@@ -1267,23 +1213,23 @@
       "key": "espn",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/ESPN.br.webp",
       "now": {
-        "s": 1798515000,
-        "e": 1798522200,
-        "t": "VT - Porto x Nacional",
-        "d": "Porto e Nacional jogam pela 16ª rodada do Primeiro Turno do Campeonato Português."
+        "s": 1798545600,
+        "e": 1798549200,
+        "t": "Sportscenter",
+        "d": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem a..."
       },
       "next": [
         {
-          "s": 1798522200,
-          "e": 1798524000,
-          "t": "Especial: Parla Cannavaro - 20 Anos do Tetra Azzurro",
-          "d": "Apresentadores, narradores e comentaristas lembram momentos marcantes das transmissões de futebol internacional dos canais ESPN."
+          "s": 1798549200,
+          "e": 1798556400,
+          "t": "VT - Crystal Palace x Arsenal",
+          "d": "Grandes craques, técnicos de renome, torcedores tradicionais e muitos outros personagens reunidos: é a maior liga de futebol do mundo! Sinta a paixão e a emoção de cada jogo."
         },
         {
-          "s": 1798524000,
-          "e": 1798531200,
-          "t": "VT - Maritimo x Braga",
-          "d": "Maritimo e Braga jogam pela 16ª rodada do Primeiro Turno do Campeonato Português."
+          "s": 1798556400,
+          "e": 1798560000,
+          "t": "Sportscenter - Ao Vivo",
+          "d": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem a..."
         }
       ]
     },
@@ -1292,21 +1238,21 @@
       "key": "espn2",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Espn2.br.webp",
       "now": {
-        "s": 1798506900,
-        "e": 1798517700,
-        "t": "NFL: New York Giants x Detroit Lions - Ao Vivo",
+        "s": 1798545600,
+        "e": 1798554600,
+        "t": "VT - NFL: New York Giants x Detroit Lions",
         "d": "Touchdowns, lançaments e tackles impactantes, jogadas acrobáticas que ficam para a história. A elite do futebol americano compete temporada após temporada em busca do Troféu Vin..."
       },
       "next": [
         {
-          "s": 1798517700,
-          "e": 1798518600,
-          "t": "NFL - Ao Vivo",
-          "d": "Abertura das transmissões do futebol americano. Confira as últimas notícias e as análises do jogo que vem a seguir."
+          "s": 1798554600,
+          "e": 1798561800,
+          "t": "VT - Hull City x Liverpool",
+          "d": "Hull City e Liverpool jogam pela 17ª rodada do Primeiro Turno da Campeonato Premier League."
         },
         {
-          "s": 1798518600,
-          "e": 1798522200,
+          "s": 1798561800,
+          "e": 1798565400,
           "t": "Sportscenter",
           "d": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem a..."
         }
@@ -1317,23 +1263,23 @@
       "key": "espn3",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/ESPN3.br.webp",
       "now": {
-        "s": 1798513200,
-        "e": 1798518600,
-        "t": "ESPN Filmes: 30 For 30: Breakaway",
-        "d": "\"A faixa dedicada a documentários produzidos pela ESPN em parceria com grandes produtoras nacionais e internacionais. Um mergulho profundo na história do esporte e em seus perso..."
+        "s": 1798545600,
+        "e": 1798549200,
+        "t": "Sportscenter Americano - Ao Vivo",
+        "d": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem a..."
       },
       "next": [
         {
-          "s": 1798518600,
-          "e": 1798522200,
-          "t": "Sportscenter Americano com Scott Van Pelt - Ao Vivo",
-          "d": "Comandado por Scott Van Pelt, o SC Americano traz muito carisma e bom humor com as análises e cobertura mais completa das principais ligar que rolam nos Estados Unidos."
+          "s": 1798549200,
+          "e": 1798552800,
+          "t": "Linha de Passe: Mesa-Redonda",
+          "d": "Os craques da ESPN se reúnem na mesa redonda de maior prestígio do futebol. O debate mais acalorado, as melhores críticas, comentários e a análise completa da rodada."
         },
         {
-          "s": 1798522200,
-          "e": 1798525800,
-          "t": "Sportscenter Americano - Ao Vivo",
-          "d": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem a..."
+          "s": 1798552800,
+          "e": 1798554600,
+          "t": "Premier League Stories",
+          "d": "Um panorama completo sobre a Premier League ao redor do mundo. As últimas notícias, entrevistas, curiosidades e histórias sobre a paixão do torcedor pelo futebol inglês."
         }
       ]
     },
@@ -1342,19 +1288,19 @@
       "key": "espn4",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/ESPN4.br.webp",
       "now": {
-        "s": 1798515000,
-        "e": 1798524000,
-        "t": "NBA: Minnesota Timberwolves x Denver Nuggets"
+        "s": 1798545600,
+        "e": 1798552800,
+        "t": "VT"
       },
       "next": [
         {
-          "s": 1798524000,
-          "e": 1798531200,
-          "t": "VT"
+          "s": 1798552800,
+          "e": 1798554600,
+          "t": "F1: The Inside Line"
         },
         {
-          "s": 1798531200,
-          "e": 1798538400,
+          "s": 1798554600,
+          "e": 1798563600,
           "t": "VT"
         }
       ]
@@ -1364,23 +1310,23 @@
       "key": "espn5",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Espn5.br.webp",
       "now": {
-        "s": 1798509600,
-        "e": 1798516800,
-        "t": "VT - Blackburn Rovers x Birmingham",
-        "d": "Blackburn Rovers e Birmingham jogam pela 23ª rodada do Segundo Turno do Campeonato Inglês 2ª Divisão, no Ewood Park, em Blackburn, Inglaterra."
+        "s": 1798538400,
+        "e": 1798547400,
+        "t": "VT - Futebol Americano Universitário: Army x Virginia Tech",
+        "d": "As futuras estrelas da NFL começam a brilhar nos campos universitários dos Estados Unidos! Assista aos jogos e descubra de quais equipes vão sair os próximos destaques da melhor..."
       },
       "next": [
         {
-          "s": 1798516800,
-          "e": 1798524000,
-          "t": "O.J.: Made in America",
-          "d": "A faixa dedicada a documentários produzidos pela ESPN em parceria com grandes produtoras nacionais e internacionais. Um mergulho profundo na história do esporte e em seus person..."
+          "s": 1798547400,
+          "e": 1798556400,
+          "t": "VT - NHL: Vegas Golden Knights x Minnesota Wild",
+          "d": "A NHL é o principal campeonato de hóquei no gelo do mundo. Grandes equipes americanas e canadenses, também recheadas de estrelas europeias, disputam o concorrido título da Stanl..."
         },
         {
-          "s": 1798524000,
-          "e": 1798531200,
-          "t": "O.J.: Made in America",
-          "d": "A faixa dedicada a documentários produzidos pela ESPN em parceria com grandes produtoras nacionais e internacionais. Um mergulho profundo na história do esporte e em seus person..."
+          "s": 1798556400,
+          "e": 1798560000,
+          "t": "Resenha: Thiago Lacerda",
+          "d": "Resenha com jogadores e ex-jogadores de futebol em um ambiente descontraído e cheio de histórias imperdíveis."
         }
       ]
     },
@@ -1389,23 +1335,23 @@
       "key": "espn6",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Espn6.br.webp",
       "now": {
-        "s": 1798509600,
-        "e": 1798516800,
-        "t": "O.J.: Made in America",
-        "d": "A faixa dedicada a documentários produzidos pela ESPN em parceria com grandes produtoras nacionais e internacionais. Um mergulho profundo na história do esporte e em seus person..."
+        "s": 1798545600,
+        "e": 1798552800,
+        "t": "VT - Porto x Nacional",
+        "d": "Porto e Nacional jogam pela 16ª rodada do Primeiro Turno do Campeonato Português."
       },
       "next": [
         {
-          "s": 1798516800,
-          "e": 1798520400,
-          "t": "Resenha: Thiago Lacerda",
-          "d": "Resenha com jogadores e ex-jogadores de futebol em um ambiente descontraído e cheio de histórias imperdíveis."
+          "s": 1798552800,
+          "e": 1798556400,
+          "t": "VT - Futebol Americano Universitário: Army x Virginia Tech",
+          "d": "As futuras estrelas da NFL começam a brilhar nos campos universitários dos Estados Unidos! Assista aos jogos e descubra de quais equipes vão sair os próximos destaques da melhor..."
         },
         {
-          "s": 1798520400,
-          "e": 1798524000,
-          "t": "Clássicos ESPN",
-          "d": "Sinopse não disponível."
+          "s": 1798556400,
+          "e": 1798563600,
+          "t": "VT - Futebol Americano Universitário: Army x Virginia Tech",
+          "d": "As futuras estrelas da NFL começam a brilhar nos campos universitários dos Estados Unidos! Assista aos jogos e descubra de quais equipes vão sair os próximos destaques da melhor..."
         }
       ]
     },
@@ -1414,26 +1360,26 @@
       "key": "getv",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/geTV.br.webp",
       "now": {
-        "s": 1798506960,
-        "e": 1798516560,
-        "t": "Los Angeles Rams x Dallas Cowboys - NFL",
+        "s": 1798544280,
+        "e": 1798547640,
+        "t": "Sesi Bauru x Praia Clube - Superliga Feminina de Vôlei",
         "c": "SPORTS",
-        "d": "⏱ 160 mins | 🎭 Futebol Americano Todas as emoções da National Football League, a liga profissional de futebol americano dos EUA 📺 HD"
+        "d": "⏱ 56 mins | 🎭 Vôlei Todas as emoções da principal competição de vôlei feminino entre equipes brasileiras 📺 HD"
       },
       "next": [
         {
-          "s": 1798516560,
-          "e": 1798524900,
-          "t": "Seattle Seahawks x New York Giants - NFL",
+          "s": 1798547640,
+          "e": 1798552800,
+          "t": "Sesi Bauru x Praia Clube",
           "c": "SPORTS",
-          "d": "⏱ 139 mins | 🎭 Futebol Americano, Esporte Todas as emoções da National Football League, a liga profissional de futebol americano dos EUA 📺 HD"
+          "d": "🟢 Livre para todos os públicos ⏱ 86 mins | 🎭 Esporte Acompanhe a programação do canal"
         },
         {
-          "s": 1798524900,
-          "e": 1798533900,
-          "t": "Sesi Bauru x Suzano - Superliga Masculina de Vôlei",
+          "s": 1798552800,
+          "e": 1798560000,
+          "t": "Palmeiras x Toluca - Copa Intercontinental da FIFA",
           "c": "SPORTS",
-          "d": "⏱ 150 mins | 🎭 Vôlei Todas as emoções da principal competição de vôlei masculino entre equipes brasileiras 📺 HD"
+          "d": "⏱ 120 mins | 🎭 Futebol, Esporte Torneio anual que reúne as seis equipes campeãs continentais de futebol masculino da temporada 📺 HD"
         }
       ]
     },
@@ -1442,24 +1388,24 @@
       "key": "premiere",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere.br.webp",
       "now": {
-        "s": 1798515000,
-        "e": 1798516800,
-        "t": "Bahia x Grêmio - Campeonato Brasileiro",
+        "s": 1798545600,
+        "e": 1798547400,
+        "t": "Palmeiras x Chapecoense - Campeonato Brasileiro",
         "c": "SPORTS",
         "d": "⏱ 30 mins | 🎭 Esporte, Futebol Vinte equipes disputam, em pontos corridos e 38 rodadas, a Série A do futebol masculino brasileiro 📺 HD"
       },
       "next": [
         {
-          "s": 1798516800,
-          "e": 1798518600,
-          "t": "Bragantino x Vitória - Campeonato Brasileiro",
+          "s": 1798547400,
+          "e": 1798549200,
+          "t": "Flamengo x Coritiba - Campeonato Brasileiro",
           "c": "SPORTS",
           "d": "⏱ 30 mins | 🎭 Esporte, Futebol Vinte equipes disputam, em pontos corridos e 38 rodadas, a Série A do futebol masculino brasileiro 📺 HD"
         },
         {
-          "s": 1798518600,
-          "e": 1798520400,
-          "t": "Chapecoense x Remo - Campeonato Brasileiro",
+          "s": 1798549200,
+          "e": 1798551000,
+          "t": "Grêmio x Corinthians - Campeonato Brasileiro",
           "c": "SPORTS",
           "d": "⏱ 30 mins | 🎭 Esporte, Futebol Vinte equipes disputam, em pontos corridos e 38 rodadas, a Série A do futebol masculino brasileiro 📺 HD"
         }
@@ -1470,8 +1416,8 @@
       "key": "premiere2",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere2.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1483,36 +1429,21 @@
       "key": "premiere3",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere3.br.webp",
       "now": {
-        "s": 1798513200,
-        "e": 1798534800,
-        "t": "Com o PREMIERE dá jogo!",
-        "c": "Diversos",
-        "d": "Com o PREMIERE dá jogo! Acesse o canal 250 e seja assinante!"
+        "s": 1798545820,
+        "e": 1798632220,
+        "t": "Programação não disponível",
+        "c": "NEWS",
+        "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
       },
-      "next": [
-        {
-          "s": 1798534800,
-          "e": 1798556400,
-          "t": "Com o PREMIERE dá jogo!",
-          "c": "Diversos",
-          "d": "Com o PREMIERE dá jogo! Acesse o canal 250 e seja assinante!"
-        },
-        {
-          "s": 1798556400,
-          "e": 1798578000,
-          "t": "Com o PREMIERE dá jogo!",
-          "c": "Diversos",
-          "d": "Com o PREMIERE dá jogo! Acesse o canal 250 e seja assinante!"
-        }
-      ]
+      "next": []
     },
     {
       "channel": "Premiere 4",
       "key": "premiere4",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere4.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1524,8 +1455,8 @@
       "key": "premiere5",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere5.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1537,8 +1468,8 @@
       "key": "premiere6",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere6.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1550,8 +1481,8 @@
       "key": "premiere7",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere7.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1563,8 +1494,8 @@
       "key": "premiere8",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere8.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1576,8 +1507,8 @@
       "key": "premiere9",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Premiere9.br.webp",
       "now": {
-        "s": 1798512511,
-        "e": 1798598911,
+        "s": 1798545820,
+        "e": 1798632220,
         "t": "Programação não disponível",
         "c": "NEWS",
         "d": "⏱ 1440 mins | 🎭 Informativo, Jornalismo Sem grade publicada nas fontes consultadas."
@@ -1589,26 +1520,26 @@
       "key": "space",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Space.br.webp",
       "now": {
-        "s": 1798512780,
-        "e": 1798519440,
-        "t": "John Wick - De Volta ao Jogo",
+        "s": 1798545540,
+        "e": 1798548300,
+        "t": "CSI Investigação Criminal",
         "c": "DRAMA",
-        "d": "🔴 Não recomendado para menores de 16 anos ⏱ 111 mins | 🎭 Ação, Drama, Mistério, Aventura, Policial, Suspense, Filme John Wick é um lendário assassino de aluguel aposentado que l..."
+        "d": "🟠 Não recomendado para menores de 14 anos 📖 T4 E17 | ⏱ 46 mins | 🎭 Ação, Drama, Policial, Mistério, Séries, Crime O corpo de uma detenta é encontrado desmembrado e amarrado em b..."
       },
       "next": [
         {
-          "s": 1798519440,
-          "e": 1798522020,
+          "s": 1798548300,
+          "e": 1798551180,
           "t": "CSI: Miami",
           "c": "DRAMA",
-          "d": "🟠 Não recomendado para menores de 14 anos 📖 T9 E20 | ⏱ 43 mins | 🎭 DRAMA, Mistério, Crime A equipe encontra uma estudante de faculdade morta em uma banheira e começa a investiga..."
+          "d": "🟠 Não recomendado para menores de 14 anos 📖 T3 E19 | ⏱ 48 mins | 🎭 DRAMA, Mistério, Crime Quando um agente do IR é morto tentando recuperar um iate, e outro também é morto a tir..."
         },
         {
-          "s": 1798522020,
-          "e": 1798524540,
-          "t": "CSI Investigação Criminal",
+          "s": 1798551180,
+          "e": 1798559880,
+          "t": "O Espetacular Homem-Aranha",
           "c": "DRAMA",
-          "d": "🟠 Não recomendado para menores de 14 anos 📖 T6 E20 | ⏱ 42 mins | 🎭 Ação, Drama, Policial, Mistério, Séries, Crime Grissom e a equipe investigam a morte de três adolescentes envo..."
+          "d": "🟡 Não recomendado para menores de 10 anos ⏱ 145 mins | 🎭 Ação, Fantasia, Romance, Aventura, Suspense, Séries, Policial, Ficção científica Peter Parker é um adolescente que desen..."
         }
       ]
     },
@@ -1617,26 +1548,26 @@
       "key": "sportv",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/SporTV.br.webp",
       "now": {
-        "s": 1798513800,
-        "e": 1798515840,
-        "t": "Além do Salto",
-        "c": "DRAMA",
-        "d": "🟢 Livre para todos os públicos 📖 T1 E1 | ⏱ 34 mins | 🎭 Séries, Esporte, Jornalismo, Esportivo O foco da seleção brasileira de ginástica artística muda após o histórico bronze ol..."
+        "s": 1798543800,
+        "e": 1798549200,
+        "t": "SporTV News",
+        "c": "NEWS",
+        "d": "⏱ 90 mins | 🎭 Esporte, Ao vivo, Jornalismo, Esportivo As últimas notícias esportivas do Brasil e do mundo 📺 HD"
       },
       "next": [
         {
-          "s": 1798515840,
-          "e": 1798516800,
-          "t": "Além do Salto",
-          "c": "DRAMA",
-          "d": "🟢 Livre para todos os públicos 📖 T1 E2 | ⏱ 16 mins | 🎭 Séries, Esporte, Jornalismo, Esportivo No Recife, o programa mostra os bastidores do Campeonato Brasileiro, no qual vetera..."
+          "s": 1798549200,
+          "e": 1798557300,
+          "t": "Redação SporTV",
+          "c": "NEWS",
+          "d": "⏱ 135 mins | 🎭 Ao vivo, Esporte, Jornalismo, Esportivo A \"Redação SporTV\" debate sobre notícias esportivas com alguns dos principais cronistas do esporte brasileiro 📺 HD"
         },
         {
-          "s": 1798516800,
-          "e": 1798518600,
-          "t": "Santos x Botafogo - Campeonato Brasileiro",
-          "c": "SPORTS",
-          "d": "⏱ 30 mins | 🎭 Futebol, Esporte Vinte equipes disputam, em pontos corridos e 38 rodadas, a Série A do futebol masculino brasileiro 📺 HD"
+          "s": 1798557300,
+          "e": 1798560000,
+          "t": "Tá On",
+          "c": "NEWS",
+          "d": "⏱ 45 mins | 🎭 Ao vivo, Esporte, Jornalismo, Esportivo As novidades do mundo esportivo com uma pegada descontraída e de olho nas redes sociais 📺 HD"
         }
       ]
     },
@@ -1644,21 +1575,27 @@
       "channel": "sportv 2",
       "key": "sportv2",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/SporTV2.br.webp",
-      "now": null,
+      "now": {
+        "s": 1798545600,
+        "e": 1798553100,
+        "t": "Pré-Jogo",
+        "c": "SPORTS",
+        "d": "⏱ 125 mins | 🎭 Esporte, Vôlei Feminino As últimas informações, as escalações, as análises táticas, destaques individuais e todo o clima dentro e fora de campo 📺 HD"
+      },
       "next": [
         {
-          "s": 1798516800,
-          "e": 1798524600,
-          "t": "Final - Copa Sul-Americana de Vôlei Masculino 2026",
+          "s": 1798553100,
+          "e": 1798564800,
+          "t": "Campinas x Cruzeiro - Supercopa de Vôlei Masculino",
           "c": "SPORTS",
-          "d": "🟢 Livre para todos os públicos ⏱ 130 mins | 🎭 Futebol Cochabamba, na Bolívia, recebe o maior torneio de vôlei entre nações da América do Sul 📺 HD"
+          "d": "⏱ 195 mins | 🎭 Vôlei, Esporte, Vôlei Masculino Duelo entre campeões da Superliga e da Copa Brasil abre a temporada do vôlei masculino brasileiro 📺 HD"
         },
         {
-          "s": 1798524600,
-          "e": 1798531500,
-          "t": "São José x Suzano - Superliga Masculina de Vôlei",
-          "c": "SPORTS",
-          "d": "⏱ 115 mins | 🎭 Vôlei, Esporte, Vôlei Masculino Todas as emoções da principal competição de vôlei masculino entre equipes brasileiras 📺 HD"
+          "s": 1798564800,
+          "e": 1798572600,
+          "t": "Jogo Aberto - Debate",
+          "c": "DRAMA",
+          "d": "🟢 Livre para todos os públicos ⏱ 130 mins | 🎭 Séries, Esporte, Radical, Futebol Cochabamba, na Bolívia, recebe o maior torneio de vôlei entre nações da América do Sul 📺 HD"
         }
       ]
     },
@@ -1667,26 +1604,26 @@
       "key": "sportv3",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/SporTV3.br.webp",
       "now": {
-        "s": 1798508820,
-        "e": 1798519320,
-        "t": "Jungle Figh",
+        "s": 1798538620,
+        "e": 1798553400,
+        "t": "Mundial de Ginástica Artística 2026",
         "c": "SPORTS",
-        "d": "⏱ 175 mins | 🎭 Esporte, Luta Edição número 158 do evento brasileiro de MMA, realizado no Rio de Janeiro, RJ 📺 HD"
+        "d": "🟢 Livre para todos os públicos ⏱ 246 mins | 🎭 Futebol Quinquagésima quarta edição do mundial de ginástica artística. Da Rotterdam Ahoy. nos Países Baixos 📺 HD"
       },
       "next": [
         {
-          "s": 1798519320,
-          "e": 1798527420,
-          "t": "Jungle Figh",
-          "c": "SPORTS",
-          "d": "⏱ 135 mins | 🎭 Esporte, Luta Edição número 159 do evento de artes marciais mistas, realizado no Ginásio Mauro Pinheiro, SP 📺 HD"
+          "s": 1798553400,
+          "e": 1798581300,
+          "t": "Jogo Aberto - Debate",
+          "c": "DRAMA",
+          "d": "🟢 Livre para todos os públicos ⏱ 465 mins | 🎭 Séries, Esporte, Radical, Futebol Edição número 42 do Mundial de Ginástica Rítmica. Do Festhalle, em Frankfurt, Alemanha 📺 HD"
         },
         {
-          "s": 1798527420,
-          "e": 1798530120,
-          "t": "Amazing Riders",
+          "s": 1798581300,
+          "e": 1798588800,
+          "t": "Diamond League - Décima Quinta Etapa - Bruxelas, Bélgica",
           "c": "SPORTS",
-          "d": "🟢 Livre para todos os públicos ⏱ 45 mins | 🎭 Esporte, Luta O superatleta Caio Afeto realiza pela primeira vez um salto de base jump do topo da Cachoeira do Eldorado, na Amazônia..."
+          "d": "⏱ 125 mins | 🎭 Esporte, Atletismo Os principais nomes do atletismo mundial se reúnem em uma série anual de competições disputada em diversas etapas pelo planeta 📺 HD"
         }
       ]
     },
@@ -1695,23 +1632,11 @@
       "key": "sportv4",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Sportv4.br.webp",
       "now": {
-        "s": 1798505311,
-        "e": 1798598911,
-        "t": "Palmeiras x Cruzeiro - Campeonato Brasileiro",
-        "c": "SPORTS",
-        "d": "⏱ 1560 mins | 🎭 Esporte, Futebol Com o PREMIERE dá jogo! Acesse o canal 250 e seja assinante! 📺 HD"
-      },
-      "next": []
-    },
-    {
-      "channel": "The Great Christmas Light Fight on Places &amp; Spaces",
-      "key": "thegreatchristmaslightfightonplacesampspaces",
-      "icon": "https://images.plex.tv/photo?size=large-1920&amp;scale=1&amp;url=https%3A%2F%2Fprovider-static.plex.tv%2Fepg%2Fcms%2Fproduction%2Fa19d1fe4-a6f3-4f34-b203-4dd55ea1bd9a%2FTheGreatChristmasLightFight_P_S_Logocolor_white_colorRDX.png",
-      "now": {
-        "s": 1798502358,
-        "e": 1798516758,
-        "t": "Comedy",
-        "d": "Horário/Status: Daytime TV &amp; Games"
+        "s": 1798538620,
+        "e": 1798632220,
+        "t": "Com o PREMIERE dá jogo!",
+        "c": "ENTERTAINMENT",
+        "d": "🟢 Livre para todos os públicos ⏱ 1560 mins | 🎭 Futebol, Entretenimento Com o PREMIERE dá jogo! Acesse o canal 250 e seja assinante! 📺 HD"
       },
       "next": []
     },
@@ -1720,26 +1645,26 @@
       "key": "tnt",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Tnt.br.webp",
       "now": {
-        "s": 1798514340,
-        "e": 1798515780,
-        "t": "Todo Mundo Odeia o Chris",
+        "s": 1798544700,
+        "e": 1798550880,
+        "t": "Como se Fosse a Primeira Vez",
         "c": "COMEDY",
-        "d": "🟡 Não recomendado para menores de 10 anos 📖 T3 E7 | ⏱ 24 mins | 🎭 Comédia, DRAMA, Entretenimento Julius encontra 200 dólares em ticket alimentação, mas Rochelle não os usa por v..."
+        "d": "🟡 Não recomendado para menores de 12 anos ⏱ 103 mins | 🎭 Outros, Romantic comedy, Filme, Ação, Comédia, Romance Henry é um veterinário paquerador que tem como seu próximo alvo,..."
       },
       "next": [
         {
-          "s": 1798515780,
-          "e": 1798517220,
-          "t": "Todo Mundo Odeia o Chris",
+          "s": 1798550880,
+          "e": 1798552440,
+          "t": "Um Maluco no Pedaço",
           "c": "COMEDY",
-          "d": "🟡 Não recomendado para menores de 10 anos 📖 T3 E6 | ⏱ 24 mins | 🎭 Comédia, DRAMA, Entretenimento Julius encontra 200 dólares em ticket alimentação, mas Rochelle não os usa por v..."
+          "d": "🟡 Não recomendado para menores de 12 anos 📖 T2 E3 | ⏱ 26 mins | 🎭 Sitcom, Séries, Humor, Comédia, Família Will acha que a vida em Bel-Air com a família Banks o deixou preguiçoso..."
         },
         {
-          "s": 1798517220,
-          "e": 1798518600,
-          "t": "Todo Mundo Odeia o Chris",
+          "s": 1798552440,
+          "e": 1798554060,
+          "t": "Um Maluco no Pedaço",
           "c": "COMEDY",
-          "d": "🟡 Não recomendado para menores de 10 anos 📖 T3 E6 | ⏱ 23 mins | 🎭 Comédia, DRAMA, Entretenimento Julius encontra 200 dólares em ticket alimentação, mas Rochelle não os usa por v..."
+          "d": "🟡 Não recomendado para menores de 12 anos 📖 T2 E4 | ⏱ 27 mins | 🎭 Sitcom, Séries, Humor, Comédia, Família Quando Will supera Carlton num teste de inteligência, Carlton fica tão..."
         }
       ]
     },
@@ -1748,26 +1673,26 @@
       "key": "tntnovelas",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/TntNovelas.br.webp",
       "now": {
-        "s": 1798514040,
-        "e": 1798517580,
-        "t": "A Promessa",
+        "s": 1798545780,
+        "e": 1798548840,
+        "t": "Força de Mulher",
         "c": "DRAMA",
-        "d": "🟠 Não recomendado para menores de 14 anos 📖 T4 E162 | ⏱ 59 mins | 🎭 Drama, Histórico, Novela Em seu retorno, Jana tem um feliz reencontro com seu irmão, enquanto María Fernández..."
+        "d": "🟠 Não recomendado para menores de 14 anos 📖 T2 E34 | ⏱ 51 mins | 🎭 Drama, Novela Enver decide pedir desculpas a Sirin, e Piril confessa que não queria brigar com Sarp pelas foto..."
       },
       "next": [
         {
-          "s": 1798517580,
-          "e": 1798520400,
-          "t": "Reis",
+          "s": 1798548840,
+          "e": 1798551420,
+          "t": "Iludida",
           "c": "DRAMA",
-          "d": "🟠 Não recomendado para menores de 14 anos 📖 T4 E12 | ⏱ 47 mins | 🎭 Religioso, Novela, Drama, Entretenimento Davi é convocado a tocar harpa para Saul; Samuel informa a Jônatas qu..."
+          "d": "🟠 Não recomendado para menores de 14 anos 📖 T2 E58 | ⏱ 43 mins | 🎭 Drama, Novela Ali está preocupado com seu pai e acredita que sua mãe está tramando alguma coisa; Asya precisa..."
         },
         {
-          "s": 1798520400,
-          "e": 1798523100,
-          "t": "Será Isso Amor?",
-          "c": "COMEDY",
-          "d": "🟡 Não recomendado para menores de 10 anos 📖 T1 E76 | ⏱ 45 mins | 🎭 Entretenimento, Comédia, Drama, Romance Semiha fica preocupada com Eda e busca seu paradeiro; a polícia vai à..."
+          "s": 1798551420,
+          "e": 1798555020,
+          "t": "Os Dez Mandamentos",
+          "c": "DRAMA",
+          "d": "🟡 Não recomendado para menores de 12 anos 📖 T1 E176 | ⏱ 60 mins | 🎭 Religioso, Entretenimento, Novela, Drama, Romance, História, Mistério Deus fala com o povo hebreu pela primei..."
         }
       ]
     },
@@ -1776,26 +1701,26 @@
       "key": "tntseries",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/TntSeries.br.webp",
       "now": {
-        "s": 1798513380,
-        "e": 1798516080,
-        "t": "The Mentalist",
+        "s": 1798544640,
+        "e": 1798547640,
+        "t": "Sob Suspeita",
         "c": "DRAMA",
-        "d": "🟠 Não recomendado para menores de 14 anos 📖 T3 E5 | ⏱ 45 mins | 🎭 Drama, Policial, Mistério, Séries, Suspense, Crime Patrick e equipe fazem uma investigação depois que um jóquei..."
+        "d": "🟠 Não recomendado para menores de 14 anos 📖 T1 E10 | ⏱ 50 mins | 🎭 Drama, Policial, Romantic comedy, Séries, Crime Enquanto a detetive Carter lida com as consequências de seu re..."
       },
       "next": [
         {
-          "s": 1798516080,
-          "e": 1798518840,
-          "t": "The Mentalist",
+          "s": 1798547640,
+          "e": 1798550700,
+          "t": "Sob Suspeita",
           "c": "DRAMA",
-          "d": "🟠 Não recomendado para menores de 14 anos 📖 T3 E3 | ⏱ 46 mins | 🎭 Drama, Policial, Mistério, Séries, Suspense, Crime Bret Stiles, líder de uma seita, oferece informações a Patri..."
+          "d": "🟠 Não recomendado para menores de 14 anos 📖 T1 E11 | ⏱ 51 mins | 🎭 Drama, Policial, Romantic comedy, Séries, Crime Finch está investigando o administrador de um edifício, que es..."
         },
         {
-          "s": 1798518840,
-          "e": 1798521480,
-          "t": "The Mentalist",
+          "s": 1798550700,
+          "e": 1798553820,
+          "t": "Sob Suspeita",
           "c": "DRAMA",
-          "d": "🟠 Não recomendado para menores de 14 anos 📖 T3 E4 | ⏱ 44 mins | 🎭 Drama, Policial, Mistério, Séries, Suspense, Crime Patrick e equipe investigam o assassinato de um presidiário..."
+          "d": "🟠 Não recomendado para menores de 14 anos 📖 T1 E12 | ⏱ 52 mins | 🎭 Drama, Policial, Séries, Crime Carter finalmente conhece Reese e pede que ela o ajude com a última pessoa que..."
         }
       ]
     },
@@ -1804,19 +1729,26 @@
       "key": "ufc",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Ufc.br.webp",
       "now": {
-        "s": 1798507449,
-        "e": 1798524302,
-        "t": "PFN7: Moicano x Duncan",
+        "s": 1798544346,
+        "e": 1798561059,
+        "t": "Weekly Game Recaps",
         "c": "DRAMA",
-        "d": "⏱ 281 mins | 🎭 Séries, Esporte O PFN: Moicano x Duncan aconteceu no dia 04 de Abril de 2026, no META Apex, em Las Vegas"
+        "d": "🟢 Livre para todos os públicos ⏱ 279 mins | 🎭 DRAMA, Esporte O UFC 327: Prochazka x Ulberg aconteceu no dia 11 de Abril de 2026, no Kaseya Center, em Miami 📺 HD"
       },
       "next": [
         {
-          "s": 1798524302,
-          "e": 1798534830,
-          "t": "UFC Reloaded: UFC 326 - Holloway x Oliveira 2",
+          "s": 1798561059,
+          "e": 1798563120,
+          "t": "Long Story Short",
           "c": "DRAMA",
-          "d": "⏱ 175 mins | 🎭 Séries, Esporte Determinado a vingar uma derrota no início da carreira, Charles Oliveira encara Max Holloway pelo cinturão BMF"
+          "d": "⏱ 34 mins | 🎭 Séries, Esporte Multicampeã e lenda do jiu-jítsu, Mackenzie Dern construiu seu próprio nome até chegar ao cinturão do UFC"
+        },
+        {
+          "s": 1798563120,
+          "e": 1798565538,
+          "t": "Conexão UFC: Paddy Pimblet, Wang Cong, Tommy McMillen e Mackenzie Dern",
+          "c": "SPORTS",
+          "d": "⏱ 40 mins | 🎭 Esporte, Luta Paddy inspira Liverpool; Wang Cong lembra o caminho ao UFC; McMillen revive a estreia; Dern joga pôquer"
         }
       ]
     },
@@ -1825,26 +1757,26 @@
       "key": "universalpremiere",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/UniversalPremiere.br.webp",
       "now": {
-        "s": 1798513200,
-        "e": 1798515900,
-        "t": "FBI: Most Wanted",
-        "c": "DRAMA",
-        "d": "🟠 Não recomendado para menores de 14 anos 📖 T1 E7 | ⏱ 45 mins | 🎭 Ação, Drama, Policial, Esporte, Crime Depois do desaparecimento de sua filha ser ignorado pela polícia local, u..."
+        "s": 1798546200,
+        "e": 1798547400,
+        "t": "Parks and Recreation",
+        "c": "COMEDY",
+        "d": "🟡 Não recomendado para menores de 10 anos 📖 T4 E7 | ⏱ 20 mins | 🎭 Sitcom, Esporte, Comédia, Entretenimento Leslie pede ajuda a Ben, Andy e April; Chris pede conselhos para Ann s..."
       },
       "next": [
         {
-          "s": 1798515900,
-          "e": 1798518600,
-          "t": "The Assassin",
-          "c": "DRAMA",
-          "d": "🔴 Não recomendado para menores de 16 anos 📖 T1 E3 | ⏱ 45 mins | 🎭 Policial, Esporte, Drama, Action & Adventure O grupo acaba se dividindo, mas com as respostas cada vez mais pró..."
+          "s": 1798547400,
+          "e": 1798548900,
+          "t": "Parks and Recreation",
+          "c": "COMEDY",
+          "d": "🟡 Não recomendado para menores de 10 anos 📖 T4 E8 | ⏱ 25 mins | 🎭 Sitcom, Esporte, Comédia, Entretenimento Leslie usa de sua nova atração turística para poder ficar mais tempo c..."
         },
         {
-          "s": 1798518600,
-          "e": 1798521900,
-          "t": "The Assassin",
-          "c": "DRAMA",
-          "d": "🔴 Não recomendado para menores de 16 anos 📖 T1 E4 | ⏱ 55 mins | 🎭 Policial, Esporte, Drama, Action & Adventure As notícias sobre a tragédia que Julie e Edward testemunharam na i..."
+          "s": 1798548900,
+          "e": 1798550100,
+          "t": "Parks and Recreation",
+          "c": "COMEDY",
+          "d": "🟡 Não recomendado para menores de 10 anos 📖 T4 E9 | ⏱ 20 mins | 🎭 Sitcom, Esporte, Comédia, Entretenimento As coisas ficam complicadas e Leslie precisa defender suas ações quand..."
         }
       ]
     },
@@ -1853,21 +1785,21 @@
       "key": "xsports",
       "icon": "https://vinnyoliveira.github.io/epg-br-logos/logos/Xsports.br.webp",
       "now": {
-        "s": 1798510800,
-        "e": 1798517400,
-        "t": "NBB - NOVO BASQUETE BRASIL - Minas x Flamengo: O NBB é a principal liga de basquete do Brasil, reunindo os melhores times do país em emocionantes disputas rumo ao título nacional."
+        "s": 1798542000,
+        "e": 1798547400,
+        "t": "COPA DAS NAÇÕES DE BEACH SOCCER - Brasil x Japão: A Copa das Nações de Beach Soccer 2026 é uma competição de alto nível do futebol de areia que faz parte da programação do Paraíba World Beach Games."
       },
       "next": [
         {
-          "s": 1798517400,
-          "e": 1798518600,
-          "t": "ESPECIAL DA BUNDESLIGA - Royal Blue: O Retorno do Schalke 04: Bundesliga DOC mergulha em partidas emblemáticas da Bundesliga, revelando bastidores, emoções e histórias que marcaram o futebol alemão.",
-          "d": "[4+]"
+          "s": 1798547400,
+          "e": 1798553700,
+          "t": "PAULISTÃO SUB-20 - Palmeiras x Corinthians: A emoção do campeonato de base com jovens talentos em busca da vitória. Grandes partidas, rivalidade e a promessa dos futuros destaques do futebol em mais uma rodada da competição."
         },
         {
-          "s": 1798518600,
-          "e": 1798525800,
-          "t": "MUNDIAL DE HIPISMO - LGCT Super Grand Prix: Etapa de Verona: Hipismo: saltos, adestramento e provas de resistência em um esporte de precisão e elegância, onde cavalo e cavaleiro formam uma parceria perfeita."
+          "s": 1798553700,
+          "e": 1798559100,
+          "t": "RODADA XSPORTS: é o ponto de encontro de quem respira esporte. Com informação, análise e bom humor, o programa traz os principais destaques do futebol nacional em um clima descontraído e dinâmico.",
+          "d": "[4+]"
         }
       ]
     }
